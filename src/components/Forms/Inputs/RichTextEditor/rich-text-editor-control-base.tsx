@@ -124,6 +124,7 @@ export function createOptionControl(config: OptionControlConfig) {
             command(editor, selectedValue)
           }
         }}
+        triggerVariant='borderless'
       />
     )
   }

@@ -227,6 +227,112 @@ describe('MultiActionButton — open state', () => {
   })
 })
 
+describe('MultiActionButton — borderless variant', () => {
+  it('renders and has no violations', async () => {
+    const { container } = render(
+      <MultiActionButton
+        variant='borderless'
+        mainActionLabel='Download'
+        mainActionOnClick={() => {}}
+        otherActions={extraActions}
+      />,
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('renders small size and has no violations', async () => {
+    const { container } = render(
+      <MultiActionButton
+        variant='borderless'
+        size='small'
+        mainActionLabel='Download'
+        mainActionOnClick={() => {}}
+        otherActions={extraActions}
+      />,
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('disables both segments when disabled', () => {
+    render(
+      <MultiActionButton
+        variant='borderless'
+        mainActionLabel='Download'
+        mainActionOnClick={() => {}}
+        otherActions={extraActions}
+        disabled
+      />,
+    )
+
+    const buttons = screen.getAllByRole('button')
+    const disabledButtons = buttons.filter(
+      (button) => (button as HTMLButtonElement).disabled,
+    )
+    expect(disabledButtons).toHaveLength(2)
+    expect(screen.getByRole('group')).toHaveAttribute(
+      'aria-label',
+      'Download action button with menu, disabled',
+    )
+  })
+
+  it('leftActionDisabled disables only the main segment', () => {
+    render(
+      <MultiActionButton
+        variant='borderless'
+        mainActionLabel='Download'
+        mainActionOnClick={() => {}}
+        otherActions={extraActions}
+        leftActionDisabled
+      />,
+    )
+
+    const buttons = screen.getAllByRole('button')
+    const disabledButtons = buttons.filter(
+      (button) => (button as HTMLButtonElement).disabled,
+    )
+    expect(disabledButtons).toHaveLength(1)
+    expect(disabledButtons[0]).not.toHaveAttribute('aria-haspopup')
+    expect(
+      screen.getByRole('button', { name: 'Open Download options' }),
+    ).not.toBeDisabled()
+  })
+
+  it('rightActionDisabled disables only the trigger', () => {
+    render(
+      <MultiActionButton
+        variant='borderless'
+        mainActionLabel='Download'
+        mainActionOnClick={() => {}}
+        otherActions={extraActions}
+        rightActionDisabled
+      />,
+    )
+
+    const buttons = screen.getAllByRole('button')
+    const disabledButtons = buttons.filter(
+      (button) => (button as HTMLButtonElement).disabled,
+    )
+    expect(disabledButtons).toHaveLength(1)
+    expect(disabledButtons[0]).toHaveAttribute('aria-haspopup', 'menu')
+    expect(screen.getByRole('button', { name: 'Download' })).not.toBeDisabled()
+  })
+
+  it('exposes aria-expanded=false on the trigger while closed', () => {
+    render(
+      <MultiActionButton
+        variant='borderless'
+        mainActionLabel='Download'
+        mainActionOnClick={() => {}}
+        otherActions={extraActions}
+      />,
+    )
+
+    expect(
+      screen.getByRole('button', { name: 'Open Download options' }),
+    ).toHaveAttribute('aria-expanded', 'false')
+  })
+})
+
 describe('MultiActionButton — i18n labels', () => {
   it('uses the default open-options aria-label', () => {
     render(

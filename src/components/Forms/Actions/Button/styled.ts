@@ -7,6 +7,7 @@ import {
   getThemedRadius,
   getThemedSpacing,
 } from '../../../../lib/theme'
+import { pxToRem } from '../../../../lib/sizing'
 import { ButtonProps } from './types'
 
 export const baseButtonStyles = (size: ButtonProps['size']) => css`
@@ -117,11 +118,19 @@ export const secondaryButtonStyles = css`
   }
 `
 
-export const borderlessButtonStyles = css`
+export const borderlessButtonStyles = (size: ButtonProps['size']) => css`
+  height: auto;
+  position: relative;
   background-color: transparent;
   border: none;
   color: ${getThemedColor('neutral', 900)};
   box-shadow: none;
+  padding: ${size === 'small'
+    ? `${pxToRem(3)} ${pxToRem(6)}`
+    : `${getThemedSpacing(100)} ${getThemedSpacing(200)}`};
+  margin: ${size === 'small'
+    ? `calc(${pxToRem(3)} * -1) calc(${pxToRem(6)} * -1)`
+    : `calc(${getThemedSpacing(100)} * -1) calc(${getThemedSpacing(200)} * -1)`};
 
   &:hover:not(:disabled):not([data-disabled]) {
     background-color: color-mix(
@@ -138,11 +147,41 @@ export const borderlessButtonStyles = css`
       ${getThemedColor('primary', 500)} 40%,
       transparent
     );
-    box-shadow: 0 0.25rem 0.375rem -0.0625rem #0000001a;
+  }
+
+  &[aria-expanded='true']:not(:disabled):not([data-disabled]) {
+    background-color: color-mix(
+      in srgb,
+      ${getThemedColor('primary', 500)} 40%,
+      transparent
+    ) !important;
+  }
+
+  &[aria-pressed='true']:not(:disabled):not([data-disabled]) {
+    background-color: ${getThemedColor('primary', 500)} !important;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: ${getThemedRadius(400)};
+    border: ${getThemedBorderWidth(200)} solid
+      ${getThemedColor('primary', 700)};
+    box-shadow: inset 0 0 0 ${getThemedBorderWidth(200)}
+      ${getThemedColor('neutral', 100)};
+    opacity: 0;
+    pointer-events: none;
   }
 
   &:focus-visible {
-    outline-color: ${getThemedColor('primary', 700)};
+    outline: none;
+    box-shadow: none;
+    background-color: ${getThemedColor('neutral', 200)};
+  }
+
+  &:focus-visible::after {
+    opacity: 1;
   }
 
   &:disabled,

@@ -101,7 +101,16 @@ export const getMenuTriggerIconColor = (
 
 export const menuTriggerStyles = (
   variant: MultiActionButtonProps['variant'],
+  size: MultiActionButtonProps['size'],
+  isMenuTrigger?: boolean,
 ) => css`
+  ${variant === 'borderless' && isMenuTrigger
+    ? `
+    min-width: auto !important;
+    padding: 0px ${size === 'small' ? '0.375rem' : '0.5rem'} !important;
+  `
+    : ''}
+
   /* Hover on the closed trigger: keep the Button hover background and
      elevation, only emphasize the border. z-index raises the hovered
      segment above its neighbour so the emphasized border is visible at the
@@ -113,6 +122,13 @@ export const menuTriggerStyles = (
     ${variant === 'secondary'
       ? `
       box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10) !important;
+    `
+      : ''}
+
+    ${variant === 'borderless'
+      ? `
+      height: ${size === 'small' ? '1.375rem' : '2rem'};
+      border-start-end-radius: ${getThemedRadius(300)} !important;
     `
       : ''}
   }
@@ -138,6 +154,28 @@ export const menuTriggerStyles = (
     color: ${getThemedColor('neutral', 500)};
     box-shadow: none;
   }
+
+  /* Borderless overrides (must come after the generic rules above so they
+     win the cascade):
+     - Replicate the standalone Button borderless treatment exactly: keep the
+       negative margins so content alignment is unaffected by the
+       state-only padding (the tint surface), and restore the radii
+       collapsed by the attached Group so each segment keeps its own
+       rounded pill.
+     - Disabled segments keep a transparent background per the borderless
+       spec (gray text/chevron only, no fill), unlike the filled variants. */
+  ${variant === 'borderless'
+    ? `
+    border-radius: ${getThemedRadius(300)} !important;
+
+    &&[data-disabled],
+    &&:disabled {
+      background-color: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+  `
+    : ''}
 `
 
 export const menuItemStyles = (size: MultiActionButtonProps['size']) => css`
@@ -160,7 +198,15 @@ export const menuItemStyles = (size: MultiActionButtonProps['size']) => css`
     color: ${getThemedColor('neutral', 500)};
   }
 `
-export const disabledGroupStyles = css`
+export const disabledGroupStyles = (
+  variant: MultiActionButtonProps['variant'],
+) => css`
+  ${variant === 'borderless'
+    ? `
+    gap: 0.75rem;
+  `
+    : ''}
+
   &:focus-visible {
     outline-color: ${getThemedColor('primary', 700)};
   }
@@ -170,12 +216,23 @@ export const disabledGroupStyles = css`
  * Horizontal padding for the chevron trigger segment. The Button fixes the
  * segment height (40px default / 28px small), so only the horizontal padding
  * is tuned to keep the segment roughly square.
+ *
+ * The borderless variant is excluded: both segments inherit the standalone
+ * Button borderless geometry instead — state-only padding (the hover/press
+ * tint surface) plus negative margins for content alignment, per the
+ * borderless spec.
  */
 export const getTriggerMenuButtonStyle = (
   size: MultiActionButtonProps['size'],
-) => ({
-  padding:
-    size === 'small'
-      ? `0.375rem ${getThemedSpacing(200)}`
-      : `${getThemedSpacing(200)} ${getThemedSpacing(300)}`,
-})
+  variant: MultiActionButtonProps['variant'],
+) =>
+  variant === 'borderless'
+    ? {
+        height: size === 'small' ? '1.375rem' : '2rem',
+      }
+    : {
+        padding:
+          size === 'small'
+            ? `0.375rem ${getThemedSpacing(200)}`
+            : `${getThemedSpacing(200)} ${getThemedSpacing(300)}`,
+      }
