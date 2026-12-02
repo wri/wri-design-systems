@@ -68,6 +68,10 @@ export const primaryButtonStyles = css`
     background-color: ${getThemedColor('primary', 500)};
   }
 
+  &[data-state='open'] {
+    border: ${getThemedBorderWidth(100)} solid ${getThemedColor('primary', 700)};
+  }
+
   &:disabled,
   &[data-disabled] {
     background-color: ${getThemedColor('neutral', 300)};
