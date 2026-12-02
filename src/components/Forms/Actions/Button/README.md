@@ -60,6 +60,13 @@ type ButtonLabels = {
 <Button label='Borderless' variant='borderless' />
 ```
 
+The borderless button is content-sized: its layout footprint wraps only the label
+(negative margins cancel the invisible hit-area padding). On hover and press, a tinted
+ring of `primary/500` (20% on hover, 40% on press or while a menu is open, solid when
+set as a toggle via `aria-pressed`) extends 8px beyond the label on each side
+(6px / 3px for `size='small'`). On keyboard focus, the background becomes `neutral/200`
+with a white inner ring and a `primary/700` outer ring around the same area.
+
 ### Outline
 
 ```tsx

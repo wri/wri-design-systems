@@ -34,7 +34,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     if (variant === 'secondary') {
       variantButtonStyles = secondaryButtonStyles
     } else if (variant === 'borderless') {
-      variantButtonStyles = borderlessButtonStyles
+      variantButtonStyles = borderlessButtonStyles(size)
     } else if (variant === 'outline') {
       variantButtonStyles = outlineButtonStyles
     } else if (variant === 'negative') {
@@ -60,6 +60,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const hasContent = label || children
 
+    const iconGap = 2
+
     const { css: externalCss, ...restWithoutCss } = rest
 
     return (
@@ -77,7 +79,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {leftIcon && !loading ? (
           <Box
-            marginRight={hasContent ? 2 : 0}
+            marginRight={hasContent ? iconGap : 0}
             display='flex'
             alignItems='center'
           >
@@ -85,12 +87,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           </Box>
         ) : null}
         {!rightIcon && loading ? (
-          <Spinner size='sm' marginRight={hasContent ? 2 : 0} />
+          <Spinner size='sm' marginRight={hasContent ? iconGap : 0} />
         ) : null}
         {children || label}
         {rightIcon && !loading ? (
           <Box
-            marginLeft={hasContent ? 2 : 0}
+            marginLeft={hasContent ? iconGap : 0}
             display='flex'
             alignItems='center'
           >
@@ -98,7 +100,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           </Box>
         ) : null}
         {!!rightIcon && loading ? (
-          <Spinner size='sm' marginLeft={hasContent ? 2 : 0} />
+          <Spinner size='sm' marginLeft={hasContent ? iconGap : 0} />
         ) : null}
       </ChakraButton>
     )

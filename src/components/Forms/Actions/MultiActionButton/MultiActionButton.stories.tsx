@@ -437,3 +437,43 @@ export const States: Story = {
     },
   },
 }
+
+/**
+ * Borderless state reference per the borderless spec matrix:
+ *
+ * - Initial — text + chevron only, no background or border.
+ * - Hover / Pressed — primary tint (20% hover / 40% pressed) on the hovered
+ *   segment ONLY (label segment and chevron segment hover independently).
+ * - Focused — light background + 2px primary-700 ring around the focused
+ *   segment (inset via the borderless Button's ::after ring).
+ * - Disabled — transparent background, neutral-500 text/chevron, no tint.
+ * - Open — chevron segment keeps the 40% pressed tint while the menu is
+ *   open, chevron rotated 180°.
+ */
+export const BorderlessStates: Story = {
+  args: {
+    variant: 'borderless',
+    mainActionLabel: 'First Action',
+    mainActionOnClick: () => console.log('first action'),
+    otherActions: [
+      {
+        label: 'Second Action',
+        value: 'second-action',
+        onClick: () => console.log('second action'),
+      },
+      {
+        label: 'Third Action',
+        value: 'third-action',
+        onClick: () => console.log('third action'),
+      },
+    ],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Borderless per-segment states: hover and press tint only the hovered segment (label or chevron); focus draws a ring around the focused segment; the chevron segment keeps its tint while the menu is open.',
+      },
+    },
+  },
+}

@@ -92,6 +92,7 @@ export const Alignment = (
           editor.chain().focus().setTextAlign(value).run()
         }
       }}
+      triggerVariant='borderless'
     />
   )
 }

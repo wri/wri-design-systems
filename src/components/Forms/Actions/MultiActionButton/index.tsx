@@ -57,8 +57,8 @@ const MultiActionButton = ({
 
   return (
     <Group
-      css={disabledGroupStyles}
-      attached
+      css={disabledGroupStyles(variant)}
+      attached={variant !== 'borderless'}
       aria-disabled={isDisabledProp}
       aria-label={totalAriaLabel}
       role='group'
@@ -72,8 +72,8 @@ const MultiActionButton = ({
         disabled={isDisabledProp || leftActionDisabled}
         leftIcon={mainActionLeftIcon}
         rightIcon={mainActionRightIcon}
-        style={{ ...rest.style, ...getTriggerMenuButtonStyle(size) }}
-        css={menuTriggerStyles(variant)}
+        style={{ ...rest.style, ...getTriggerMenuButtonStyle(size, variant) }}
+        css={menuTriggerStyles(variant, size)}
       />
 
       <ChakraMenu.Root
@@ -87,13 +87,16 @@ const MultiActionButton = ({
         }}
       >
         <ChakraMenu.Trigger
-          css={menuTriggerStyles(variant)}
+          css={menuTriggerStyles(variant, size, true)}
           data-group-item
           data-last
           asChild
         >
           <Button
-            style={{ ...rest.style, ...getTriggerMenuButtonStyle(size) }}
+            style={{
+              ...rest.style,
+              ...getTriggerMenuButtonStyle(size, variant),
+            }}
             aria-label={l.openOptionsLabel(mainActionLabel)}
             aria-haspopup='menu'
             aria-expanded={isOpen}
@@ -107,6 +110,12 @@ const MultiActionButton = ({
                   variant,
                   isDisabledProp || rightActionDisabled,
                 )}
+                height={
+                  size === 'small' ? '0.5rem !important' : '0.625rem !important'
+                }
+                width={
+                  size === 'small' ? '0.5rem !important' : '0.625rem !important'
+                }
               />
             }
             disabled={isDisabledProp || rightActionDisabled}
