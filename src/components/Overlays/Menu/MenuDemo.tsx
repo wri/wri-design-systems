@@ -65,6 +65,7 @@ const MenuDemo = () => (
           },
         ]}
         onSelect={(value) => console.log('onSelect', value)}
+        triggerVariant='primary'
       />
 
       <Menu
