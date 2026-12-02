@@ -166,8 +166,7 @@ export const borderlessButtonStyles = (size: ButtonProps['size']) => css`
     position: absolute;
     inset: 0;
     border-radius: ${getThemedRadius(400)};
-    border: ${getThemedBorderWidth(200)} solid
-      ${getThemedColor('primary', 700)};
+    border: ${getThemedBorderWidth(200)} solid ${getThemedColor('primary', 700)};
     box-shadow: inset 0 0 0 ${getThemedBorderWidth(200)}
       ${getThemedColor('neutral', 100)};
     opacity: 0;

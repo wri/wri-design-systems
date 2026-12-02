@@ -110,8 +110,12 @@ const MultiActionButton = ({
                   variant,
                   isDisabledProp || rightActionDisabled,
                 )}
-                height={size === 'small' ? '0.5rem !important' : '0.625rem !important'}
-                width={size === 'small' ? '0.5rem !important' : '0.625rem !important'}
+                height={
+                  size === 'small' ? '0.5rem !important' : '0.625rem !important'
+                }
+                width={
+                  size === 'small' ? '0.5rem !important' : '0.625rem !important'
+                }
               />
             }
             disabled={isDisabledProp || rightActionDisabled}
