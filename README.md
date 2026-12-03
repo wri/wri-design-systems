@@ -579,20 +579,20 @@ before/after examples.
 
 Summary of removed APIs:
 
-| Component         | Removed                | Replacement                                          |
-| ----------------- | ---------------------- | ---------------------------------------------------- |
-| MultiActionButton | `variant='negative'`   | other variants, or `Button` (keeps `negative`)       |
-| Combobox          | `initialItems`         | `items`                                              |
-| InlineMessage     | `onActionClick`        | `children` with a `<Button />`                       |
-| InlineMessage     | `actionLabel`          | `children` with a `<Button />`                       |
-| InlineMessage     | `actionButtonVariant`  | `<Button variant={…} />` via `children`              |
-| InlineMessage     | `isButtonRight`        | `isContentRight`                                     |
-| InlineMessage     | `buttonLeftIcon`       | `<Button leftIcon={…} />` via `children`             |
-| InlineMessage     | `buttonRightIcon`      | `<Button rightIcon={…} />` via `children`            |
-| Toast             | `type: 'info'`         | `type: 'general'`                                    |
-| Toast             | `closableLabel`        | internal dismiss label (`labels` on `<Toast />`)     |
-| Toast             | `maxWidth`             | `width`                                              |
-| Search            | `onQueryChange`        | `onChange`                                           |
+| Component         | Removed               | Replacement                                      |
+| ----------------- | --------------------- | ------------------------------------------------ |
+| MultiActionButton | `variant='negative'`  | other variants, or `Button` (keeps `negative`)   |
+| Combobox          | `initialItems`        | `items`                                          |
+| InlineMessage     | `onActionClick`       | `children` with a `<Button />`                   |
+| InlineMessage     | `actionLabel`         | `children` with a `<Button />`                   |
+| InlineMessage     | `actionButtonVariant` | `<Button variant={…} />` via `children`          |
+| InlineMessage     | `isButtonRight`       | `isContentRight`                                 |
+| InlineMessage     | `buttonLeftIcon`      | `<Button leftIcon={…} />` via `children`         |
+| InlineMessage     | `buttonRightIcon`     | `<Button rightIcon={…} />` via `children`        |
+| Toast             | `type: 'info'`        | `type: 'general'`                                |
+| Toast             | `closableLabel`       | internal dismiss label (`labels` on `<Toast />`) |
+| Toast             | `maxWidth`            | `width`                                          |
+| Search            | `onQueryChange`       | `onChange`                                       |
 
 ---
 

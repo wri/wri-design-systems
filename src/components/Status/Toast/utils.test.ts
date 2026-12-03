@@ -193,7 +193,6 @@ describe('showToast', () => {
       }),
     )
   })
-
 })
 
 describe('closeToast', () => {

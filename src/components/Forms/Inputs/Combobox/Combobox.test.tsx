@@ -473,4 +473,3 @@ describe('Combobox — filtering regressions', () => {
     expect(onQueryChange.mock.calls).toEqual([['col'], ['']])
   })
 })
-

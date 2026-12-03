@@ -20,16 +20,16 @@ import { InlineMessage } from '@worldresources/wri-design-systems'
 
 ## Props
 
-| Prop                  | Type                                                                  | Default                                   | Description                                                                                          |
-| --------------------- | --------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `caption`             | `React.ReactNode`                                                     | —                                         | Secondary message text rendered under the label                                                      |
-| `children`            | `React.ReactNode`                                                     | —                                         | Arbitrary content rendered inside the message (e.g. actions, links, custom markup)                   |
-| `icon`                | `React.ReactNode`                                                     | `<InfoIcon height='1rem' width='1rem' />` | Icon rendered before the label                                                                       |
-| `isContentRight`      | `boolean`                                                             | —                                         | Whether the message content is aligned to the right of the message.                                  |
-| `label`               | `React.ReactNode`                                                     | —                                         | Primary message text                                                                                 |
-| `labels`              | `Partial<InlineMessageLabels>`                                        | —                                         | Override internal UI labels for internationalization support                                         |
-| `size`                | `InlineMessageSize`                                                   | `'large'`                                 | Message size and width                                                                               |
-| `variant`             | `'info-white' \| 'info-grey' \| 'success' \| 'warning' \| 'error'`    | —                                         | Color scheme of the message                                                                          |
+| Prop             | Type                                                               | Default                                   | Description                                                                        |
+| ---------------- | ------------------------------------------------------------------ | ----------------------------------------- | ---------------------------------------------------------------------------------- |
+| `caption`        | `React.ReactNode`                                                  | —                                         | Secondary message text rendered under the label                                    |
+| `children`       | `React.ReactNode`                                                  | —                                         | Arbitrary content rendered inside the message (e.g. actions, links, custom markup) |
+| `icon`           | `React.ReactNode`                                                  | `<InfoIcon height='1rem' width='1rem' />` | Icon rendered before the label                                                     |
+| `isContentRight` | `boolean`                                                          | —                                         | Whether the message content is aligned to the right of the message.                |
+| `label`          | `React.ReactNode`                                                  | —                                         | Primary message text                                                               |
+| `labels`         | `Partial<InlineMessageLabels>`                                     | —                                         | Override internal UI labels for internationalization support                       |
+| `size`           | `InlineMessageSize`                                                | `'large'`                                 | Message size and width                                                             |
+| `variant`        | `'info-white' \| 'info-grey' \| 'success' \| 'warning' \| 'error'` | —                                         | Color scheme of the message                                                        |
 
 ### Supporting types
 

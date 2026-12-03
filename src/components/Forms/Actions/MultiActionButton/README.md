@@ -139,7 +139,7 @@ hover/press/focus apply to the hovered or focused segment only):
 | Pressed  | `primary-500` @ 40% tint, pressed segment only                          |
 | Focused  | Light background + 2px `primary-700` ring around the focused segment    |
 | Open     | Trigger keeps the 40% tint while the menu is open, chevron rotated 180° |
-| Disabled | Transparent background, `neutral-500` text and chevron, no tint       |
+| Disabled | Transparent background, `neutral-500` text and chevron, no tint         |
 
 ### Small
 

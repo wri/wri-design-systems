@@ -14,13 +14,7 @@ export type ToastProps = {
   /**
    * Toast type controlling the icon and color scheme.
    */
-  type:
-    | 'success'
-    | 'warning'
-    | 'error'
-    | 'general'
-    | 'information'
-    | 'loading'
+  type: 'success' | 'warning' | 'error' | 'general' | 'information' | 'loading'
   /** Screen position where the toast appears */
   placement:
     | 'top-start'
