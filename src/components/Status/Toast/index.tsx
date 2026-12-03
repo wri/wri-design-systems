@@ -109,7 +109,7 @@ const Toast: React.FC<ToastComponentProps> = ({ labels }) => {
         {(toast) => (
           <ChakraToast.Root
             css={toastContainerStyles(toast.meta?.width, !!toast.action)}
-            width={{ md: 'xs' }}
+            width={{ md: 'sm' }}
             /**
              * `role='status'` supports naming from author, so the accessible
              * name belongs here — not on the generic title element. Only the
@@ -125,7 +125,7 @@ const Toast: React.FC<ToastComponentProps> = ({ labels }) => {
               alignItems='flex-start'
             >
               {getToastIcon(toast)}
-              <Stack gap='1' flex='1' maxWidth='100%'>
+              <Stack gap='0' flex='1' maxWidth='100%'>
                 <ChakraToast.Title css={toastTitleStyles}>
                   {toast.title}
                 </ChakraToast.Title>

@@ -24,9 +24,10 @@ export const baseTagStyles = (
   color: ${getThemedColor('neutral', 700)};
   box-shadow: none;
 
-  height: ${getThemedSpacing(600)};
-  font-size: ${getThemedFontSize(200)};
-  line-height: ${getThemedLineHeight(400)};
+  .chakra-tag__label {
+    font-size: ${getThemedFontSize(200)};
+    line-height: ${getThemedLineHeight(400)};
+  }
 
   ${size !== 'large' && !hasCustomBorder
     ? `
@@ -70,9 +71,12 @@ export const baseTagStyles = (
 
   ${size === 'small'
     ? `
-    height: ${getThemedSpacing(400)};
-    font-size: 0.625rem;
-    line-height: ${getThemedLineHeight(300)};
+    padding: ${getThemedSpacing(100)} ${getThemedSpacing(100)};
+
+    .chakra-tag__label {
+      font-size: 0.625rem;
+      line-height: ${getThemedLineHeight(300)};
+    }
 
     .chakra-tag__startElement {
       width: ${getThemedSpacing(300)};
@@ -107,9 +111,12 @@ export const baseTagStyles = (
 
   ${size === 'large'
     ? `
-    height: ${getThemedSpacing(800)};
-    font-size: ${getThemedFontSize(400)};
-    line-height: ${getThemedLineHeight(600)};
+    padding: ${getThemedSpacing(100)} ${getThemedSpacing(300)};
+
+    .chakra-tag__label {
+      font-size: ${getThemedFontSize(400)};
+      line-height: ${getThemedLineHeight(600)};
+    }
 
     .chakra-tag__startElement {
       width: 1.125rem;
