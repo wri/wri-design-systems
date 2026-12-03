@@ -159,7 +159,7 @@ const DemoIndex = () => {
         placeholder='Search a component'
         displayResults='none'
         onSelect={(option) => handleSelect(option as ListItemProps)}
-        onQueryChange={setFilterText}
+        onChange={setFilterText}
       />
 
       <div style={{ marginTop: 12 }}>

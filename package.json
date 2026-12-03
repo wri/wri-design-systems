@@ -29,6 +29,7 @@
     "build": "rm -rf dist && rollup -c",
     "build-dev": "rm -rf dist && rollup -c --watch",
     "test": "react-scripts test --watchAll=false --ci",
+    "test:coverage": "react-scripts test --watchAll=false --ci --coverage",
     "eject": "react-scripts eject",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",

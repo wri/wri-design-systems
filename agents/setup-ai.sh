@@ -78,6 +78,10 @@ if command -v code &>/dev/null; then
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "@chakra-ui/react-mcp"]
+    },
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v1/mcp"
     }
   }
 }
@@ -106,6 +110,10 @@ if [ -d "$HOME/.cursor" ] || [ -d "/Applications/Cursor.app" ] || command -v cur
     "chakra-ui": {
       "command": "npx",
       "args": ["-y", "@chakra-ui/react-mcp"]
+    },
+    "atlassian": {
+      "url": "https://mcp.atlassian.com/v1/mcp",
+      "type": "http"
     }
   }
 }
@@ -116,19 +124,21 @@ EOF
   fi
 fi
 
-# ── Skills ─────────────────────────────────────────────────────
-SKILL_SRC="$SCRIPT_DIR/skills/ds-ui-creator"
-if [ -d "$SKILL_SRC" ]; then
-  mkdir -p "$SCRIPT_DIR/.gemini/skills/ds-ui-creator"
-  cp -R "$SKILL_SRC/" "$SCRIPT_DIR/.gemini/skills/ds-ui-creator/"
-  INSTALLED+=("Gemini Skill: ds-ui-creator → .gemini/skills/ds-ui-creator")
+# ── Skills (canonical source: agents/skills/) ──────────────────
+for SKILL in a11y-checker ds-ui-creator pr-description; do
+  SKILL_SRC=$SCRIPT_DIR/skills/$SKILL
+  if [ -d "$SKILL_SRC" ]; then
+    mkdir -p "$SCRIPT_DIR/.gemini/skills/$SKILL"
+    cp -R "$SKILL_SRC/" "$SCRIPT_DIR/.gemini/skills/$SKILL/"
+    INSTALLED+=("Gemini Skill: $SKILL → .gemini/skills/$SKILL")
 
-  mkdir -p "$SCRIPT_DIR/.claude/skills/ds-ui-creator"
-  cp -R "$SKILL_SRC/" "$SCRIPT_DIR/.claude/skills/ds-ui-creator/"
-  INSTALLED+=("Claude Skill: ds-ui-creator → .claude/skills/ds-ui-creator")
-else
-  SKIPPED+=("Skill ds-ui-creator (source not found)")
-fi
+    mkdir -p "$SCRIPT_DIR/.claude/skills/$SKILL"
+    cp -R "$SKILL_SRC/" "$SCRIPT_DIR/.claude/skills/$SKILL/"
+    INSTALLED+=("Claude Skill: $SKILL → .claude/skills/$SKILL")
+  else
+    SKIPPED+=("Skill $SKILL (source not found)")
+  fi
+done
 
 # ── Summary ────────────────────────────────────────────────────
 echo ""

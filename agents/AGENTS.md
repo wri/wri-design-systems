@@ -95,3 +95,4 @@ Full token tables: `agents/spacing.md`, `agents/radius.md`, `agents/border-width
 
 - **Storybook MCP** — WRI DS components, props, and usage patterns
 - **Chakra UI MCP** — Chakra v3 component props and migration guidance
+- **Atlassian MCP** — Jira (and other Atlassian products) issues, projects, and search. Requires OAuth sign-in on first use; tools are prefixed `atlassian_` (e.g. `atlassian_getJiraIssue`, `atlassian_searchJiraIssuesUsingJql`).

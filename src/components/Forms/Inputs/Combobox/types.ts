@@ -10,12 +10,6 @@ export type ComboboxProps = {
    * Changes to the list contents replace the dropdown options. Defaults to `[]`
    */
   items?: ComboboxItem[]
-  /**
-   * Legacy dropdown options, read only on mount when `items` is omitted.
-   * Pass the options through `items` instead. Defaults to `[]`
-   * @deprecated
-   */
-  initialItems?: ComboboxItem[]
   /** Field label rendered above the input */
   label?: string
   /** Marks the field as required and shows the required indicator */

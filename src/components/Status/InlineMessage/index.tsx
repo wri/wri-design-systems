@@ -1,8 +1,6 @@
-/* eslint-disable no-nested-ternary */
 /* eslint-disable react/no-unknown-property */
 /** @jsxImportSource @emotion/react */
 
-import Button from '../../Forms/Actions/Button'
 import { InfoIcon } from '../../icons'
 import {
   defaultInlineMessageStyles,
@@ -29,15 +27,9 @@ const InlineMessage = ({
   children,
   isContentRight,
   labels,
-  onActionClick,
-  actionLabel,
-  actionButtonVariant = 'secondary',
-  isButtonRight,
-  buttonLeftIcon,
-  buttonRightIcon,
 }: InlineMessageProps) => {
   const l = useLabels('InlineMessage', labels)
-  const contentRight = isContentRight ?? isButtonRight ?? false
+  const contentRight = isContentRight ?? false
 
   let variantInlineMessageStyles = infoWhiteInlineMessageStyles
   if (variant === 'info-grey') {
@@ -53,10 +45,23 @@ const InlineMessage = ({
     variant === 'error' || variant === 'warning' ? 'alert' : 'status'
   const livePoliteness = liveRole === 'alert' ? 'assertive' : 'polite'
 
+  let captionContent: React.ReactNode = null
+  if (typeof caption === 'string') {
+    captionContent = (
+      <p css={inlineMessageCaptionStyles(size, !!icon)}>{caption}</p>
+    )
+  } else if (caption) {
+    captionContent = (
+      <div css={inlineMessageCaptionContainerStyles(size, !!icon)}>
+        {caption}
+      </div>
+    )
+  }
+
   return (
     <div
       css={[
-        defaultInlineMessageStyles(size, contentRight, !!icon),
+        defaultInlineMessageStyles(size, contentRight),
         variantInlineMessageStyles,
       ]}
       role={liveRole}
@@ -72,29 +77,12 @@ const InlineMessage = ({
             <div css={inlineMessageTitleStyles(size)}>{label}</div>
           )}
         </div>
-        {caption && typeof caption === 'string' ? (
-          <p css={inlineMessageCaptionStyles(size, !!icon)}>{caption}</p>
-        ) : caption ? (
-          <div css={inlineMessageCaptionContainerStyles(size, !!icon)}>
-            {caption}
-          </div>
-        ) : null}
+        {captionContent}
       </div>
       {children ? (
         <div css={inlineMessageChildrenStyles(contentRight, !!icon)}>
           {children}
         </div>
-      ) : null}
-      {!children && actionLabel ? (
-        <Button
-          label={actionLabel}
-          variant={actionButtonVariant}
-          size={size === 'large' || size === 'full-width' ? 'default' : 'small'}
-          onClick={onActionClick}
-          leftIcon={buttonLeftIcon}
-          rightIcon={buttonRightIcon}
-          className='inline-message-action'
-        />
       ) : null}
     </div>
   )

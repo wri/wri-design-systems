@@ -40,7 +40,6 @@ const Search = ({
   isLoading = false,
   displayResults = 'text',
   onSelect,
-  onQueryChange,
   onClear,
   renderResults,
   labels,
@@ -109,9 +108,6 @@ const Search = ({
   }
 
   useEffect(() => {
-    // Deprecated observation hook, kept for backwards compatibility — fires
-    // at the same times as `onChange` (typing, selection, clear).
-    onQueryChange?.(currentValue)
     // Reset the highlight whenever the query or options change: a stale index
     // could point at a different row (or out of bounds) after the result
     // list is rebuilt.

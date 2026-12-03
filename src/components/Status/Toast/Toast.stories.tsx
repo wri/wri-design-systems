@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Transient notification message. Use `showToast()` utility to trigger it programmatically. Choose `type` to convey intent: success, warning, error, general, information, or loading. The legacy `info` type is deprecated and maps to `general`.',
+          'Transient notification message. Use `showToast()` utility to trigger it programmatically. Choose `type` to convey intent: success, warning, error, general, information, or loading.',
       },
     },
   },

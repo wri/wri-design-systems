@@ -52,28 +52,15 @@ describe('InlineMessage', () => {
     expect(getByRole('status')).toBeInTheDocument()
   })
 
-  it('renders action button and calls handler (deprecated path)', () => {
-    const onActionClick = jest.fn()
-    const { getByText } = render(
-      <InlineMessage
-        label='Alert'
-        variant='warning'
-        actionLabel='Retry'
-        onActionClick={onActionClick}
-      />,
-    )
-    fireEvent.click(getByText('Retry'))
-    expect(onActionClick).toHaveBeenCalledTimes(1)
-  })
-
   it('renders small-full-width as compact and full width', () => {
     const { getByRole } = render(
       <InlineMessage
         label='Info message'
         variant='info-white'
-        actionLabel='Retry'
         size='small-full-width'
-      />,
+      >
+        <Button label='Retry' size='small' />
+      </InlineMessage>,
     )
 
     expect(getByRole('status')).toHaveStyle({ maxWidth: '100%' })
@@ -124,42 +111,11 @@ describe('InlineMessage', () => {
     expect(onClick).toHaveBeenCalledTimes(1)
   })
 
-  it('children take precedence over the deprecated action button', () => {
-    const onActionClick = jest.fn()
-    const { getByRole, queryByRole } = render(
-      <InlineMessage
-        label='Alert'
-        variant='warning'
-        actionLabel='Legacy'
-        onActionClick={onActionClick}
-      >
-        <Button label='Modern' />
-      </InlineMessage>,
-    )
-    expect(getByRole('button', { name: 'Modern' })).toBeInTheDocument()
-    expect(queryByRole('button', { name: 'Legacy' })).not.toBeInTheDocument()
-  })
-
   it('aligns content to the right with isContentRight', () => {
     const { getByRole } = render(
       <InlineMessage label='Info message' variant='info-white' isContentRight>
         <Button label='Retry' />
       </InlineMessage>,
-    )
-    expect(getByRole('status')).toHaveStyle({
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-    })
-  })
-
-  it('keeps the deprecated isButtonRight layout', () => {
-    const { getByRole } = render(
-      <InlineMessage
-        label='Info message'
-        variant='info-white'
-        isButtonRight
-        actionLabel='Retry'
-      />,
     )
     expect(getByRole('status')).toHaveStyle({
       flexDirection: 'row',
@@ -176,23 +132,6 @@ describe('InlineMessage', () => {
     expect(getByRole('status')).toHaveStyle({
       flexDirection: 'column',
       justifyContent: 'flex-start',
-    })
-  })
-
-  it('prefers isContentRight when both align props are set', () => {
-    const { getByRole } = render(
-      <InlineMessage
-        label='Info message'
-        variant='info-white'
-        isContentRight
-        isButtonRight
-      >
-        <Button label='Retry' />
-      </InlineMessage>,
-    )
-    expect(getByRole('status')).toHaveStyle({
-      flexDirection: 'row',
-      justifyContent: 'space-between',
     })
   })
 

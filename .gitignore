@@ -34,3 +34,7 @@ yarn-error.log*
 .github/copilot-instructions.md
 .github/instructions/
 .github/agents/
+
+# Generated skill copies — canonical source is agents/skills/
+.claude/
+.gemini/

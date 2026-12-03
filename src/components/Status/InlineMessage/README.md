@@ -20,22 +20,16 @@ import { InlineMessage } from '@worldresources/wri-design-systems'
 
 ## Props
 
-| Prop                  | Type                                                                  | Default                                   | Description                                                                                          |
-| --------------------- | --------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `caption`             | `React.ReactNode`                                                     | —                                         | Secondary message text rendered under the label                                                      |
-| `children`            | `React.ReactNode`                                                     | —                                         | Arbitrary content rendered inside the message (e.g. actions, links, custom markup)                   |
-| `icon`                | `React.ReactNode`                                                     | `<InfoIcon height='1rem' width='1rem' />` | Icon rendered before the label                                                                       |
-| `isContentRight`      | `boolean`                                                             | —                                         | Whether the message content is aligned to the right of the message.                                  |
-| `label`               | `React.ReactNode`                                                     | —                                         | Primary message text                                                                                 |
-| `labels`              | `Partial<InlineMessageLabels>`                                        | —                                         | Override internal UI labels for internationalization support                                         |
-| `size`                | `InlineMessageSize`                                                   | `'large'`                                 | Message size and width                                                                               |
-| `variant`             | `'info-white' \| 'info-grey' \| 'success' \| 'warning' \| 'error'`    | —                                         | Color scheme of the message                                                                          |
-| `actionButtonVariant` | `'primary' \| 'secondary' \| 'borderless' \| 'outline' \| 'negative'` | `'secondary'`                             | @deprecated Use `children` with a `<Button />` instead. Ignored when `children` is set               |
-| `actionLabel`         | `string`                                                              | —                                         | @deprecated Use `children` with a `<Button />` instead. Ignored when `children` is set               |
-| `buttonLeftIcon`      | `React.ReactNode`                                                     | —                                         | @deprecated Use `children` with a `<Button leftIcon={…} />` instead. Ignored when `children` is set  |
-| `buttonRightIcon`     | `React.ReactNode`                                                     | —                                         | @deprecated Use `children` with a `<Button rightIcon={…} />` instead. Ignored when `children` is set |
-| `isButtonRight`       | `boolean`                                                             | —                                         | @deprecated Use `isContentRight` instead. Ignored when `isContentRight` is set                       |
-| `onActionClick`       | `() => void`                                                          | —                                         | @deprecated Use `children` with a `<Button />` instead. Ignored when `children` is set               |
+| Prop             | Type                                                               | Default                                   | Description                                                                        |
+| ---------------- | ------------------------------------------------------------------ | ----------------------------------------- | ---------------------------------------------------------------------------------- |
+| `caption`        | `React.ReactNode`                                                  | —                                         | Secondary message text rendered under the label                                    |
+| `children`       | `React.ReactNode`                                                  | —                                         | Arbitrary content rendered inside the message (e.g. actions, links, custom markup) |
+| `icon`           | `React.ReactNode`                                                  | `<InfoIcon height='1rem' width='1rem' />` | Icon rendered before the label                                                     |
+| `isContentRight` | `boolean`                                                          | —                                         | Whether the message content is aligned to the right of the message.                |
+| `label`          | `React.ReactNode`                                                  | —                                         | Primary message text                                                               |
+| `labels`         | `Partial<InlineMessageLabels>`                                     | —                                         | Override internal UI labels for internationalization support                       |
+| `size`           | `InlineMessageSize`                                                | `'large'`                                 | Message size and width                                                             |
+| `variant`        | `'info-white' \| 'info-grey' \| 'success' \| 'warning' \| 'error'` | —                                         | Color scheme of the message                                                        |
 
 ### Supporting types
 

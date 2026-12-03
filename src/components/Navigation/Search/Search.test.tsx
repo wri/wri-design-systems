@@ -208,15 +208,6 @@ describe('Search — selection persistence and controlled value', () => {
     expect(screen.getByRole('combobox')).toHaveValue('forest')
   })
 
-  it('still fires the deprecated onQueryChange for backwards compatibility', () => {
-    const onQueryChange = jest.fn()
-    render(<Search options={options} onQueryChange={onQueryChange} />)
-
-    type('forest')
-
-    expect(onQueryChange).toHaveBeenLastCalledWith('forest')
-  })
-
   it('selects the highlighted option via ArrowDown + Enter', () => {
     const onSelect = jest.fn()
     const { container } = render(
