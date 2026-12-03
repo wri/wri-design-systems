@@ -9,6 +9,13 @@ import {
 } from '../../../../lib/theme'
 import { MultiActionButtonProps } from './types'
 
+/**
+ * The public `variant` prop no longer accepts `'negative'`, but the negative
+ * styles are kept here intentionally: the branches below remain in place so
+ * the styling logic is preserved internally.
+ */
+type VariantWithNegative = MultiActionButtonProps['variant'] | 'negative'
+
 export const menuContentStyles = css`
   width: 100%;
   max-width: 12.5rem;
@@ -23,7 +30,7 @@ export const menuContentStyles = css`
  * Trigger segment state colors.
  */
 const getMenuTriggerOpenBackgroundColor = (
-  variant: MultiActionButtonProps['variant'],
+  variant: VariantWithNegative,
   isOpen?: boolean,
 ) => {
   switch (variant) {
@@ -49,7 +56,7 @@ const getMenuTriggerOpenBackgroundColor = (
 }
 
 const getMenuTriggerEmphasizedBorderColor = (
-  variant: MultiActionButtonProps['variant'],
+  variant: VariantWithNegative,
   isOpen?: boolean,
 ) => {
   switch (variant) {
@@ -73,7 +80,7 @@ const getMenuTriggerEmphasizedBorderColor = (
 }
 
 export const getMenuTriggerIconColor = (
-  variant: MultiActionButtonProps['variant'],
+  variant: VariantWithNegative,
   disabled?: boolean,
 ) => {
   if (disabled) return getThemedColor('neutral', 500)

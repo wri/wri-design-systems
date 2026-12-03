@@ -18,7 +18,6 @@ const isFullWidthSize = (size: InlineMessageSize) =>
 export const defaultInlineMessageStyles = (
   size: InlineMessageSize,
   isContentRight?: boolean,
-  hasIcon?: boolean,
 ) => {
   let maxWidth = '14.875rem'
   if (isFullWidthSize(size)) {
@@ -39,10 +38,6 @@ export const defaultInlineMessageStyles = (
     justify-content: ${isContentRight ? 'space-between' : 'flex-start'};
     flex-direction: ${isContentRight ? 'row' : 'column'};
     gap: ${getThemedSpacing(200)};
-
-    button.inline-message-action {
-      margin-left: ${isContentRight || !hasIcon ? 0 : getThemedSpacing(600)};
-    }
   `
 }
 

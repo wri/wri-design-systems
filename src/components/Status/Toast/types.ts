@@ -13,7 +13,6 @@ export type ToastProps = {
   caption?: React.ReactNode
   /**
    * Toast type controlling the icon and color scheme.
-   * `info` is deprecated and maps to `general` — use `general` instead
    */
   type:
     | 'success'
@@ -22,7 +21,6 @@ export type ToastProps = {
     | 'general'
     | 'information'
     | 'loading'
-    | 'info'
   /** Screen position where the toast appears */
   placement:
     | 'top-start'
@@ -47,22 +45,10 @@ export type ToastProps = {
    * labelled borderless dismiss button when an `action` is also present
    */
   closable?: boolean
-  /**
-   * Label on the dismiss button and accessible name of the close (X) button.
-   * @deprecated The close button is icon-only now. Kept for backwards
-   * compatibility; it overrides the dismiss button label and the close button
-   * accessible name
-   */
-  closableLabel?: string
   /** Called when the close or dismiss button is clicked */
   onClose?: () => void
   /** Custom width of the toast */
   width?: string
-  /**
-   * Custom max width of the toast.
-   * @deprecated Use `width` instead
-   */
-  maxWidth?: string
 }
 
 export type ToastComponentProps = {

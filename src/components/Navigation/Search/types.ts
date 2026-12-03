@@ -30,12 +30,6 @@ export type SearchProps = Omit<
   displayResults?: 'none' | 'text' | 'list' | 'custom'
   /** Called with the selected option when a result is selected */
   onSelect?: (selectedOption: ListItemProps) => void
-  /**
-   * Called with the current query whenever it changes.
-   * @deprecated Use `onChange` instead — it fires on typing, selection, and
-   * clear, and is required to drive the controlled `value` prop.
-   */
-  onQueryChange?: (query: string) => void
   /** Called when the clear button is pressed */
   onClear?: () => void
   /**

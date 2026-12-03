@@ -12,6 +12,7 @@ WRI UI Library
   - [Project Theme](#create-the-project-theme)
 - [Components](#components)
 - [Templates](#templates)
+- [Migrations](#migrations)
 - [Building the lib](#building-the-lib)
 - [Publish new version (manual)](#publish-new-version-manual)
 - [PR Label Rules](#pr-label-rules)
@@ -563,6 +564,38 @@ line-height: ${getThemedLineHeight(600)};
 
 ---
 
+## Migrations
+
+Breaking changes are introduced only in `major` releases (see
+[API Changes & Deprecation Policy](#api-changes--deprecation-policy)). Each
+major release below summarizes the breaking changes and links to a migration
+guide with before/after examples.
+
+### Migrating to v3.0.0
+
+The v3.0.0 release removes every deprecated API with no backward
+compatibility. See the [v3.0.0 migration guide](./MIGRATION.md) for detailed
+before/after examples.
+
+Summary of removed APIs:
+
+| Component         | Removed                | Replacement                                          |
+| ----------------- | ---------------------- | ---------------------------------------------------- |
+| MultiActionButton | `variant='negative'`   | other variants, or `Button` (keeps `negative`)       |
+| Combobox          | `initialItems`         | `items`                                              |
+| InlineMessage     | `onActionClick`        | `children` with a `<Button />`                       |
+| InlineMessage     | `actionLabel`          | `children` with a `<Button />`                       |
+| InlineMessage     | `actionButtonVariant`  | `<Button variant={…} />` via `children`              |
+| InlineMessage     | `isButtonRight`        | `isContentRight`                                     |
+| InlineMessage     | `buttonLeftIcon`       | `<Button leftIcon={…} />` via `children`             |
+| InlineMessage     | `buttonRightIcon`      | `<Button rightIcon={…} />` via `children`            |
+| Toast             | `type: 'info'`         | `type: 'general'`                                    |
+| Toast             | `closableLabel`        | internal dismiss label (`labels` on `<Toast />`)     |
+| Toast             | `maxWidth`             | `width`                                              |
+| Search            | `onQueryChange`        | `onChange`                                           |
+
+---
+
 ## Building the lib
 
 ```
@@ -638,6 +671,9 @@ Renaming `isLoading` to `loading`:
 - `minor`: Introduce `loading` while keeping `isLoading` functional and deprecated.
 - `patch`: Fix issues in either prop while preserving compatibility.
 - `major`: Remove `isLoading` after the deprecation period.
+
+For the APIs removed in each major release, see the
+[Migrations](#migrations) section above.
 
 ### Visual Changes
 

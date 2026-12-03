@@ -21,7 +21,6 @@ export type InlineMessageProps = {
   icon?: React.ReactNode
   /**
    * Arbitrary content rendered inside the message (e.g. actions, links, custom markup).
-   * Takes precedence over the deprecated action button props
    */
   children?: React.ReactNode
   /**
@@ -30,21 +29,4 @@ export type InlineMessageProps = {
   isContentRight?: boolean
   /** Override internal UI labels for internationalization support. */
   labels?: Partial<InlineMessageLabels>
-  /** @deprecated Use `children` with a `<Button />` instead. Ignored when `children` is set */
-  onActionClick?: VoidFunction
-  /** @deprecated Use `children` with a `<Button />` instead. Ignored when `children` is set */
-  actionLabel?: string
-  /** @deprecated Use `children` with a `<Button />` instead. Ignored when `children` is set */
-  actionButtonVariant?:
-    | 'primary'
-    | 'secondary'
-    | 'borderless'
-    | 'outline'
-    | 'negative'
-  /** @deprecated Use `isContentRight` instead. Ignored when `isContentRight` is set */
-  isButtonRight?: boolean
-  /** @deprecated Use `children` with a `<Button leftIcon={…} />` instead. Ignored when `children` is set */
-  buttonLeftIcon?: React.ReactNode
-  /** @deprecated Use `children` with a `<Button rightIcon={…} />` instead. Ignored when `children` is set */
-  buttonRightIcon?: React.ReactNode
 }

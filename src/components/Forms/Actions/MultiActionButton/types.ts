@@ -41,7 +41,7 @@ export type MultiActionButtonProps = Omit<
   /** Size of the button. Defaults to `default` */
   size?: 'default' | 'small'
   /** Variant of the button. Defaults to `primary` */
-  variant?: 'primary' | 'secondary' | 'borderless' | 'outline' | 'negative'
+  variant?: 'primary' | 'secondary' | 'borderless' | 'outline'
   /** Override internal UI labels for internationalization support */
   labels?: Partial<MultiActionButtonLabels>
 }

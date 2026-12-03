@@ -50,11 +50,6 @@ const meta = {
       description: 'Handler called when a result is selected',
       control: false,
     },
-    onQueryChange: {
-      description:
-        '@deprecated — use `onChange` instead (fires on typing, selection, and clear)',
-      control: false,
-    },
     onClear: {
       description: 'Handler called when the input is cleared',
       control: false,

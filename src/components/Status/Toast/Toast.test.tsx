@@ -67,29 +67,6 @@ describe('Toast', () => {
     expect(screen.getByText('Label')).toBeInTheDocument()
   })
 
-  it('maps the deprecated info type to general', () => {
-    render(<Toast />)
-    const createSpy = jest.spyOn(toasters['bottom-end'], 'create')
-
-    act(() => {
-      showToast({
-        label: 'Label',
-        type: 'info',
-        placement: 'bottom-end',
-      })
-    })
-
-    expect(createSpy).toHaveBeenCalledWith(
-      expect.objectContaining({ type: 'general' }),
-    )
-    expect(screen.getByText('Label')).toBeInTheDocument()
-
-    // The global Jest config uses `resetMocks: true`, which does not restore
-    // spied methods between tests — restore explicitly so later tests keep
-    // the real store behaviour.
-    createSpy.mockRestore()
-  })
-
   it('renders an information toast', () => {
     render(<Toast />)
     act(() => {
@@ -187,51 +164,6 @@ describe('Toast', () => {
     // The global Jest config uses `resetMocks: true`, which does not restore
     // spied methods between tests — restore explicitly so later tests keep
     // the real store behaviour.
-    createSpy.mockRestore()
-  })
-
-  it('still honours the deprecated maxWidth as width', () => {
-    render(<Toast />)
-    const createSpy = jest.spyOn(toasters['bottom-end'], 'create')
-
-    act(() => {
-      showToast({
-        label: 'Label',
-        type: 'general',
-        placement: 'bottom-end',
-        maxWidth: '15.625rem',
-      })
-    })
-
-    expect(createSpy).toHaveBeenCalledWith(
-      expect.objectContaining({
-        meta: expect.objectContaining({ width: '15.625rem' }),
-      }),
-    )
-
-    createSpy.mockRestore()
-  })
-
-  it('prefers width over the deprecated maxWidth when both are given', () => {
-    render(<Toast />)
-    const createSpy = jest.spyOn(toasters['bottom-end'], 'create')
-
-    act(() => {
-      showToast({
-        label: 'Label',
-        type: 'general',
-        placement: 'bottom-end',
-        width: '20rem',
-        maxWidth: '15.625rem',
-      })
-    })
-
-    expect(createSpy).toHaveBeenCalledWith(
-      expect.objectContaining({
-        meta: expect.objectContaining({ width: '20rem' }),
-      }),
-    )
-
     createSpy.mockRestore()
   })
 

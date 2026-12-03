@@ -54,7 +54,6 @@ const Combobox = ({
   labels,
   noMarginBottom,
   items,
-  initialItems,
   multiple = false,
   showSelectedItems = false,
   value: controlledValue,
@@ -64,7 +63,7 @@ const Combobox = ({
   onQueryChange,
   isLoading = false,
 }: ComboboxProps) => {
-  const resolvedItems = items ?? initialItems ?? []
+  const resolvedItems = items ?? []
   const [createdItems, setCreatedItems] = useState<ComboboxItem[]>([])
   const [uncontrolledValue, setUncontrolledValue] = useState<string[]>(
     defaultValue ?? [],
@@ -103,8 +102,8 @@ const Combobox = ({
   useEffect(() => {
     if (seededKeyRef.current === itemsKey) return
     seededKeyRef.current = itemsKey
-    set(items ?? initialItems ?? [])
-  }, [itemsKey, items, initialItems, set])
+    set(items ?? [])
+  }, [itemsKey, items, set])
 
   const trimmedInput = inputValue.trim()
   const createOptionValue = getCreateOptionValue(trimmedInput)

@@ -190,40 +190,6 @@ const MultiActionButtonDemo = () => (
         }}
       >
         <MultiActionButton
-          variant='negative'
-          mainActionLabel='First Action'
-          mainActionOnClick={() => console.log('first action')}
-          otherActions={[
-            {
-              label: 'Second Action',
-              value: 'second-action',
-              onClick: () => console.log('second action'),
-            },
-          ]}
-        />
-        <MultiActionButton
-          variant='negative'
-          size='small'
-          mainActionLabel='First Action'
-          mainActionOnClick={() => console.log('first action')}
-          otherActions={[
-            {
-              label: 'Second Action',
-              value: 'second-action',
-              onClick: () => console.log('second action'),
-            },
-          ]}
-        />
-      </div>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.625rem',
-          flexWrap: 'wrap',
-        }}
-      >
-        <MultiActionButton
           variant='primary'
           mainActionLabel='First Action'
           mainActionOnClick={() => console.log('first action')}

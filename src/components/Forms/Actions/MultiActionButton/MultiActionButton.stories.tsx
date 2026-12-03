@@ -24,7 +24,7 @@ const meta = {
     variant: {
       description: 'Visual style of the button',
       control: { type: 'select' },
-      options: ['primary', 'secondary', 'borderless', 'outline', 'negative'],
+      options: ['primary', 'secondary', 'borderless', 'outline'],
     },
     size: {
       description: 'Size variant',
@@ -212,47 +212,6 @@ export const OutlineDefault: Story = {
 export const OutlineSmall: Story = {
   args: {
     variant: 'outline',
-    size: 'small',
-    mainActionLabel: 'First Action',
-    mainActionOnClick: () => console.log('first action'),
-    otherActions: [
-      {
-        label: 'Second Action',
-        value: 'second-action',
-        onClick: () => console.log('second action'),
-      },
-      {
-        label: 'Third Action',
-        value: 'third-action',
-        onClick: () => console.log('third action'),
-      },
-    ],
-  },
-}
-
-export const NegativeDefault: Story = {
-  args: {
-    variant: 'negative',
-    mainActionLabel: 'First Action',
-    mainActionOnClick: () => console.log('first action'),
-    otherActions: [
-      {
-        label: 'Second Action',
-        value: 'second-action',
-        onClick: () => console.log('second action'),
-      },
-      {
-        label: 'Third Action',
-        value: 'third-action',
-        onClick: () => console.log('third action'),
-      },
-    ],
-  },
-}
-
-export const NegativeSmall: Story = {
-  args: {
-    variant: 'negative',
     size: 'small',
     mainActionLabel: 'First Action',
     mainActionOnClick: () => console.log('first action'),

@@ -53,7 +53,6 @@ showToast({
 | `ariaLabel`     | `string`                                                                          | —       | Accessible name of the toast. Provide it when `label` is not plain text                                                                      |
 | `caption`       | `React.ReactNode`                                                                 | —       | Secondary toast text rendered under the label                                                                                                |
 | `closable`      | `boolean`                                                                         | —       | Whether the toast can be dismissed. Renders the close (X) button, or the labelled borderless dismiss button when an `action` is also present |
-| `closableLabel` | `string`                                                                          | —       | **Deprecated.** Overrides the dismiss button label and the close button accessible name                                                      |
 | `duration`      | `number`                                                                          | `5000`  | How long the toast stays visible in milliseconds                                                                                             |
 | `hideIcon`      | `boolean`                                                                         | `false` | Hides the icon entirely, including the default type icon                                                                                     |
 | `icon`          | `React.ReactNode`                                                                 | —       | Custom icon replacing the default type icon                                                                                                  |
@@ -61,10 +60,8 @@ showToast({
 | `label`         | `React.ReactNode`                                                                 | —       | Primary toast content. Set `ariaLabel` when it is not plain text                                                                             |
 | `onClose`       | `() => void`                                                                      | —       | Called when the close or dismiss button is clicked                                                                                           |
 | `placement`     | `'top-start' \| 'top' \| 'top-end' \| 'bottom-start' \| 'bottom' \| 'bottom-end'` | —       | Screen position where the toast appears                                                                                                      |
-| `type`          | `'success' \| 'warning' \| 'error' \| 'general' \| 'information' \| 'loading'`    | —       | Toast type controlling the icon and color scheme. The legacy `info` type is deprecated and maps to `general`                                 |
+| `type`          | `'success' \| 'warning' \| 'error' \| 'general' \| 'information' \| 'loading'`    | —       | Toast type controlling the icon and color scheme                                                                                             |
 | `width`         | `string`                                                                          | —       | Custom width of the toast                                                                                                                    |
-
-**Deprecated:** `maxWidth` — use `width` instead. `maxWidth` is still honoured for backwards compatibility.
 
 ### Supporting types
 

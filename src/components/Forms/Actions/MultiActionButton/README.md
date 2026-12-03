@@ -46,7 +46,7 @@ import { MultiActionButton } from '@worldresources/wri-design-systems'
 | `otherActions`        | `{ label: React.ReactNode; value: string; onClick: () => void; disabled?: boolean }[]` | `[]`        | Actions shown in the dropdown menu                           |
 | `rightActionDisabled` | `boolean`                                                                              | —           | Disables only the dropdown trigger (right) segment           |
 | `size`                | `'default' \| 'small'`                                                                 | `'default'` | Size of the button                                           |
-| `variant`             | `'primary' \| 'secondary' \| 'borderless' \| 'outline' \| 'negative'`                  | `'primary'` | Visual style of the button                                   |
+| `variant`             | `'primary' \| 'secondary' \| 'borderless' \| 'outline'`                                | `'primary'` | Visual style of the button                                   |
 
 ### Supporting types
 
@@ -139,7 +139,7 @@ hover/press/focus apply to the hovered or focused segment only):
 | Pressed  | `primary-500` @ 40% tint, pressed segment only                          |
 | Focused  | Light background + 2px `primary-700` ring around the focused segment    |
 | Open     | Trigger keeps the 40% tint while the menu is open, chevron rotated 180° |
-| Disabled | Transparent background, `[PERSON_NAME]` text and chevron, no tint       |
+| Disabled | Transparent background, `neutral-500` text and chevron, no tint       |
 
 ### Small
 
