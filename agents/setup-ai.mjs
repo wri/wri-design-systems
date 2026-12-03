@@ -113,6 +113,9 @@ function ensureGitignoreBlock() {
     '.cursor/rules',
     '.cursor/mcp.json',
     '.vscode/mcp.json',
+    // Generated skill copies — canonical source is agents/skills/
+    '.claude/',
+    '.gemini/',
   ]
   const block = blockLines.join('\n') + '\n'
 
@@ -152,6 +155,10 @@ const mcpCursor = {
       command: 'npx',
       args: ['-y', '@chakra-ui/react-mcp'],
     },
+    atlassian: {
+      url: 'https://mcp.atlassian.com/v1/mcp',
+      type: 'http',
+    },
   },
 }
 
@@ -171,6 +178,10 @@ const mcpVSCode = {
       type: 'stdio',
       command: 'npx',
       args: ['-y', '@chakra-ui/react-mcp'],
+    },
+    atlassian: {
+      type: 'http',
+      url: 'https://mcp.atlassian.com/v1/mcp',
     },
   },
 }
@@ -232,8 +243,8 @@ if (hasCline) {
   skipped.push('Cline (not detected)')
 }
 
-// Skills
-installSkill('ds-ui-creator')
+// Skills (canonical source: agents/skills/ — copied to each IDE's location)
+;['a11y-checker', 'ds-ui-creator', 'pr-description'].forEach(installSkill)
 
 ensureGitignoreBlock()
 

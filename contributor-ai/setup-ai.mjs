@@ -214,8 +214,8 @@ if (hasCline) {
   skipped.push('Cline (not detected)')
 }
 
-// Skills
-installSkill('ds-ui-creator')
+// Skills (canonical source: agents/skills/ — copied to each IDE's location)
+;['a11y-checker', 'ds-ui-creator', 'pr-description'].forEach(installSkill)
 
 // ── Summary ───────────────────────────────────────────────────────
 
