@@ -30,19 +30,26 @@ const meta = {
   ],
   tags: ['autodocs'],
   argTypes: {
-    children: { description: '`children` content', control: false },
-    cite: { description: '`cite` content', control: 'text' },
-    color: { description: 'Quote bar color', control: 'text' },
-    icon: {
-      description: 'Icon rendered instead of the quote bar',
+    children: { description: 'Quote content', control: false },
+    cite: {
+      description: 'Optional citation source rendered below the quote',
+      control: 'text',
+    },
+    className: {
+      description: 'Additional className applied to the blockquote root',
       control: false,
     },
+    color: { description: 'Quote bar color', control: 'text' },
+    icon: {
+      description:
+        'Renders an icon instead of the quote bar - true for the default icon, or pass a custom icon',
+      control: 'boolean',
+    },
     justify: {
-      description: '`justify` alignment',
+      description: 'Aligns the blockquote content',
       control: 'radio',
       options: ['start', 'center', 'end'],
     },
-    className: { description: '`className` value', control: false },
   },
 } satisfies Meta<typeof Blockquote>
 
@@ -62,17 +69,25 @@ export const WithCitation: Story = {
   },
 }
 
+export const WithIcon: Story = {
+  args: {
+    children: demoQuote,
+    cite: 'Author Name',
+    icon: true,
+  },
+}
+
+export const WithCustomIcon: Story = {
+  args: {
+    children: demoQuote,
+    icon: <InfoIcon />,
+  },
+}
+
 export const CustomColor: Story = {
   args: {
     children: demoQuote,
     color: 'red',
-  },
-}
-
-export const WithIcon: Story = {
-  args: {
-    children: demoQuote,
-    icon: <InfoIcon />,
   },
 }
 

@@ -22,7 +22,7 @@ describe('Blockquote', () => {
       <Blockquote cite='Author Name'>Quoted content</Blockquote>,
     )
 
-    expect(screen.getByText('Author Name')).toBeInTheDocument()
+    expect(screen.getByText('— Author Name')).toBeInTheDocument()
     expect(container.querySelector('figcaption > cite')).toBeInTheDocument()
   })
 
@@ -32,11 +32,20 @@ describe('Blockquote', () => {
     expect(container.querySelector('figcaption')).not.toBeInTheDocument()
   })
 
-  it('renders the provided icon instead of the quote bar', () => {
-    const { container } = render(
-      <Blockquote icon={<MapIcon />}>Quoted content</Blockquote>,
+  it('renders the default icon instead of the quote bar when icon is true', () => {
+    const { container } = render(<Blockquote icon>Quoted content</Blockquote>)
+
+    expect(container.querySelector('figure svg')).toBeInTheDocument()
+  })
+
+  it('renders a custom icon instead of the quote bar when a custom icon is passed', () => {
+    const { container, getByTestId } = render(
+      <Blockquote icon={<MapIcon data-testid='custom-icon' />}>
+        Quoted content
+      </Blockquote>,
     )
 
+    expect(getByTestId('custom-icon')).toBeInTheDocument()
     expect(container.querySelector('figure svg')).toBeInTheDocument()
   })
 

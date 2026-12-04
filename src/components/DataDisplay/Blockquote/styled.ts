@@ -12,14 +12,23 @@ export const blockquoteStyles = (color?: string, hasIcon?: boolean) => css`
   border-inline-start: ${hasIcon
     ? 'none'
     : `3px solid ${color || getThemedColor('secondary', 300)}`};
-  color: ${getThemedColor('neutral', 900)};
+  color: ${getThemedColor('neutral', 800)};
   font-size: ${getThemedFontSize(400)};
   line-height: ${getThemedLineHeight(600)};
   font-weight: 400;
   word-break: break-word;
+  gap: ${getThemedSpacing(200)};
+  position: relative;
 
-  & > * + * {
-    margin-top: ${getThemedSpacing(300)};
+  ${hasIcon ? `padding-left: ${getThemedSpacing(600)};` : ''}
+
+  & svg {
+    height: 1rem;
+    width: 1rem;
+    color: ${color || getThemedColor('secondary', 500)};
+    position: absolute;
+    top: 0;
+    left: 0;
   }
 
   & cite {

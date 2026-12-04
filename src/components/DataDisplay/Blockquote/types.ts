@@ -12,8 +12,8 @@ export type BlockquoteProps = Omit<
   className?: string
   /** Quote bar color */
   color?: string
-  /** Icon rendered instead of the quote bar */
-  icon?: React.ReactNode
+  /** Renders an icon instead of the quote bar - true for the default icon, or pass a custom icon */
+  icon?: boolean | React.ReactNode
   /** Aligns the blockquote content */
   justify?: 'start' | 'center' | 'end'
 }
