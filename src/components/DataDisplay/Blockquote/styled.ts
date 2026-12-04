@@ -20,15 +20,15 @@ export const blockquoteStyles = (color?: string, hasIcon?: boolean) => css`
   gap: ${getThemedSpacing(200)};
   position: relative;
 
-  ${hasIcon ? `padding-left: ${getThemedSpacing(600)};` : ''}
+  ${hasIcon ? `padding-inline-start: ${getThemedSpacing(600)};` : ''}
 
-  & svg {
+  & > svg {
     height: 1rem;
     width: 1rem;
     color: ${color || getThemedColor('secondary', 500)};
     position: absolute;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
   }
 
   & cite {
