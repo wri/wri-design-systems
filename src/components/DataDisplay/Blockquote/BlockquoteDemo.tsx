@@ -23,6 +23,9 @@ const BlockquoteDemo = () => (
       <Blockquote color='red'>{demoQuote}</Blockquote>
       <Blockquote justify='center'>{demoQuote}</Blockquote>
       <Blockquote justify='end'>{demoQuote}</Blockquote>
+      <Blockquote cite='Author Name' icon>
+        {demoQuote}
+      </Blockquote>
       <Blockquote icon={<InfoIcon />}>{demoQuote}</Blockquote>
     </div>
   </DemoWrapper>

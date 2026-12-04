@@ -20,14 +20,14 @@ import { Blockquote } from '@worldresources/wri-design-systems'
 
 ## Props
 
-| Prop        | Type                           | Default         | Description                                         |
-| ----------- | ------------------------------ | --------------- | --------------------------------------------------- |
-| `children`  | `React.ReactNode`              | —               | Quote content                                       |
-| `cite`      | `React.ReactNode`              | —               | Optional citation source rendered below the quote   |
-| `className` | `string`                       | —               | Additional className applied to the blockquote root |
-| `color`     | `string`                       | `secondary/300` | Quote bar color                                     |
-| `icon`      | `React.ReactNode`              | —               | Icon rendered instead of the quote bar              |
-| `justify`   | `'start' \| 'center' \| 'end'` | `'start'`       | Aligns the blockquote content                       |
+| Prop        | Type                           | Default         | Description                                                                                 |
+| ----------- | ------------------------------ | --------------- | ------------------------------------------------------------------------------------------- |
+| `children`  | `React.ReactNode`              | —               | Quote content                                                                               |
+| `cite`      | `React.ReactNode`              | —               | Optional citation source rendered below the quote                                           |
+| `className` | `string`                       | —               | Additional className applied to the blockquote root                                         |
+| `color`     | `string`                       | `secondary/300` | Quote bar color                                                                             |
+| `icon`      | `boolean \| React.ReactNode`   | `false`         | Renders an icon instead of the quote bar - true for the default icon, or pass a custom icon |
+| `justify`   | `'start' \| 'center' \| 'end'` | `'start'`       | Aligns the blockquote content                                                               |
 
 ## With citation
 
@@ -47,10 +47,21 @@ import { Blockquote } from '@worldresources/wri-design-systems'
 
 ## With icon
 
-Renders an icon instead of the quote bar.
+Renders the default icon instead of the quote bar.
 
 ```tsx
-<Blockquote icon={<InfoIcon />}>
+<Blockquote icon>
+  Quoted content rendered inside a semantic blockquote element.
+</Blockquote>
+```
+
+## With custom icon
+
+Renders a custom icon instead of the quote bar.
+
+```tsx
+import { InfoIcon } from '@worldresources/wri-design-systems'
+;<Blockquote icon={<InfoIcon />}>
   Quoted content rendered inside a semantic blockquote element.
 </Blockquote>
 ```

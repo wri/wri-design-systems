@@ -4,6 +4,7 @@ import { Blockquote as ChakraBlockquote } from '@chakra-ui/react'
 
 import { blockquoteStyles } from './styled'
 import { BlockquoteProps } from './types'
+import { QuoteIcon } from '../../icons'
 
 const Blockquote = ({
   children,
@@ -19,12 +20,14 @@ const Blockquote = ({
     justify={justify}
   >
     {icon ? (
-      <ChakraBlockquote.Icon asChild>{icon}</ChakraBlockquote.Icon>
+      <ChakraBlockquote.Icon asChild>
+        {icon === true ? <QuoteIcon /> : icon}
+      </ChakraBlockquote.Icon>
     ) : null}
     <ChakraBlockquote.Content>{children}</ChakraBlockquote.Content>
     {cite ? (
       <ChakraBlockquote.Caption>
-        <cite>{cite}</cite>
+        <cite>— {cite}</cite>
       </ChakraBlockquote.Caption>
     ) : null}
   </ChakraBlockquote.Root>
