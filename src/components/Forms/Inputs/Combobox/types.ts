@@ -24,7 +24,9 @@ export type ComboboxProps = {
   disabled?: boolean
   /** Shows the "(optional)" suffix for non-required fields */
   showOptionalLabel?: boolean
-  /** Placeholder text shown when no option is selected */
+  /**
+   * Placeholder text shown when no option is selected. Defaults to `"Type to search"`
+   */
   placeholder?: string
   /** Override internal UI labels for internationalization support */
   labels?: Partial<ComboboxLabels>

@@ -27,8 +27,10 @@ import {
   comboboxEmptyStyles,
   comboboxIndicatorGroupStyles,
   comboboxInputStyles,
+  comboboxItemRowStyles,
   comboboxItemStyles,
   comboboxLoadingStyles,
+  comboboxNewItemBadgeStyles,
   comboboxSelectedItemsStyles,
 } from './styled'
 
@@ -113,6 +115,11 @@ const Combobox = ({
     ![...createdItems, ...resolvedItems].some(
       (item) => item.label.toLowerCase() === trimmedInput.toLowerCase(),
     )
+
+  const resolvedPlaceholder = placeholder ?? l.placeholderLabel
+
+  const isNewCreatedItem = (item: ComboboxItem) =>
+    createdItems.some((created) => created.value === item.value)
 
   const createCollection = useMemo(() => {
     if (!canCreateOption) return null
@@ -240,7 +247,7 @@ const Combobox = ({
       >
         <ChakraCombobox.Control>
           <ChakraCombobox.Input
-            placeholder={placeholder}
+            placeholder={resolvedPlaceholder}
             focusVisibleRing='none'
             css={[
               textInputStyles(size, isFilled),
@@ -258,12 +265,14 @@ const Combobox = ({
             }}
           />
           <ChakraCombobox.IndicatorGroup css={comboboxIndicatorGroupStyles}>
-            <ChakraCombobox.ClearTrigger
-              aria-label={l.clearSelectionLabel}
-              tabIndex={0}
-              focusVisibleRing='none'
-              css={comboboxClearTriggerStyles}
-            />
+            {showSelectedItems ? null : (
+              <ChakraCombobox.ClearTrigger
+                aria-label={l.clearSelectionLabel}
+                tabIndex={0}
+                focusVisibleRing='none'
+                css={comboboxClearTriggerStyles}
+              />
+            )}
             <ChakraCombobox.Trigger aria-label={l.toggleOptionsLabel} />
           </ChakraCombobox.IndicatorGroup>
         </ChakraCombobox.Control>
@@ -303,7 +312,17 @@ const Combobox = ({
                     item={item}
                     key={item.value}
                   >
-                    {item.label}
+                    <span css={comboboxItemRowStyles}>
+                      {item.label}
+                      {isNewCreatedItem(item) ? (
+                        <span
+                          css={comboboxNewItemBadgeStyles}
+                          aria-hidden='true'
+                        >
+                          {l.newOptionLabel}
+                        </span>
+                      ) : null}
+                    </span>
                     <ChakraCombobox.ItemIndicator />
                   </ChakraCombobox.Item>
                 ))}
@@ -316,7 +335,7 @@ const Combobox = ({
               <Tag
                 key={item.value}
                 label={item.label}
-                variant='info-white'
+                variant='info-grey'
                 onClose={() =>
                   handleValueChange(
                     selectedValues.filter((value) => value !== item.value),

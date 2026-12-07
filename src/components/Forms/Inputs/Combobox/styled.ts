@@ -122,6 +122,20 @@ export const comboboxCreateItemStyles = css`
   }
 `
 
+export const comboboxItemRowStyles = css`
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${getThemedSpacing(200)};
+`
+
+export const comboboxNewItemBadgeStyles = css`
+  color: ${getThemedColor('neutral', 800)};
+  font-size: ${getThemedFontSize(300)};
+  line-height: ${getThemedLineHeight(500)};
+`
+
 export const comboboxEmptyStyles = css`
   color: ${getThemedColor('neutral', 700)};
   font-size: ${getThemedFontSize(400)};

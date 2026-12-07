@@ -1,6 +1,13 @@
 /* eslint-disable class-methods-use-this */
 import { serialize, deserialize } from 'v8'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { ChakraProvider, defaultSystem } from '@chakra-ui/react'
 import Combobox from '.'
 import { ComboboxProps } from './types'
@@ -142,7 +149,6 @@ it('clears selected values and resets the async query', async () => {
   const onQueryChange = jest.fn()
   renderCombobox({
     defaultValue: ['co'],
-    showSelectedItems: true,
     onChange,
     onQueryChange,
   })
@@ -156,6 +162,39 @@ it('clears selected values and resets the async query', async () => {
   expect(
     screen.queryByRole('button', { name: 'Colombia tag close button' }),
   ).not.toBeInTheDocument()
+})
+
+it('does not render the clear trigger when selected tags are shown', async () => {
+  renderCombobox({ defaultValue: ['co'], showSelectedItems: true })
+
+  expect(
+    screen.queryByRole('button', { name: 'Clear selection' }),
+  ).not.toBeInTheDocument()
+})
+
+it('marks options created during the session with a NEW badge', async () => {
+  const onChange = jest.fn()
+  renderCombobox({ creatable: true, onChange })
+
+  await open()
+  // Existing options never carry the badge.
+  expect(screen.queryByText('NEW')).not.toBeInTheDocument()
+
+  await type('Chile')
+  await interact(() =>
+    fireEvent.click(screen.getByRole('option', { name: /Create/ })),
+  )
+  expect(onChange).toHaveBeenLastCalledWith(['Chile'])
+
+  // The created option stays in the list for the session, badged NEW. The
+  // badge is aria-hidden, so the option's accessible name stays "Chile".
+  await open()
+  const chileOption = screen.getByRole('option', { name: 'Chile' })
+  expect(within(chileOption).getByText('NEW')).toBeInTheDocument()
+  expect(within(chileOption).getByText('NEW')).toHaveAttribute(
+    'aria-hidden',
+    'true',
+  )
 })
 
 it('creates a trimmed option and preserves its label after items change', async () => {

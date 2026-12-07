@@ -57,7 +57,11 @@ const meta = {
       options: ['small', 'default'],
     },
     disabled: { description: '`disabled` flag', control: 'boolean' },
-    placeholder: { description: '`placeholder` text', control: 'text' },
+    placeholder: {
+      description:
+        '`placeholder` text — defaults to "Type to search"; pass e.g. "Type to search or create new" for creatable fields',
+      control: 'text',
+    },
     labels: { description: '`labels` value', control: false },
     noMarginBottom: {
       description: '`noMarginBottom` flag',
@@ -106,7 +110,6 @@ export const Required: Story = {
   args: {
     label: 'Label',
     caption: 'Caption',
-    placeholder: 'Type to search or add new',
     items: ITEMS,
     required: true,
   },
@@ -116,7 +119,6 @@ export const Optional: Story = {
   args: {
     label: 'Label',
     caption: 'Caption',
-    placeholder: 'Type to search or add new',
     items: ITEMS,
     showOptionalLabel: true,
   },
@@ -126,7 +128,6 @@ export const OptionalNoOptionalLabel: Story = {
   args: {
     label: 'Label',
     caption: 'Caption',
-    placeholder: 'Type to search or add new',
     items: ITEMS,
     showOptionalLabel: false,
   },
@@ -136,7 +137,6 @@ export const Small: Story = {
   args: {
     label: 'Label',
     caption: 'Caption',
-    placeholder: 'Type to search or add new',
     items: ITEMS,
     size: 'small',
     required: true,
@@ -147,7 +147,6 @@ export const Multiple: Story = {
   args: {
     label: 'Label',
     caption: 'Caption',
-    placeholder: 'Type to search or add new',
     items: ITEMS,
     multiple: true,
     showSelectedItems: true,
@@ -159,7 +158,6 @@ export const WithError: Story = {
   args: {
     label: 'Label',
     caption: 'Caption',
-    placeholder: 'Type to search or add new',
     items: ITEMS,
     errorMessage: 'Error Message',
     required: true,
@@ -170,7 +168,6 @@ export const Disabled: Story = {
   args: {
     label: 'Label',
     caption: 'Caption',
-    placeholder: 'Type to search or add new',
     items: ITEMS,
     required: true,
     disabled: true,
@@ -180,8 +177,8 @@ export const Disabled: Story = {
 export const Creatable: Story = {
   args: {
     label: 'Label',
-    caption: 'Caption',
-    placeholder: 'Type to search or add new',
+    caption: 'Type a value that does not match an option to create it',
+    placeholder: 'Type to search or create new',
     items: ITEMS,
     creatable: true,
     required: true,
@@ -196,7 +193,6 @@ export const Controlled: Story = {
         <Combobox
           label='Label'
           caption='Caption'
-          placeholder='Type to search or add new'
           items={ITEMS}
           value={value}
           onChange={setValue}
@@ -216,13 +212,14 @@ export const WithI18nLabels: Story = {
   args: {
     label: 'Categoría',
     caption: 'Selecciona una opción',
-    placeholder: 'Escribe para buscar o agregar nuevo',
     items: SPANISH_ITEMS,
     labels: {
       requiredSymbolLabel: 'obligatorio',
       optionalSuffix: '(opcional)',
       clearSelectionLabel: 'Borrar selección',
       toggleOptionsLabel: 'Mostrar opciones',
+      newOptionLabel: 'NUEVO',
+      placeholderLabel: 'Escribe para buscar',
       noItemsFoundLabel: 'No se encontraron elementos',
       createOptionLabel: (inputValue) => `Crear “${inputValue}”`,
     },
@@ -282,7 +279,6 @@ export const AsyncServerFiltering: Story = {
         onQueryChange={setQuery}
         label='Server-side filtering'
         caption='Users fetched from JSONPlaceholder — type to filter'
-        placeholder='Type to search users'
         showSelectedItems
         multiple
         {...args}
@@ -303,6 +299,8 @@ export const WithI18nContext: Story = {
           optionalSuffix: '(opcional)',
           clearSelectionLabel: 'Borrar selección',
           toggleOptionsLabel: 'Mostrar opciones',
+          newOptionLabel: 'NUEVO',
+          placeholderLabel: 'Escribe para buscar',
           noItemsFoundLabel: 'No se encontraron elementos',
           createOptionLabel: (inputValue) => `Crear “${inputValue}”`,
         },
@@ -314,7 +312,6 @@ export const WithI18nContext: Story = {
   args: {
     label: 'Categoría',
     caption: 'Selecciona una opción',
-    placeholder: 'Escribe para buscar o agregar nuevo',
     items: SPANISH_ITEMS,
   },
 }
