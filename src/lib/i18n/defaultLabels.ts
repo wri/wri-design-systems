@@ -136,6 +136,8 @@ export const defaultLabels: DefaultLabels = {
     toggleOptionsLabel: 'Toggle options',
     noItemsFoundLabel: 'No items found',
     createOptionLabel: (inputValue) => `Create “${inputValue}”`,
+    newOptionLabel: 'NEW',
+    placeholderLabel: 'Type to search',
     loadingLabel: 'Loading',
   },
   // Tier A

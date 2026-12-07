@@ -7,6 +7,20 @@ jest.mock('@chakra-ui/react', () =>
   jest.requireActual('../../../testUtils').createChakraMock(),
 )
 
+// Records the variant each selected-value Tag receives so the design change
+// from `info-white` to `info-grey` stays guarded, while the real Tag still
+// renders for the behavioural assertions below.
+const mockTagVariants: string[] = []
+
+jest.mock('../../Tag', () => ({
+  __esModule: true,
+  default: (props: any) => {
+    mockTagVariants.push(props.variant)
+    const Actual = jest.requireActual('../../Tag').default
+    return <Actual {...props} />
+  },
+}))
+
 describe('Combobox — accessibility', () => {
   it('renders with label and caption and has no violations', async () => {
     const { container } = render(
@@ -57,6 +71,77 @@ describe('Combobox — accessibility', () => {
   })
 })
 
+describe('Combobox — placeholder defaults', () => {
+  const items = [{ label: 'Colombia', value: 'co' }]
+
+  it('defaults to "Type to search"', () => {
+    render(<Combobox label='Country' items={items} />)
+
+    expect(screen.getByRole('textbox')).toHaveAttribute(
+      'placeholder',
+      'Type to search',
+    )
+  })
+
+  it('defaults to "Type to search" when creatable too', () => {
+    render(<Combobox label='Country' items={items} creatable />)
+
+    expect(screen.getByRole('textbox')).toHaveAttribute(
+      'placeholder',
+      'Type to search',
+    )
+  })
+
+  it('prefers the placeholder prop over the defaults', () => {
+    render(<Combobox label='Country' items={items} placeholder='Custom' />)
+
+    expect(screen.getByRole('textbox')).toHaveAttribute('placeholder', 'Custom')
+  })
+
+  it('uses the placeholderLabel override from labels', () => {
+    render(
+      <Combobox
+        label='Country'
+        items={items}
+        labels={{ placeholderLabel: 'Buscar' }}
+      />,
+    )
+
+    expect(screen.getByRole('textbox')).toHaveAttribute('placeholder', 'Buscar')
+  })
+})
+
+describe('Combobox — clear trigger', () => {
+  it('renders the clear trigger when tags are not shown', () => {
+    render(
+      <Combobox
+        label='Country'
+        items={[{ label: 'Colombia', value: 'co' }]}
+        defaultValue={['co']}
+      />,
+    )
+
+    expect(
+      screen.getByRole('button', { name: 'Clear selection' }),
+    ).toBeInTheDocument()
+  })
+
+  it('does not render the clear trigger when selected tags are shown', () => {
+    render(
+      <Combobox
+        label='Country'
+        items={[{ label: 'Colombia', value: 'co' }]}
+        defaultValue={['co']}
+        showSelectedItems
+      />,
+    )
+
+    expect(
+      screen.queryByRole('button', { name: 'Clear selection' }),
+    ).not.toBeInTheDocument()
+  })
+})
+
 describe('Combobox — selection tags', () => {
   it('renders selected items as tags when showSelectedItems is true', () => {
     render(
@@ -97,6 +182,22 @@ describe('Combobox — selection tags', () => {
 
     // Only the dropdown item renders the label — no tag duplicate.
     expect(screen.getAllByText('Colombia').length).toBe(1)
+  })
+
+  it('renders selected tags with the info-grey variant', () => {
+    mockTagVariants.length = 0
+
+    render(
+      <Combobox
+        label='Country'
+        items={[{ label: 'Colombia', value: 'co' }]}
+        defaultValue={['co']}
+        showSelectedItems
+      />,
+    )
+
+    expect(mockTagVariants).toContain('info-grey')
+    expect(mockTagVariants).not.toContain('info-white')
   })
 })
 
@@ -300,7 +401,6 @@ describe('Combobox — server-side filtering (async)', () => {
         items={[{ label: 'Colombia', value: 'co' }]}
         onQueryChange={handleQueryChange}
         defaultValue={['co']}
-        showSelectedItems
       />,
     )
 

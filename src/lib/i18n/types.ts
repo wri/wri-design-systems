@@ -116,6 +116,10 @@ export type ComboboxLabels = {
   noItemsFoundLabel: ReactNodeLabel
   /** Builds the visible text for the create-new-option row. Default: (inputValue) => `Create “${inputValue}”` */
   createOptionLabel: (inputValue: string) => ReactNodeLabel
+  /** Badge shown next to options created during the current session. Default: "NEW" */
+  newOptionLabel: ReactNodeLabel
+  /** Default input placeholder. Default: "Type to search" */
+  placeholderLabel: string
   /**
    * Visually hidden text announced while the dropdown is loading. Rendered as
    * JSX child of the loading status element. Default: "Loading"
