@@ -36,10 +36,12 @@ const SelectValueItem = ({
   placeholder,
   size,
   disabled,
+  showCaptionInTrigger,
 }: {
   placeholder: string
   size: string
   disabled?: boolean
+  showCaptionInTrigger?: boolean
 }) => (
   <SelectValueText placeholder={placeholder}>
     {(items: SelectItemProps[]) => {
@@ -47,7 +49,7 @@ const SelectValueItem = ({
       return (
         <HStack flexDirection='column' alignItems='flex-start'>
           <p css={selectItemLabelStyles(size, disabled)}>{label}</p>
-          {caption ? (
+          {caption && showCaptionInTrigger ? (
             <p css={selectItemCaptionStyles(size, disabled)}>{caption}</p>
           ) : null}
         </HStack>
@@ -98,6 +100,7 @@ const Select = ({
   showOptionalLabel = false,
   value: controlledValue,
   defaultValue,
+  showCaptionInTrigger,
   ...rest
 }: SelectProps) => {
   const l = useLabels('Select', labels)
@@ -175,6 +178,7 @@ const Select = ({
               placeholder={placeholder}
               size={size}
               disabled={disabled}
+              showCaptionInTrigger={showCaptionInTrigger}
             />
           )}
         </SelectTrigger>

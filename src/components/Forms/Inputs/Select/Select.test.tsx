@@ -72,7 +72,7 @@ describe('Select — trigger and value', () => {
     expect(getByText('Colombia')).toBeInTheDocument()
   })
 
-  it('renders the selected item caption', () => {
+  it('renders item captions in the dropdown content', () => {
     const { getByText } = render(
       <Select
         label='Country'

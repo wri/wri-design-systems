@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Dropdown select input. Use `multiple` for multi-select. Provide `items` as `{ label, value }` objects. Use `onChange` to handle selection.',
+          "Dropdown select input. Use `multiple` for multi-select. Provide `items` as `{ label, value }` objects. Use `onChange` to handle selection. Use `showCaptionInTrigger` to show the selected option's caption inside the trigger.",
       },
     },
   },
@@ -32,6 +32,11 @@ const meta = {
     showOptionalLabel: {
       description:
         'Shows the "(optional)" suffix for non-required fields — Default: false',
+      control: 'boolean',
+    },
+    showCaptionInTrigger: {
+      description:
+        "Shows the selected option's caption inside the trigger — Default: false",
       control: 'boolean',
     },
   },
@@ -251,5 +256,33 @@ export const ErrorMessage: Story = {
       },
     ],
     errorMessage: 'Error Message',
+  },
+}
+
+export const ShowCaptionInTrigger: Story = {
+  args: {
+    label: 'Label',
+    caption: 'Caption',
+    placeholder: 'Please select',
+    defaultValue: ['value-2'],
+    items: [
+      {
+        label: 'Label 1',
+        caption: 'Caption 1',
+        value: 'value-1',
+      },
+      {
+        label: 'Label 2',
+        caption: 'Caption 2',
+        value: 'value-2',
+      },
+      {
+        label: 'Label 3',
+        caption: 'Caption 3',
+        value: 'value-3',
+      },
+    ],
+    showCaptionInTrigger: true,
+    required: true,
   },
 }

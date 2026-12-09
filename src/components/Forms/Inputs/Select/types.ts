@@ -44,6 +44,8 @@ export type SelectProps = Omit<
   errorMessage?: string
   /** Allows selecting multiple options, shown as removable tags in the trigger */
   multiple?: boolean
+  /** Shows the caption in the trigger when an option is selected */
+  showCaptionInTrigger?: boolean
   /** Override internal UI labels for internationalization support */
   labels?: Partial<SelectLabels>
 }
