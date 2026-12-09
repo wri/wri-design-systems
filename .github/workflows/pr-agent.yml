@@ -32,10 +32,12 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-          persist-credentials: true
+          # Never persist the token into .git/config of the untrusted PR tree
+          persist-credentials: false
 
       - name: Run OpenCode
-        uses: anomalyco/opencode/github@latest
+        # Pinned to the commit SHA that @latest resolved to at the time of writing
+        uses: anomalyco/opencode/github@1743d1a24e2356b3f631d3d384f44cb9d8359add
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -73,7 +75,7 @@ jobs:
 
             3. Set the description with `gh pr edit ${{ github.event.pull_request.number }} --body "<description>"`.
                - If the PR body is currently empty or only a template placeholder, replace it with the generated description.
-               - If the PR body already has a real description written by the author, append the generated description below it (separated by `\n\n---\n\n`), preserving the original content.
+               - If the PR body already contains a previously generated description (the "## What", "## Why" and "## Changes" sections), replace that section in place; otherwise, if the body has a real author-written description, append the new description below it (separated by `---`), preserving the original content.
 
   pr_agent:
     needs: pr_description
