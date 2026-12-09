@@ -41,21 +41,22 @@ import { Select } from '@worldresources/wri-design-systems'
 
 ## Props
 
-| Prop                | Type                        | Default     | Description                                                                        |
-| ------------------- | --------------------------- | ----------- | ---------------------------------------------------------------------------------- |
-| `caption`           | `string`                    | —           | Helper text rendered below the label                                               |
-| `defaultValue`      | `string[]`                  | `[]`        | Initially selected item values for uncontrolled usage                              |
-| `disabled`          | `boolean`                   | —           | Disables the trigger and dropdown                                                  |
-| `errorMessage`      | `string`                    | —           | Error message rendered below the trigger                                           |
-| `items`             | `SelectItemProps[]`         | —           | Options shown in the dropdown, each with a `label`, optional `caption` and `value` |
-| `label`             | `string`                    | —           | Field label rendered above the trigger                                             |
-| `labels`            | `Partial<SelectLabels>`     | —           | Override internal UI labels for internationalization support                       |
-| `multiple`          | `boolean`                   | —           | Allows selecting multiple options, shown as removable tags in the trigger          |
-| `onChange`          | `(value: string[]) => void` | —           | Called with the selected item values whenever the selection changes                |
-| `placeholder`       | `string`                    | `''`        | Text shown in the trigger when no value is selected                                |
-| `required`          | `boolean`                   | —           | Marks the field as required and shows the required indicator                       |
-| `showOptionalLabel` | `boolean`                   | `false`     | Shows the "(optional)" suffix for non-required fields                              |
-| `size`              | `'default' \| 'small'`      | `'default'` | Controls the trigger and dropdown size                                             |
+| Prop                   | Type                        | Default     | Description                                                                                                     |
+| ---------------------- | --------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
+| `caption`              | `string`                    | —           | Helper text rendered below the label                                                                            |
+| `defaultValue`         | `string[]`                  | `[]`        | Initially selected item values for uncontrolled usage                                                           |
+| `disabled`             | `boolean`                   | —           | Disables the trigger and dropdown                                                                               |
+| `errorMessage`         | `string`                    | —           | Error message rendered below the trigger                                                                        |
+| `items`                | `SelectItemProps[]`         | —           | Options shown in the dropdown, each with a `label`, optional `caption` and `value`                              |
+| `label`                | `string`                    | —           | Field label rendered above the trigger                                                                          |
+| `labels`               | `Partial<SelectLabels>`     | —           | Override internal UI labels for internationalization support                                                    |
+| `multiple`             | `boolean`                   | —           | Allows selecting multiple options, shown as removable tags in the trigger                                       |
+| `onChange`             | `(value: string[]) => void` | —           | Called with the selected item values whenever the selection changes                                             |
+| `placeholder`          | `string`                    | `''`        | Text shown in the trigger when no value is selected                                                             |
+| `required`             | `boolean`                   | —           | Marks the field as required and shows the required indicator                                                    |
+| `showCaptionInTrigger` | `boolean`                   | —           | Shows the selected option's caption under its label inside the trigger (single-select; ignored with `multiple`) |
+| `showOptionalLabel`    | `boolean`                   | `false`     | Shows the "(optional)" suffix for non-required fields                                                           |
+| `size`                 | `'default' \| 'small'`      | `'default'` | Controls the trigger and dropdown size                                                                          |
 
 ### Supporting types
 
@@ -182,6 +183,40 @@ type SelectLabels = {
     },
   ]}
   errorMessage='Error Message'
+  required
+/>
+```
+
+## Show Caption in Trigger
+
+By default, the trigger shows only the selected option's label. Pass
+`showCaptionInTrigger` to render the selected option's caption under its label
+inside the trigger.
+
+```tsx
+<Select
+  label='Label'
+  caption='Caption'
+  placeholder='Please select'
+  defaultValue={['value-2']}
+  items={[
+    {
+      label: 'Label 1',
+      caption: 'Caption 1',
+      value: 'value-1',
+    },
+    {
+      label: 'Label 2',
+      caption: 'Caption 2',
+      value: 'value-2',
+    },
+    {
+      label: 'Label 3',
+      caption: 'Caption 3',
+      value: 'value-3',
+    },
+  ]}
+  showCaptionInTrigger
   required
 />
 ```
