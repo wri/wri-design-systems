@@ -2,22 +2,84 @@ name: PR Agent
 
 # Thin per-repo shim that keeps event wiring local while reusing the
 # centralized workflow logic from the platform repository.
+#
+# Jobs:
+#   pr_description - generates and sets the PR body description once, on
+#                    opened/reopened (opencode + glm-5.3-flash, no files)
+#   pr_agent       - centralized PR review agent, runs after pr_description
 on:
   pull_request_target:
     types: [opened, reopened, synchronize, ready_for_review]
   issue_comment:
     types: [created]
 
-# Collapse superseded runs: on rapid consecutive pushes (or repeated /review
-# comments), each event would otherwise start an independent run, executing
-# multiple paid LLM reviews in parallel for the same PR. A per-PR concurrency
-# group cancels any in-flight run when a newer one starts.
-concurrency:
-  group: pr-agent-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
-  cancel-in-progress: true
-
 jobs:
+  pr_description:
+    # Only run on opened/reopened so it doesn't duplicate the description on
+    # every push (synchronize). Skip forks and PRs labeled "auto-release".
+    if: >-
+      (github.event.action == 'opened' || github.event.action == 'reopened') &&
+      github.event.pull_request.head.repo.fork == false &&
+      !contains(github.event.pull_request.labels.*.name, 'auto-release')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout repository (PR head)
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Run OpenCode
+        uses: anomalyco/opencode/github@latest
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          model: openrouter/z-ai/glm-5.3-flash
+          use_github_token: true
+          prompt: |
+            Analyze this pull request and set its description (body) on GitHub.
+            Do NOT create any files, do NOT commit anything, do NOT add comments to the PR.
+
+            Steps:
+            1. Run `git diff <base>...HEAD` (where <base> is the merge base of `${{ github.event.pull_request.base.ref }}`) to see all changes on this branch.
+            2. Write the description following this exact markdown format:
+
+               ## What
+
+               One sentence explaining what this PR does.
+
+               ## Why
+
+               Brief context on why this change is needed
+
+               ## Changes
+
+               - Bullet points of specific changes made
+               - Group related changes together
+               - Mention any files deleted or renamed
+               - Add some examples of before/after code where helpful
+
+               ## New Props
+
+               - If the PR adds new props to exposed components, list them in a table:
+                 name | type | required | description | default value
+                 (omit this section entirely if there are none)
+
+            3. Set the description with `gh pr edit ${{ github.event.pull_request.number }} --body "<description>"`.
+               - If the PR body is currently empty or only a template placeholder, replace it with the generated description.
+               - If the PR body already has a real description written by the author, append the generated description below it (separated by `\n\n---\n\n`), preserving the original content.
+
   pr_agent:
+    needs: pr_description
+    # Run regardless of the description job's outcome (success or skipped) so
+    # review isn't blocked for forks, auto-release PRs, or description failures.
+    if: always()
     # Tracks @main intentionally: the central workflow is the single source of
     # truth and consumers pick up fixes without per-repo bumps.
     uses: wri/.github/.github/workflows/pr-agent-core.yml@main
@@ -29,3 +91,11 @@ jobs:
     # would hand every repo/org secret to the called workflow.
     secrets:
       OPENROUTER_PR_AGENT: ${{ secrets.OPENROUTER_PR_AGENT }}
+    # Collapse superseded runs: on rapid consecutive pushes (or repeated /review
+    # comments), each event would otherwise start an independent run, executing
+    # multiple paid LLM reviews in parallel for the same PR. A per-PR concurrency
+    # group cancels any in-flight run when a newer one starts. Kept at the job
+    # level so a synchronize event doesn't cancel the pr_description run.
+    concurrency:
+      group: pr-agent-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
+      cancel-in-progress: true
