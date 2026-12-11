@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
 
       - name: Install OpenCode CLI
-        run: npm install --global @opencode/cli
+        run: npm install --global @opencode/cli@2.5.1
 
       - name: Run OpenCode
         env:
