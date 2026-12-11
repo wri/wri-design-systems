@@ -35,21 +35,19 @@ jobs:
           # Never persist the token into .git/config of the untrusted PR tree
           persist-credentials: false
 
+      - name: Install OpenCode CLI
+        run: npm install --global @opencode/cli
+
       - name: Run OpenCode
-        # Pinned to the commit SHA that @latest resolved to at the time of writing
-        uses: anomalyco/opencode/github@1743d1a24e2356b3f631d3d384f44cb9d8359add
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          model: openrouter/z-ai/glm-5.3-flash
-          use_github_token: true
-          prompt: |
+          PROMPT: |
             Analyze this pull request and set its description (body) on GitHub.
             Do NOT create any files, do NOT commit anything, do NOT add comments to the PR.
 
             Steps:
-            1. Run `git diff <base>...HEAD` (where <base> is the merge base of `${{ github.event.pull_request.base.ref }}`) to see all changes on this branch.
+            1. Run `git diff ${{ github.event.pull_request.base.sha }}...HEAD` to see all changes introduced by this pull request.
             2. Write the description following this exact markdown format:
 
                ## What
@@ -73,9 +71,18 @@ jobs:
                  name | type | required | description | default value
                  (omit this section entirely if there are none)
 
-            3. Set the description with `gh pr edit ${{ github.event.pull_request.number }} --body "<description>"`.
+            3. Wrap the generated description in these HTML markers:
+
+              <!-- pr-description-agent:start -->
+              <generated description>
+              <!-- pr-description-agent:end -->
+            4. Set the description with `gh pr edit ${{ github.event.pull_request.number }} --body "<description>"`.
                - If the PR body is currently empty or only a template placeholder, replace it with the generated description.
-               - If the PR body already contains a previously generated description (the "## What", "## Why" and "## Changes" sections), replace that section in place; otherwise, if the body has a real author-written description, append the new description below it (separated by `---`), preserving the original content.
+               - If the PR body already contains a previously generated description (the "## What", "## Why" and "## Changes" sections) or both markers already exist, replace that section in place; otherwise, if the body has a real author-written description, append the new description below it (separated by `---`), preserving the original content.
+        # --standalone: private server so the env-provided API key is picked up (docs' CI pattern)
+        # --auto: headless run must self-approve shell/edit permissions (agent runs git/gh)
+        # --archived: keep CI sessions out of session lists/inbox
+        run: opencode run --standalone --auto --archived --model openrouter/z-ai/glm-5.3-flash "$PROMPT"
 
   pr_agent:
     needs: pr_description
