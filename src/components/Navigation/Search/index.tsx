@@ -177,6 +177,8 @@ const Search = ({
         css={searchContainerStyles}
         data-open={showPortalMenu || undefined}
         data-placement={placement}
+        data-size={size}
+        data-filled={currentValue.length ? 'true' : undefined}
       >
         <ChakraPopover.Anchor>
           <InputGroup
@@ -187,7 +189,15 @@ const Search = ({
                 fill={iconFillColor}
               />
             }
+            startElementProps={{
+              pl: size === 'small' ? '0.5rem' : '1rem',
+              pr: size === 'small' ? '0.5rem' : '0.75rem',
+            }}
             endElement={endElement}
+            endElementProps={{
+              pl: size === 'small' ? '0.5rem' : '0.75rem',
+              pr: size === 'small' ? '0.5rem' : '1rem',
+            }}
           >
             <TextInput
               autoComplete='off'
@@ -197,9 +207,6 @@ const Search = ({
               onBlur={() => setIsFocused(false)}
               value={currentValue}
               label=''
-              style={{
-                paddingLeft: '2.5rem',
-              }}
               type='search'
               aria-label={placeholder || l.filterAriaLabel}
               aria-expanded={resultsVisible}
