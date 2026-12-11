@@ -12,7 +12,13 @@ import Popover from '../../../Overlays/Popover'
 import Tooltip from '../../../Overlays/Tooltip'
 import TextInput from '../TextInput'
 import { RteLinkIcon } from '../../../icons'
-import { getThemedColor, getThemedSpacing } from '../../../../lib/theme'
+import {
+  getThemedColor,
+  getThemedFontSize,
+  getThemedLineHeight,
+  getThemedSpacing,
+} from '../../../../lib/theme'
+import { pxToRem } from '../../../../lib/sizing'
 import { useRichTextEditorContext } from './rich-text-editor-context'
 import {
   isValidHref,
@@ -22,10 +28,13 @@ import {
 export const Link = (
   props: Omit<IconButtonProps, 'icon'> & {
     label?: string
+    title?: string
+    textLabel?: string
+    urlLabel?: string
     urlPlaceholder?: string
     labelPlaceholder?: string
-    labelInputAriaLabel?: string
     applyLabel?: string
+    cancelLabel?: string
     removeLabel?: string
     invalidUrlMessage?: string
   },
@@ -52,10 +61,13 @@ export const Link = (
 
   const {
     label = 'Link',
-    urlPlaceholder = 'http://example.org',
+    title = 'Edit link',
+    textLabel = 'Text',
+    urlLabel = 'Link',
+    urlPlaceholder = 'https://example.org',
     labelPlaceholder = 'Label (optional)',
-    labelInputAriaLabel = 'Link label',
-    applyLabel = 'Apply',
+    applyLabel = 'Save',
+    cancelLabel = 'Cancel',
     removeLabel = 'Remove',
     invalidUrlMessage = 'Please enter a valid URL',
     ...rest
@@ -68,7 +80,7 @@ export const Link = (
     selectionRef.current = { from, to, empty, selectedText }
     const initialValue =
       editor.getAttributes('link')?.href || selectedText || ''
-    setUrlValue(initialValue || 'http://')
+    setUrlValue(initialValue || 'https://')
     setLinkLabelValue(selectedText)
     setErrorMessage('')
   }
@@ -130,31 +142,29 @@ export const Link = (
       disabled={disabled}
       placement='bottom'
       arrowAlignment='center'
-      width={`calc(( ${getThemedSpacing(2800)} + ${getThemedSpacing(2000)} ) * 2)`}
+      width={pxToRem(412)}
       content={
         <Box
           css={{
             display: 'flex',
             flexDirection: 'column',
-            gap: getThemedSpacing(300),
+            gap: getThemedSpacing(400),
           }}
         >
-          <TextInput
-            aria-label={label}
-            placeholder={urlPlaceholder}
-            disabled={disabled}
-            noMarginBottom
-            value={urlValue}
-            onChange={(event) => {
-              setUrlValue(event.target.value)
-              if (errorMessage) {
-                setErrorMessage('')
-              }
+          <Text
+            css={{
+              margin: 0,
+              color: getThemedColor('neutral', 800),
+              fontWeight: 'bold',
+              fontSize: getThemedFontSize(400),
+              lineHeight: getThemedLineHeight(600),
             }}
-          />
+          >
+            {title}
+          </Text>
 
           <TextInput
-            aria-label={labelInputAriaLabel}
+            label={textLabel}
             placeholder={labelPlaceholder}
             disabled={disabled}
             noMarginBottom
@@ -164,27 +174,31 @@ export const Link = (
             }}
           />
 
-          {errorMessage ? (
-            <Text
-              css={{
-                color: getThemedColor('error', 700),
-              }}
-            >
-              {errorMessage}
-            </Text>
-          ) : null}
+          <TextInput
+            label={urlLabel}
+            placeholder={urlPlaceholder}
+            disabled={disabled}
+            noMarginBottom
+            value={urlValue}
+            errorMessage={errorMessage || undefined}
+            onChange={(event) => {
+              setUrlValue(event.target.value)
+              if (errorMessage) {
+                setErrorMessage('')
+              }
+            }}
+          />
 
           <Box
             css={{
               display: 'flex',
-              gap: getThemedSpacing(200),
+              gap: getThemedSpacing(300),
               justifyContent: 'flex-end',
             }}
           >
             {active ? (
               <Button
                 variant='borderless'
-                size='small'
                 label={removeLabel}
                 disabled={disabled}
                 onMouseDown={(event) => event.preventDefault()}
@@ -193,7 +207,13 @@ export const Link = (
             ) : null}
             <Button
               variant='secondary'
-              size='small'
+              label={cancelLabel}
+              disabled={disabled}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => setOpen(false)}
+            />
+            <Button
+              variant='primary'
               label={applyLabel}
               disabled={disabled}
               onMouseDown={(event) => event.preventDefault()}

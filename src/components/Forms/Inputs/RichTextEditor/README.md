@@ -36,7 +36,6 @@ type RichTextEditorControlKey =
   | 'undo'
   | 'redo'
   | 'textType'
-  | 'fontSize'
   | 'alignment'
   | 'bold'
   | 'italic'
@@ -59,9 +58,10 @@ type RichTextEditorControlKey =
   - `Divider`
 - `alignment`: Icon-based alignment dropdown (left, center, right, justify).
 - `bold`, `italic`, `underline`: Support localized icon text via `labels.boldIconText`, `labels.italicIconText`, and `labels.underlineIconText` (for example `B`/`N`, `I`/`K`, `U`/`S`).
-- `link`: Opens an inline popover with URL and optional label inputs instead of browser `prompt`.
+- `link`: Opens an inline popover titled `Edit link` with visibly labelled `Text` and `Link` fields and `Cancel`/`Save` actions (plus `Remove` when editing an existing link) instead of browser `prompt`. All popover strings are customizable via `labels.linkPopoverTitle`, `labels.linkLabelPlaceholder`, `labels.linkUrlPlaceholder`, `labels.linkLabelAriaLabel` (Text field label), `labels.linkUrlLabel` (Link field label), `labels.linkApplyLabel`, `labels.linkCancelLabel`, `labels.linkRemoveLabel`, and `labels.linkInvalidUrlMessage`.
 
 ## Notes
 
 - `onChange` returns HTML markup; use this to render or persist rich text content.
-- The editable area includes default styles for headings, blockquotes, lists, links, and dividers so formatting changes are visible while typing.
+- The editable area includes default styles for headings, blockquotes, lists, links, and dividers so formatting changes are visible while typing. Blockquotes match the `Blockquote` component in its simplest form (left rule, no icon or citation).
+- Dropdown controls (text type, font size, alignment) render as borderless menu buttons per the DS-406 menu button spec.

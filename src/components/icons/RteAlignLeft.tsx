@@ -6,16 +6,16 @@ import { Icon, IconProps } from '@chakra-ui/react'
 export const RteAlignLeftIcon = (props: IconProps) => (
   <Icon {...props}>
     <svg
+      xmlns='http://www.w3.org/2000/svg'
       width='16'
       height='16'
       viewBox='0 0 16 16'
       fill='none'
-      xmlns='http://www.w3.org/2000/svg'
     >
-      <path d='M2 3H14V4.5H2V3Z' fill='black' stroke='none' />
-      <path d='M2 6.5H10V8H2V6.5Z' fill='black' stroke='none' />
-      <path d='M2 10H14V11.5H2V10Z' fill='black' stroke='none' />
-      <path d='M2 13.5H10V15H2V13.5Z' fill='black' stroke='none' />
+      <path
+        d='M0 16V14.2222H16V16H0ZM0 12.4444V10.6667H10.6667V12.4444H0ZM0 8.88889V7.11111H16V8.88889H0ZM0 5.33333V3.55556H10.6667V5.33333H0ZM0 1.77778V0H16V1.77778H0Z'
+        fill='currentColor'
+      />
     </svg>
   </Icon>
 )

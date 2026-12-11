@@ -9,6 +9,7 @@ import {
   useRichTextEditorContext,
 } from './rich-text-editor-context'
 import { richTextEditorContainerStyles } from './styled'
+import { getThemedSpacing } from '../../../../lib/theme'
 
 export interface RichTextEditorRootProps extends BoxProps {
   editor: Editor | null
@@ -45,21 +46,26 @@ export interface RichTextEditorToolbarProps extends StackProps {
   variant?: RichTextEditorToolbarVariant
 }
 
+const commonToolbarStyles: SystemStyleObject = {
+  roundedTop: 'l2',
+  paddingX: getThemedSpacing(300),
+  paddingY: getThemedSpacing(200),
+  gap: getThemedSpacing(400),
+}
+
 const toolbarStylesMap: Record<
   RichTextEditorToolbarVariant,
   SystemStyleObject
 > = {
   fixed: {
     bg: 'bg',
-    roundedTop: 'l2',
     borderBottomWidth: '1px',
-    p: '3',
+    ...commonToolbarStyles,
   },
   floating: {
     bg: 'bg.panel',
-    roundedTop: 'l2',
     shadow: 'sm',
-    p: '3',
+    ...commonToolbarStyles,
   },
 }
 
@@ -101,7 +107,7 @@ export type RichTextEditorControlGroupProps = StackProps
 export const RichTextEditorControlGroup = React.forwardRef<
   HTMLDivElement,
   RichTextEditorControlGroupProps
->((props, ref) => <HStack ref={ref} gap='2' {...props} />)
+>((props, ref) => <HStack ref={ref} gap={getThemedSpacing(400)} {...props} />)
 
 export const RichTextEditor = {
   Root: RichTextEditorRoot,

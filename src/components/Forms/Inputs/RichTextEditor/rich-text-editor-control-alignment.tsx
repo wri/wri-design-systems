@@ -43,9 +43,9 @@ export const Alignment = (
 
   const {
     label = 'Alignment',
-    alignLeftLabel = 'Align left',
-    alignCenterLabel = 'Align center',
-    alignRightLabel = 'Align right',
+    alignLeftLabel = 'Left align',
+    alignCenterLabel = 'Center align',
+    alignRightLabel = 'Right align',
     alignJustifyLabel = 'Justify',
   } = props
 
@@ -81,7 +81,6 @@ export const Alignment = (
     <Menu
       label=''
       triggerAriaLabel={`${label}: ${currentOption?.label || label}`}
-      size='small'
       disabled={disabled}
       triggerLeftIcon={
         <CurrentAlignmentIcon width='0.875rem' height='0.875rem' />
