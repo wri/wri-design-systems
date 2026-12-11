@@ -670,14 +670,20 @@ export type RichTextEditorLabels = {
   linkUrlPlaceholder: string
   /** Placeholder text for link label input in the link popover. */
   linkLabelPlaceholder: string
-  /** Aria-label for link label input in the link popover. */
-  linkLabelAriaLabel: string
-  /** Label for apply action in link popover. */
+  /** Title shown at the top of the link popover. */
+  linkPopoverTitle: string
+  /** Label for the save action in the link popover. */
   linkApplyLabel: string
+  /** Label for the cancel action in the link popover. */
+  linkCancelLabel: string
   /** Label for remove action in link popover. */
   linkRemoveLabel: string
   /** Validation message when URL is invalid in link popover. */
   linkInvalidUrlMessage: string
+  /** Visible label for the link text field in the link popover. */
+  linkLabelAriaLabel: string
+  /** Visible label for the link URL field in the link popover. */
+  linkUrlLabel: string
 }
 
 /**

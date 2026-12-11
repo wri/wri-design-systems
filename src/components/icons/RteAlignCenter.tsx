@@ -6,16 +6,16 @@ import { Icon, IconProps } from '@chakra-ui/react'
 export const RteAlignCenterIcon = (props: IconProps) => (
   <Icon {...props}>
     <svg
+      xmlns='http://www.w3.org/2000/svg'
       width='16'
       height='16'
       viewBox='0 0 16 16'
       fill='none'
-      xmlns='http://www.w3.org/2000/svg'
     >
-      <path d='M1 3H15V4.5H1V3Z' fill='black' stroke='none' />
-      <path d='M4 6.5H12V8H4V6.5Z' fill='black' stroke='none' />
-      <path d='M1 10H15V11.5H1V10Z' fill='black' stroke='none' />
-      <path d='M4 13.5H12V15H4V13.5Z' fill='black' stroke='none' />
+      <path
+        d='M0 16V14.2222H16V16H0ZM3.55556 12.4444V10.6667H12.4444V12.4444H3.55556ZM0 8.88889V7.11111H16V8.88889H0ZM3.55556 5.33333V3.55556H12.4444V5.33333H3.55556ZM0 1.77778V0H16V1.77778H0Z'
+        fill='currentColor'
+      />
     </svg>
   </Icon>
 )

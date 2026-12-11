@@ -22,10 +22,10 @@ import {
 export const FontFamily = createOptionControl({
   label: 'Text Type',
   options: [
-    { value: 'normalText', label: 'Normal text' },
     { value: 'heading1', label: 'Heading 1' },
     { value: 'heading2', label: 'Heading 2' },
     { value: 'heading3', label: 'Heading 3' },
+    { value: 'normalText', label: 'Normal text' },
     { value: 'blockquote', label: 'Quote' },
     { value: 'divider', label: 'Divider' },
   ],
@@ -37,11 +37,6 @@ export const FontFamily = createOptionControl({
     return 'normalText'
   },
   command: (editor, value) => {
-    if (value === 'normalText') {
-      editor.chain().focus().setParagraph().run()
-      return
-    }
-
     if (value === 'heading1') {
       editor.chain().focus().setHeading({ level: 1 }).run()
       return
@@ -54,6 +49,11 @@ export const FontFamily = createOptionControl({
 
     if (value === 'heading3') {
       editor.chain().focus().setHeading({ level: 3 }).run()
+      return
+    }
+
+    if (value === 'normalText') {
+      editor.chain().focus().setParagraph().run()
       return
     }
 

@@ -112,7 +112,7 @@ describe('RichTextEditor — accessibility', () => {
 
 describe('RichTextEditor — visibleControls', () => {
   it('renders the default control set', () => {
-    const { getByRole } = render(<RichTextEditor />)
+    const { getByRole, queryByRole } = render(<RichTextEditor />)
 
     expect(getByRole('button', { name: 'Undo' })).toBeInTheDocument()
     expect(getByRole('button', { name: 'Redo' })).toBeInTheDocument()
@@ -120,7 +120,8 @@ describe('RichTextEditor — visibleControls', () => {
     expect(
       getByRole('button', { name: 'Text Type: Normal text' }),
     ).toBeInTheDocument()
-    expect(getByRole('button', { name: 'Font Size: 16px' })).toBeInTheDocument()
+    // Font size is opt-in; it is not part of the default toolbar.
+    expect(queryByRole('button', { name: 'Font Size: 16px' })).toBeNull()
     expect(
       getByRole('button', { name: 'Alignment: Align left' }),
     ).toBeInTheDocument()
@@ -132,6 +133,14 @@ describe('RichTextEditor — visibleControls', () => {
     expect(getByRole('button', { name: 'Ordered List' })).toBeInTheDocument()
     expect(getByRole('button', { name: 'Link' })).toBeInTheDocument()
     expect(getByRole('button', { name: 'Image' })).toBeInTheDocument()
+  })
+
+  it('renders the font size control when explicitly requested', () => {
+    const { getByRole } = render(
+      <RichTextEditor visibleControls={['fontSize']} />,
+    )
+
+    expect(getByRole('button', { name: 'Font Size: 16px' })).toBeInTheDocument()
   })
 
   it('renders only the requested controls', () => {
@@ -162,13 +171,15 @@ describe('RichTextEditor — visibleControls', () => {
     expect(getAllByRole('button', { name: 'Link' })).toHaveLength(1)
   })
 
-  it('renders the bold and italic icon glyphs', () => {
+  it('renders svg icons for the bold and italic controls', () => {
     const { getByRole } = render(<RichTextEditor />)
 
-    expect(getByRole('button', { name: 'Bold (B)' }).textContent).toContain('B')
-    expect(getByRole('button', { name: 'Italic (I)' }).textContent).toContain(
-      'I',
-    )
+    expect(
+      getByRole('button', { name: 'Bold (B)' }).querySelector('svg'),
+    ).toBeInTheDocument()
+    expect(
+      getByRole('button', { name: 'Italic (I)' }).querySelector('svg'),
+    ).toBeInTheDocument()
   })
 })
 

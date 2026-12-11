@@ -6,16 +6,15 @@ import { Icon, IconProps } from '@chakra-ui/react'
 export const RteItalicIcon = (props: IconProps) => (
   <Icon {...props}>
     <svg
-      width='13'
-      height='13'
-      viewBox='0 0 13 13'
-      fill='none'
       xmlns='http://www.w3.org/2000/svg'
+      width='16'
+      height='16'
+      viewBox='0 0 16 16'
+      fill='none'
     >
       <path
-        d='M13 1.44444V0H3.61111V1.44444H7.32333L4.16722 11.5556H0V13H9.38889V11.5556H5.67667L8.83278 1.44444H13Z'
-        fill='black'
-        stroke='none'
+        d='M0.5 16V13.1429H5.07143L8.5 2.85714H3.92857V0H15.3571V2.85714H11.3571L7.92857 13.1429H11.9286V16H0.5Z'
+        fill='currentColor'
       />
     </svg>
   </Icon>

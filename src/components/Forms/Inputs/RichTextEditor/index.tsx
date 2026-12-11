@@ -28,7 +28,6 @@ const DEFAULT_VISIBLE_CONTROLS: RichTextEditorControlKey[] = [
   'redo',
   'textType',
   'alignment',
-  'fontSize',
   'bold',
   'italic',
   'underline',
@@ -116,6 +115,8 @@ const RichTextEditor = ({
           {visibleControls.includes('redo') ? (
             <Control.Redo label={l.redoTooltip} />
           ) : null}
+        </RichTextEditorPrimitives.ControlGroup>
+        <RichTextEditorPrimitives.ControlGroup>
           {visibleControls.includes('textType') ? (
             <Control.FontFamily label={l.textTypeTooltip} />
           ) : null}
@@ -131,82 +132,40 @@ const RichTextEditor = ({
           {visibleControls.includes('fontSize') ? (
             <Control.FontSize label={l.fontSizeTooltip} />
           ) : null}
+        </RichTextEditorPrimitives.ControlGroup>
+        <RichTextEditorPrimitives.ControlGroup>
           {visibleControls.includes('bold') ? (
-            <Control.Bold
-              label={l.boldTooltip}
-              icon={
-                <strong
-                  css={{
-                    fontSize: getThemedFontSize(600),
-                    lineHeight: 1,
-                  }}
-                >
-                  {l.boldIconText}
-                </strong>
-              }
-            />
+            <Control.Bold label={l.boldTooltip} />
           ) : null}
           {visibleControls.includes('italic') ? (
-            <Control.Italic
-              label={l.italicTooltip}
-              icon={
-                <em
-                  css={{
-                    fontStyle: 'italic',
-                    fontSize: getThemedFontSize(600),
-                    lineHeight: 1,
-                  }}
-                >
-                  {l.italicIconText}
-                </em>
-              }
-            />
+            <Control.Italic label={l.italicTooltip} />
           ) : null}
           {visibleControls.includes('underline') ? (
-            <Control.Underline
-              label={l.underlineTooltip}
-              icon={
-                <span
-                  css={{
-                    fontSize: getThemedFontSize(600),
-                    lineHeight: 1,
-                    textDecoration: 'underline',
-                  }}
-                >
-                  {l.underlineIconText}
-                </span>
-              }
-            />
+            <Control.Underline label={l.underlineTooltip} />
           ) : null}
           {visibleControls.includes('strikethrough') ? (
-            <Control.Strikethrough
-              label={l.strikethroughTooltip}
-              icon={
-                <span
-                  css={{
-                    fontSize: getThemedFontSize(600),
-                    lineHeight: 1,
-                    textDecoration: 'line-through',
-                  }}
-                >
-                  {l.strikethroughIconText}
-                </span>
-              }
-            />
+            <Control.Strikethrough label={l.strikethroughTooltip} />
           ) : null}
+        </RichTextEditorPrimitives.ControlGroup>
+        <RichTextEditorPrimitives.ControlGroup>
           {visibleControls.includes('bulletList') ? (
             <Control.BulletList label={l.bulletListTooltip} />
           ) : null}
           {visibleControls.includes('orderedList') ? (
             <Control.OrderedList label={l.orderedListTooltip} />
           ) : null}
+        </RichTextEditorPrimitives.ControlGroup>
+        <RichTextEditorPrimitives.ControlGroup>
           {visibleControls.includes('link') ? (
             <Control.Link
               label={l.linkTooltip}
+              title={l.linkPopoverTitle}
               urlPlaceholder={l.linkUrlPlaceholder}
               labelPlaceholder={l.linkLabelPlaceholder}
-              labelInputAriaLabel={l.linkLabelAriaLabel}
+              textLabel={l.linkLabelAriaLabel}
+              urlLabel={l.linkUrlLabel}
               applyLabel={l.linkApplyLabel}
+              cancelLabel={l.linkCancelLabel}
               removeLabel={l.linkRemoveLabel}
               invalidUrlMessage={l.linkInvalidUrlMessage}
             />

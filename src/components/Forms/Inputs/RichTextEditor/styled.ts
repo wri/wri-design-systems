@@ -1,3 +1,4 @@
+import { css } from '@emotion/react'
 import type { SystemStyleObject } from '@chakra-ui/react'
 import {
   getThemedBorderWidth,
@@ -36,8 +37,7 @@ export const richTextEditorContainerStyles: SystemStyleObject = {
       listStyleType: 'decimal',
     },
     '& a': {
-      color: getThemedColor('primary', 700),
-      textDecoration: 'underline',
+      color: getThemedColor('secondary', 500),
       cursor: 'pointer',
     },
     '& h1': {
@@ -59,10 +59,14 @@ export const richTextEditorContainerStyles: SystemStyleObject = {
       color: getThemedColor('neutral', 900),
     },
     '& blockquote': {
-      marginInline: 0,
-      paddingInlineStart: getThemedSpacing(500),
+      margin: 0,
+      paddingInline: getThemedSpacing(500),
       borderInlineStart: `3px solid ${getThemedColor('secondary', 300)}`,
-      color: getThemedColor('neutral', 900),
+      color: getThemedColor('neutral', 800),
+      fontSize: getThemedFontSize(400),
+      lineHeight: getThemedLineHeight(600),
+      fontWeight: 400,
+      wordBreak: 'break-word',
     },
     '& hr': {
       border: 0,

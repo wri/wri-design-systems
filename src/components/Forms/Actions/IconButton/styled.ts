@@ -34,7 +34,8 @@ export const iconButtonStyles = css`
     );
   }
 
-  &:active:not(:disabled):not([data-disabled]) {
+  &:active:not(:disabled):not([data-disabled]),
+  &[aria-pressed='true']:not(:disabled):not([data-disabled]) {
     background-color: color-mix(
       in srgb,
       ${getThemedColor('primary', 500)} 40%,
