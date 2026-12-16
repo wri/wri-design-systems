@@ -101,7 +101,6 @@ const QualitativeAttribute = ({
             variant='borderless'
             label={String(buttonText)}
             rightIcon={isShown ? <HideIcon /> : <ShowIcon />}
-            aria-pressed={isShown}
             aria-labelledby={`${combinedAriaId} ${labelId}`}
             onClick={handleOnClick}
           />

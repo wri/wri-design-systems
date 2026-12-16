@@ -7,32 +7,42 @@ jest.mock('@chakra-ui/react', () =>
   jest.requireActual('../../testUtils').createChakraMock(),
 )
 
+const intersectionTriggers = new WeakMap<
+  Element,
+  (isIntersecting: boolean) => void
+>()
+
 /**
  * Minimal IntersectionObserver stub so tests can drive the visibility
  * callbacks the component uses to move focus to its heading.
  */
 class MockIntersectionObserver implements IntersectionObserver {
   readonly root: Element | null = null
+
   readonly rootMargin = ''
+
   readonly thresholds: ReadonlyArray<number> = []
 
   constructor(private callback: IntersectionObserverCallback) {}
 
   observe(target: Element): void {
-    ;(target as any).__triggerIntersection = (isIntersecting: boolean) =>
+    intersectionTriggers.set(target, (isIntersecting: boolean) =>
       this.callback(
         [{ isIntersecting } as unknown as IntersectionObserverEntry],
         this,
-      )
+      ),
+    )
   }
 
-  unobserve(): void {}
+  // No-op stubs: the interface only requires them to exist.
+  // eslint-disable-next-line class-methods-use-this
+  unobserve = (): void => {}
 
-  disconnect(): void {}
+  // eslint-disable-next-line class-methods-use-this
+  disconnect = (): void => {}
 
-  takeRecords(): IntersectionObserverEntry[] {
-    return []
-  }
+  // eslint-disable-next-line class-methods-use-this
+  takeRecords = (): IntersectionObserverEntry[] => []
 }
 
 describe('BaseMap', () => {
@@ -146,7 +156,7 @@ describe('BaseMap', () => {
     const root = container.firstElementChild as HTMLElement
 
     act(() => {
-      ;(root as any).__triggerIntersection(true)
+      intersectionTriggers.get(root)?.(true)
     })
 
     expect(heading).toHaveFocus()

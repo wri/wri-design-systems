@@ -14,8 +14,8 @@ jest.mock('@chakra-ui/react', () =>
  * component only reacts to snap changes through that callback plus the ref.
  */
 jest.mock('react-spring-bottom-sheet', () => {
-  const React = require('react')
-  const { useEffect } = require('react')
+  const React = jest.requireActual('react')
+  const { useEffect } = jest.requireActual('react')
 
   let lastProps: any = null
 

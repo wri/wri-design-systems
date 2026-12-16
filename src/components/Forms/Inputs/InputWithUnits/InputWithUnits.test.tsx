@@ -48,6 +48,8 @@ describe('InputWithUnits — structure', () => {
     const unit = getAllByLabelText('Distance unit')[0]
 
     expect(
+      // compareDocumentPosition returns a bitmask, so bitwise AND is required.
+      // eslint-disable-next-line no-bitwise
       value.compareDocumentPosition(unit) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
   })
@@ -61,6 +63,8 @@ describe('InputWithUnits — structure', () => {
     const unit = getAllByLabelText('Distance unit')[0]
 
     expect(
+      // compareDocumentPosition returns a bitmask, so bitwise AND is required.
+      // eslint-disable-next-line no-bitwise
       unit.compareDocumentPosition(value) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
   })

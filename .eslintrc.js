@@ -16,6 +16,36 @@ module.exports = {
     project: ['./tsconfig.eslint.json'],
     tsconfigRootDir: __dirname,
   },
+  overrides: [
+    {
+      files: ['src/interfaces/**/*.{ts,tsx}'],
+      excludedFiles: [
+        '**/*.stories.tsx',
+        'src/interfaces/Interfaces.test.tsx',
+        // Non-layout adapters; see the migration plan's documented exceptions.
+        'src/interfaces/shared/icons/Ai.tsx',
+        'src/interfaces/shared/icons/Columns.tsx',
+        'src/interfaces/shared/icons/Filter.tsx',
+        'src/interfaces/shared/icons/Sidebar.tsx',
+        'src/interfaces/shared/useResponsiveFlags.ts',
+        'src/interfaces/Charts/Loader.tsx',
+      ],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          {
+            patterns: [
+              {
+                group: ['@chakra-ui/react'],
+                message:
+                  'Use semantic HTML + Tailwind for Interfaces layout. See docs/plans/interfaces-tailwind-migration.md.',
+              },
+            ],
+          },
+        ],
+      },
+    },
+  ],
   rules: {
     '@typescript-eslint/no-unused-vars': 'off',
     // Require braces in arrow function body as needed
