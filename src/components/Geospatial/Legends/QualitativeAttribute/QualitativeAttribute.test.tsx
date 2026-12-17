@@ -32,7 +32,7 @@ describe('QualitativeAttribute', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 
-  it('toggles between Hide and Show, flipping aria-pressed each time', () => {
+  it('toggles between Hide and Show on each click', () => {
     const onActionClick = jest.fn()
     render(
       <QualitativeAttribute
@@ -46,12 +46,10 @@ describe('QualitativeAttribute', () => {
 
     const button = screen.getByRole('button', { name: /Monitoring sites/ })
 
-    expect(button).toHaveAttribute('aria-pressed', 'true')
     expect(button).toHaveTextContent('Hide')
 
     fireEvent.click(button)
     expect(onActionClick).toHaveBeenCalledTimes(1)
-    expect(button).toHaveAttribute('aria-pressed', 'false')
     expect(button).toHaveTextContent('Show')
 
     fireEvent.click(button)

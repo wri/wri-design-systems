@@ -10,18 +10,22 @@ jest.mock('@chakra-ui/react', () =>
 global.ResizeObserver = class ResizeObserver
   implements globalThis.ResizeObserver
 {
-  observe(_target: Element, _options?: ResizeObserverOptions): void {}
+  // No-op stubs: the interface only requires them to exist.
+  // eslint-disable-next-line class-methods-use-this
+  observe = (_target: Element, _options?: ResizeObserverOptions): void => {}
 
-  unobserve(_target: Element): void {}
+  // eslint-disable-next-line class-methods-use-this
+  unobserve = (_target: Element): void => {}
 
-  disconnect(): void {}
+  // eslint-disable-next-line class-methods-use-this
+  disconnect = (): void => {}
 }
 
 describe('MapControlsToolbar', () => {
   it('renders every map control with its accessible name and has no a11y violations', async () => {
     const { container } = render(<MapControlsToolbar />)
 
-    for (const name of [
+    const controls = [
       'Zoom in',
       'Zoom out',
       'Expand',
@@ -29,9 +33,11 @@ describe('MapControlsToolbar', () => {
       'Print',
       'Settings',
       'Help',
-    ]) {
+    ]
+
+    controls.forEach((name) => {
       expect(screen.getByRole('button', { name })).toBeInTheDocument()
-    }
+    })
     expect(
       screen.getByRole('toolbar', { name: 'Map controls toolbar' }),
     ).toBeInTheDocument()

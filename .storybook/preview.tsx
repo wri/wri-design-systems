@@ -1,4 +1,5 @@
 import React from 'react'
+import './globals.css'
 import { Global, css } from '@emotion/react'
 import { MemoryRouter } from 'react-router-dom'
 import { ChakraProvider } from '@chakra-ui/react'

@@ -319,7 +319,9 @@ describe('Search — disclosure closes when the value becomes empty', () => {
           onChange={setValue}
           {...customProps}
         />
-        <button onClick={() => setValue('Forest monitor')}>set value</button>
+        <button type='button' onClick={() => setValue('Forest monitor')}>
+          set value
+        </button>
       </>
     )
   }

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { axe } from 'jest-axe'
 
-import * as icons from './index'
+import * as icons from '.'
 
 jest.mock('@chakra-ui/react', () =>
   jest.requireActual('../testUtils').createChakraMock(),
@@ -29,11 +29,11 @@ describe('icons', () => {
       </div>,
     )
 
-    for (const name of svgIconNames) {
+    svgIconNames.forEach((name) => {
       expect(
         container.querySelector(`[data-testid="${name}"] svg`),
       ).not.toBeNull()
-    }
+    })
   })
 
   it('renders the numeric badge icon with its value', () => {
