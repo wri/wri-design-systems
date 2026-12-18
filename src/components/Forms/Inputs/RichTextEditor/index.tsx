@@ -116,7 +116,9 @@ const RichTextEditor = ({
             <Control.Redo label={l.redoTooltip} />
           ) : null}
         </RichTextEditorPrimitives.ControlGroup>
-        <RichTextEditorPrimitives.ControlGroup>
+        <RichTextEditorPrimitives.ControlGroup
+          css={{ button: { fontWeight: 'normal' } }}
+        >
           {visibleControls.includes('textType') ? (
             <Control.FontFamily label={l.textTypeTooltip} />
           ) : null}

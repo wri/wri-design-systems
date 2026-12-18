@@ -79,7 +79,15 @@ export const RichTextEditorToolbar = React.forwardRef<
     <HStack
       ref={ref}
       flexWrap='wrap'
-      separator={<StackSeparator h='5' alignSelf='center' />}
+      separator={
+        <StackSeparator
+          h='3'
+          alignSelf='center'
+          style={{
+            margin: '0',
+          }}
+        />
+      }
       css={[toolbarStylesMap[variant], css]}
       {...rest}
     />
