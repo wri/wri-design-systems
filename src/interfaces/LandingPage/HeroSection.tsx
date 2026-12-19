@@ -45,7 +45,7 @@ export const HeroSection = () => (
 
     <div className='hidden lg:block absolute top-1/2 -translate-y-1/2 right-0 w-[60%] xl:w-[50%] translate-x-[30%]'>
       <img
-        src='/images/computer-mockup-full.png'
+        src='./images/computer-mockup-full.png'
         alt='Restoration Diagnostic tool interface'
         width={1290}
         height={840}

@@ -27,7 +27,7 @@ export const TargetAudienceSection = () => (
       <div className='flex-1 w-full'>
         <div className='relative rounded-2xl overflow-hidden aspect-4/3'>
           <img
-            src='/images/is-this-tool-for-you.jpg'
+            src='./images/is-this-tool-for-you.jpg'
             alt='People working in a restoration landscape'
             className='absolute inset-0 h-full w-full object-cover'
           />

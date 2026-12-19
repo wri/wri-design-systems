@@ -28,3 +28,13 @@ Brief context on why this change is needed
 
 - List any new props added to exposed components in a table:
   name | type | required | description | default value
+
+## Deprecated Props
+
+- List any deprecated props in a table:
+  name | type | description | related Component
+
+## Deleted Props
+
+- List any deleted props in a table:
+  name | type | description | related Component

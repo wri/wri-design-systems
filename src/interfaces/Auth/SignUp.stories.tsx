@@ -17,7 +17,8 @@ const SignUpComposition = () => (
         <p className='text-3xl font-bold mb-2'>Create an account</p>
         <div className='flex gap-4 mb-6'>
           <a
-            href='/?path=/docs/interfaces-auth-sign-in--docs'
+            href='./?path=/story/interfaces-auth-sign-in--sign-in'
+            target='_top'
             className='text-base underline text-primary-700 font-bold'
           >
             Already have an account?
@@ -66,6 +67,13 @@ const SignUpComposition = () => (
 const meta = {
   title: 'Interfaces/Auth/Sign Up',
   component: SignUpComposition,
+  decorators: [
+    (Story) => (
+      <div style={{ width: '1300px', flexShrink: 0, margin: '0 auto' }}>
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -75,7 +83,6 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs'],
 } satisfies Meta<typeof SignUpComposition>
 
 export default meta
@@ -83,7 +90,7 @@ type Story = StoryObj<typeof meta>
 
 export const SignUp: Story = {
   render: () => (
-    <div className='min-w-300 max-w-360 mx-auto'>
+    <div className='min-w-300 max-w-360 mx-auto pb-5'>
       <SignUpComposition />
     </div>
   ),

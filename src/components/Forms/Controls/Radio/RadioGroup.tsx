@@ -9,7 +9,7 @@ const RadioGroup = ({
   children,
   horizontal = false,
   name,
-  value = '',
+  value,
   onChange,
   customGap,
   ...rest
@@ -26,7 +26,7 @@ const RadioGroup = ({
   return (
     <ChakraRadioGroup.Root
       onValueChange={handleOnChange}
-      value={value}
+      {...(value !== undefined ? { value } : {})}
       {...rest}
     >
       <HStack

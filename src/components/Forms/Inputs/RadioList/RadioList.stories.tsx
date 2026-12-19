@@ -1,9 +1,10 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React from 'react'
+import React, { useState } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react'
 import { fn } from '@storybook/test'
 import RadioListStory from '.'
+import type { RadioListProps } from './types'
 
 const meta = {
   title: 'Forms/Inputs/Radio List',
@@ -32,7 +33,7 @@ const meta = {
     caption: { description: '`caption` text', control: 'text' },
     name: { description: '`name` text', control: 'text' },
     radios: { description: '`radios` value', control: false },
-    defaultValue: { description: '`defaultValue` text', control: 'text' },
+    value: { description: '`value` text (controlled)', control: 'text' },
     onCheckedChange: {
       description: '`onCheckedChange` handler',
       control: false,
@@ -56,6 +57,25 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+const InteractiveRadioList = ({
+  value: initialValue,
+  ...props
+}: RadioListProps) => {
+  const [value, setValue] = useState(initialValue)
+
+  return (
+    <RadioListStory
+      {...props}
+      value={value}
+      onCheckedChange={(_, selectedValue) => setValue(selectedValue)}
+    />
+  )
+}
+
+const renderInteractive = (args: RadioListProps) => (
+  <InteractiveRadioList key={args.value} {...args} />
+)
 
 export const RadioList: Story = {
   args: {
@@ -103,12 +123,12 @@ export const Optional: Story = {
   },
 }
 
-export const WithDefaultValue: Story = {
+export const WithValue: Story = {
   args: {
     label: 'Label',
     caption: 'Caption',
     name: 'radio-list-2',
-    defaultValue: 'radio-2',
+    value: 'radio-2',
     radios: [
       {
         children: 'Radio 1',
@@ -125,6 +145,7 @@ export const WithDefaultValue: Story = {
     ],
     required: true,
   },
+  render: renderInteractive,
 }
 
 export const Horizontal: Story = {
@@ -132,7 +153,7 @@ export const Horizontal: Story = {
     label: 'Label',
     caption: 'Caption',
     name: 'radio-list-3',
-    defaultValue: 'radio-2',
+    value: 'radio-2',
     radios: [
       {
         children: 'Radio 1',
@@ -150,6 +171,7 @@ export const Horizontal: Story = {
     required: true,
     horizontal: true,
   },
+  render: renderInteractive,
 }
 
 export const WithErrorMessage: Story = {
@@ -157,7 +179,7 @@ export const WithErrorMessage: Story = {
     label: 'Label',
     caption: 'Caption',
     name: 'radio-list-2',
-    defaultValue: 'radio-2',
+    value: 'radio-2',
     errorMessage: 'Error Message',
     radios: [
       {
@@ -175,6 +197,7 @@ export const WithErrorMessage: Story = {
     ],
     required: true,
   },
+  render: renderInteractive,
 }
 
 export const CardVariant: Story = {
@@ -182,7 +205,7 @@ export const CardVariant: Story = {
     label: 'Label',
     caption: 'Caption',
     name: 'radio-list-2',
-    defaultValue: 'radio-2',
+    value: 'radio-2',
     radios: [
       {
         children: 'Radio 1',
@@ -202,7 +225,7 @@ export const CardVariant: Story = {
   },
   render: (args) => (
     <div style={{ width: '22.875rem' }}>
-      <RadioListStory {...args} />
+      <InteractiveRadioList key={args.value} {...args} />
     </div>
   ),
 }
@@ -212,7 +235,7 @@ export const CardVariantWithErrorMessage: Story = {
     label: 'Label',
     caption: 'Caption',
     name: 'radio-list-2',
-    defaultValue: 'radio-2',
+    value: 'radio-2',
     errorMessage: 'Error Message',
     radios: [
       {
@@ -233,7 +256,7 @@ export const CardVariantWithErrorMessage: Story = {
   },
   render: (args) => (
     <div style={{ width: '22.875rem' }}>
-      <RadioListStory {...args} />
+      <InteractiveRadioList key={args.value} {...args} />
     </div>
   ),
 }

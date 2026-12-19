@@ -85,6 +85,13 @@ const MapInterface = () => {
 const meta = {
   title: 'Interfaces/Map',
   component: MapInterface,
+  decorators: [
+    (Story) => (
+      <div style={{ width: '1440px', flexShrink: 0, margin: '0 auto' }}>
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -94,7 +101,6 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs'],
 } satisfies Meta<typeof MapInterface>
 
 export default meta

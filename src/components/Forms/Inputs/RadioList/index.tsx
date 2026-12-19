@@ -13,6 +13,7 @@ const RadioList = ({
   caption,
   name,
   radios,
+  value,
   defaultValue,
   onCheckedChange,
   errorMessage,
@@ -47,7 +48,7 @@ const RadioList = ({
     >
       <RadioGroup
         name={name}
-        value={defaultValue}
+        value={value ?? defaultValue}
         onChange={onCheckedChange}
         horizontal={horizontal && variant !== 'card'}
       >

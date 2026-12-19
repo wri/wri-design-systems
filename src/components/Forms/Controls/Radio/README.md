@@ -37,7 +37,7 @@ import { RadioGroup, Radio } from '@worldresources/wri-design-systems'
 | `horizontal` | `boolean`                                       | `false`                                           | Lays the radios out in a row instead of a column                                   |
 | `name`       | `string`                                        | —                                                 | Name of the radio group, also passed to the onChange callback                      |
 | `onChange`   | `(name: string, selectedValue: string) => void` | —                                                 | Called with the group name and the newly selected value when the selection changes |
-| `value`      | `string`                                        | `''`                                              | Currently selected value (controlled)                                              |
+| `value`      | `string`                                        | —                                                 | Currently selected value (controlled). Omit for an uncontrolled group              |
 
 ## Default Checked
 

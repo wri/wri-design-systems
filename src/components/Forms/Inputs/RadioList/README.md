@@ -28,7 +28,7 @@ import { RadioList } from '@worldresources/wri-design-systems'
 | Prop                | Type                                            | Default     | Description                                                                            |
 | ------------------- | ----------------------------------------------- | ----------- | -------------------------------------------------------------------------------------- |
 | `caption`           | `string`                                        | —           | Helper text rendered below the label                                                   |
-| `defaultValue`      | `string`                                        | —           | Initially selected radio value                                                         |
+| `defaultValue`      | `string`                                        | —           | **Deprecated.** Use `value` instead                                                    |
 | `errorMessage`      | `string`                                        | —           | Error message rendered below the list and included in the group aria-label             |
 | `horizontal`        | `boolean`                                       | —           | Lays out the radios in a horizontal row; ignored in the `card` variant                 |
 | `label`             | `string`                                        | —           | Group label rendered above the list                                                    |
@@ -38,6 +38,7 @@ import { RadioList } from '@worldresources/wri-design-systems'
 | `radios`            | `RadioProps[]`                                  | —           | Radio items rendered in the list, each following the `Radio` component props           |
 | `required`          | `boolean`                                       | —           | Marks the field as required and shows the required indicator                           |
 | `showOptionalLabel` | `boolean`                                       | `false`     | Shows the "(optional)" suffix for non-required fields                                  |
+| `value`             | `string`                                        | —           | Currently selected radio value (controlled). Pair with `onCheckedChange` to update it  |
 | `variant`           | `'default' \| 'card'`                           | `'default'` | Visual style of the radio items; `card` renders bordered cards                         |
 
 ### Supporting types
@@ -78,14 +79,14 @@ type RadioListLabels = {
 />
 ```
 
-## With Default Value
+## With Value
 
 ```tsx
 <RadioList
   label='Label'
   caption='Caption'
   name='radio-list-1'
-  defaultValue='radio-2'
+  value='radio-2'
   radios={[
     {
       children: 'Radio 1',
@@ -137,7 +138,7 @@ type RadioListLabels = {
   label='Label'
   caption='Caption'
   name='radio-list-2'
-  defaultValue='radio-2'
+  value='radio-2'
   radios={[
     {
       children: 'Radio 1',
@@ -164,7 +165,7 @@ type RadioListLabels = {
   label='Label'
   caption='Caption'
   name='radio-list-2'
-  defaultValue='radio-2'
+  value='radio-2'
   radios={[
     {
       children: 'Radio 1',
@@ -191,7 +192,7 @@ type RadioListLabels = {
   label='Label'
   caption='Caption'
   name='radio-list-2'
-  defaultValue='radio-2'
+  value='radio-2'
   radios={[
     {
       children: 'Radio 1',

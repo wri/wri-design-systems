@@ -27,6 +27,13 @@ const LandingPageComposition = () => (
 const meta = {
   title: 'Interfaces/Landing Page',
   component: LandingPageComposition,
+  decorators: [
+    (Story) => (
+      <div style={{ width: '1440px', flexShrink: 0, margin: '0 auto' }}>
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -36,7 +43,6 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs'],
 } satisfies Meta<typeof LandingPageComposition>
 
 export default meta
