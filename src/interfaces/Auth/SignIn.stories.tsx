@@ -26,13 +26,15 @@ const SignInComposition = () => {
           <p className='text-3xl font-bold mb-2'>Sign into your account</p>
           <div className='flex gap-4 mb-6 flex-wrap'>
             <a
-              href='./?path=/docs/interfaces-auth-sign-up'
+              href='./?path=/story/interfaces-auth-sign-up--sign-up'
+              target='_top'
               className='text-base underline text-primary-700 font-bold'
             >
               Don&apos;t have an account?
             </a>
             <a
-              href='./?path=/docs/interfaces-auth-sign-in'
+              href='./?path=/story/interfaces-auth-sign-in--sign-in'
+              target='_top'
               className='text-base underline text-primary-700 font-bold'
             >
               Forgot password?

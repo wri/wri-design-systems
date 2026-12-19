@@ -50,26 +50,38 @@ jobs:
             1. Run `git diff ${{ github.event.pull_request.base.sha }}...HEAD` to see all changes introduced by this pull request.
             2. Write the description following this exact markdown format:
 
-               ## What
+              ## What
 
-               One sentence explaining what this PR does.
+              One sentence explaining what this PR does.
 
-               ## Why
+              ## Why
 
-               Brief context on why this change is needed
+              Brief context on why this change is needed
 
-               ## Changes
+              ## Changes
 
-               - Bullet points of specific changes made
-               - Group related changes together
-               - Mention any files deleted or renamed
-               - Add some examples of before/after code where helpful
+              - Bullet points of specific changes made
+              - Group related changes together
+              - Mention any files deleted or renamed
+              - Add some examples of before/after code where helpful
 
-               ## New Props
+              ## New Props
 
-               - If the PR adds new props to exposed components, list them in a table:
-                 name | type | required | description | default value
-                 (omit this section entirely if there are none)
+              - If the PR adds new props to exposed components, list them in a table:
+                name | type | required | description | default value
+                (omit this section entirely if there are none)
+
+              ## Deprecated Props
+
+              - If the PR has deprecated props, list them in a table:
+                name | type | description | related Component
+                (omit this section entirely if there are none)
+
+              ## Deleted Props
+
+              - If the PR has deleted props, list them in a table:
+                name | type | description | related Component
+                (omit this section entirely if there are none)
 
             3. Wrap the generated description in these HTML markers:
 

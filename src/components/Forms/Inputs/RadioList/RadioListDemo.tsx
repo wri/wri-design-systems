@@ -4,6 +4,7 @@ import DemoWrapper from '../../../UI/DemoWrapper'
 
 const RadioListDemo = () => {
   const [value, selectValue] = useState('radio-2')
+  const [errorValue, selectErrorValue] = useState('radio-2')
 
   return (
     <DemoWrapper title='Radio List'>
@@ -63,7 +64,7 @@ const RadioListDemo = () => {
           label='Label'
           caption='Caption'
           name='radio-list-2'
-          value={value}
+          value={errorValue}
           errorMessage='Error Message'
           radios={[
             {
@@ -80,7 +81,7 @@ const RadioListDemo = () => {
             },
           ]}
           onCheckedChange={(_, selectedValue) => {
-            selectValue(selectedValue)
+            selectErrorValue(selectedValue)
           }}
           required
         />

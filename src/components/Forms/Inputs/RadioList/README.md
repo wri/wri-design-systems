@@ -79,7 +79,7 @@ type RadioListLabels = {
 />
 ```
 
-## With Default Value
+## With Value
 
 ```tsx
 <RadioList

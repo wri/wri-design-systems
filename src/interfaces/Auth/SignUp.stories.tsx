@@ -17,7 +17,8 @@ const SignUpComposition = () => (
         <p className='text-3xl font-bold mb-2'>Create an account</p>
         <div className='flex gap-4 mb-6'>
           <a
-            href='./?path=/docs/interfaces-auth-sign-in'
+            href='./?path=/story/interfaces-auth-sign-in--sign-in'
+            target='_top'
             className='text-base underline text-primary-700 font-bold'
           >
             Already have an account?

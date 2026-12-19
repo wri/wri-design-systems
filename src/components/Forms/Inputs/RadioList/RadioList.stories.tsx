@@ -1,9 +1,10 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React from 'react'
+import React, { useState } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react'
 import { fn } from '@storybook/test'
 import RadioListStory from '.'
+import type { RadioListProps } from './types'
 
 const meta = {
   title: 'Forms/Inputs/Radio List',
@@ -57,6 +58,25 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+const InteractiveRadioList = ({
+  value: initialValue,
+  ...props
+}: RadioListProps) => {
+  const [value, setValue] = useState(initialValue)
+
+  return (
+    <RadioListStory
+      {...props}
+      value={value}
+      onCheckedChange={(_, selectedValue) => setValue(selectedValue)}
+    />
+  )
+}
+
+const renderInteractive = (args: RadioListProps) => (
+  <InteractiveRadioList key={args.value} {...args} />
+)
+
 export const RadioList: Story = {
   args: {
     label: 'Label',
@@ -103,7 +123,7 @@ export const Optional: Story = {
   },
 }
 
-export const WithDefaultValue: Story = {
+export const WithValue: Story = {
   args: {
     label: 'Label',
     caption: 'Caption',
@@ -125,6 +145,7 @@ export const WithDefaultValue: Story = {
     ],
     required: true,
   },
+  render: renderInteractive,
 }
 
 export const Horizontal: Story = {
@@ -150,6 +171,7 @@ export const Horizontal: Story = {
     required: true,
     horizontal: true,
   },
+  render: renderInteractive,
 }
 
 export const WithErrorMessage: Story = {
@@ -175,6 +197,7 @@ export const WithErrorMessage: Story = {
     ],
     required: true,
   },
+  render: renderInteractive,
 }
 
 export const CardVariant: Story = {
@@ -202,7 +225,7 @@ export const CardVariant: Story = {
   },
   render: (args) => (
     <div style={{ width: '22.875rem' }}>
-      <RadioListStory {...args} />
+      <InteractiveRadioList key={args.value} {...args} />
     </div>
   ),
 }
@@ -233,7 +256,7 @@ export const CardVariantWithErrorMessage: Story = {
   },
   render: (args) => (
     <div style={{ width: '22.875rem' }}>
-      <RadioListStory {...args} />
+      <InteractiveRadioList key={args.value} {...args} />
     </div>
   ),
 }
