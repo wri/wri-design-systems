@@ -50,16 +50,16 @@ describe('RadioGroup — structure', () => {
   })
 })
 
-describe('RadioGroup — controlled value', () => {
+describe('RadioGroup — value', () => {
   it('passes the controlled value to the group root', () => {
     renderGroup({ value: 'express' })
 
     expect(screen.getByRole('radiogroup')).toHaveAttribute('value', 'express')
   })
 
-  it('defaults to an empty value', () => {
+  it('stays uncontrolled when no value is provided', () => {
     renderGroup()
 
-    expect(screen.getByRole('radiogroup').getAttribute('value') || '').toBe('')
+    expect(screen.getByRole('radiogroup')).not.toHaveAttribute('value')
   })
 })

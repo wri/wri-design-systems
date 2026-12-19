@@ -38,7 +38,7 @@ export const KeyFactorsSection = () => (
             >
               <div className='flex items-center justify-center'>
                 <img
-                  src={`/images/${category}.png`}
+                  src={`./images/${category}.png`}
                   alt={category}
                   width={40}
                   height={40}

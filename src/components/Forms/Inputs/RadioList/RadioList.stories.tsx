@@ -32,7 +32,7 @@ const meta = {
     caption: { description: '`caption` text', control: 'text' },
     name: { description: '`name` text', control: 'text' },
     radios: { description: '`radios` value', control: false },
-    defaultValue: { description: '`defaultValue` text', control: 'text' },
+    value: { description: '`value` text (controlled)', control: 'text' },
     onCheckedChange: {
       description: '`onCheckedChange` handler',
       control: false,
@@ -108,7 +108,7 @@ export const WithDefaultValue: Story = {
     label: 'Label',
     caption: 'Caption',
     name: 'radio-list-2',
-    defaultValue: 'radio-2',
+    value: 'radio-2',
     radios: [
       {
         children: 'Radio 1',
@@ -132,7 +132,7 @@ export const Horizontal: Story = {
     label: 'Label',
     caption: 'Caption',
     name: 'radio-list-3',
-    defaultValue: 'radio-2',
+    value: 'radio-2',
     radios: [
       {
         children: 'Radio 1',
@@ -157,7 +157,7 @@ export const WithErrorMessage: Story = {
     label: 'Label',
     caption: 'Caption',
     name: 'radio-list-2',
-    defaultValue: 'radio-2',
+    value: 'radio-2',
     errorMessage: 'Error Message',
     radios: [
       {
@@ -182,7 +182,7 @@ export const CardVariant: Story = {
     label: 'Label',
     caption: 'Caption',
     name: 'radio-list-2',
-    defaultValue: 'radio-2',
+    value: 'radio-2',
     radios: [
       {
         children: 'Radio 1',
@@ -212,7 +212,7 @@ export const CardVariantWithErrorMessage: Story = {
     label: 'Label',
     caption: 'Caption',
     name: 'radio-list-2',
-    defaultValue: 'radio-2',
+    value: 'radio-2',
     errorMessage: 'Error Message',
     radios: [
       {

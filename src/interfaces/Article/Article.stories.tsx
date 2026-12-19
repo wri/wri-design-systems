@@ -47,11 +47,11 @@ const ArticleComposition = () => {
         <p className='text-lg text-neutral-700'>Introduction paragraph</p>
       </div>
 
-      <ArticleFigure src='/images/article-image-1.jpg' alt='Article image 1' />
+      <ArticleFigure src='./images/article-image-1.jpg' alt='Article image 1' />
 
       <p className='text-lg text-neutral-700'>{loremOne}</p>
 
-      <ArticleFigure src='/images/article-image-2.jpg' alt='Article image 2' />
+      <ArticleFigure src='./images/article-image-2.jpg' alt='Article image 2' />
 
       <p className='text-lg text-neutral-700 mb-6 sm:mb-10'>{loremTwo}</p>
 
@@ -96,7 +96,6 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs'],
 } satisfies Meta<typeof ArticleComposition>
 
 export default meta

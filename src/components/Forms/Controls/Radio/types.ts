@@ -22,7 +22,7 @@ export type RadioGroupProps = Omit<
 > & {
   /** Name of the radio group, also passed to the onChange callback */
   name: string
-  /** Currently selected value (controlled). Defaults to `''` */
+  /** Currently selected value (controlled). Omit for an uncontrolled group */
   value?: ChakraRadioGroup.ItemProps['value']
   /** Lays the radios out in a row instead of a column. Defaults to `false` */
   horizontal?: boolean

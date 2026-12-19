@@ -12,8 +12,11 @@ export type RadioListProps = {
   name: string
   /** Radio items rendered in the list, each following the `Radio` component props */
   radios: RadioProps[]
-  /** Initially selected radio value */
+  /** Initially selected radio value
+   *  @deprecated Use `value` instead. `defaultValue` makes the underlying group controlled with a static value, which prevents checking other radios */
   defaultValue?: string
+  /** Currently selected radio value (controlled). Pair with `onCheckedChange` to update it */
+  value?: string
   /** Called with the group name and the selected radio value whenever the selection changes */
   onCheckedChange?: (name: string, selectedValue: string) => void
   /** Error message rendered below the list and included in the group aria-label */

@@ -25,7 +25,7 @@ const ProgressCircle: React.FC<ProgressCircleProps> = ({
   return (
     <div className='relative flex items-center justify-center py-4'>
       <svg
-        className='h-auto w-full max-w-[290px] rotate-135 transform'
+        className='h-auto w-full max-w-72.5 rotate-135 transform'
         viewBox='0 0 100 100'
       >
         {/* Background track */}

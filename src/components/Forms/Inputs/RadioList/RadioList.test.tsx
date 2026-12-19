@@ -77,7 +77,20 @@ describe('RadioList — structure', () => {
     expect(getByText('Choose a speed')).toBeInTheDocument()
   })
 
-  it('passes defaultValue as the controlled group value', () => {
+  it('passes value as the controlled group value', () => {
+    const { getByRole } = render(
+      <RadioList
+        label='Delivery speed'
+        name='speed'
+        value='express'
+        radios={radios}
+      />,
+    )
+
+    expect(getByRole('radiogroup')).toHaveAttribute('value', 'express')
+  })
+
+  it('falls back to the deprecated defaultValue when value is not provided', () => {
     const { getByRole } = render(
       <RadioList
         label='Delivery speed'

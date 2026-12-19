@@ -122,7 +122,7 @@ const CommercialInvestmentsChart = ({
               target={commercialTarget}
               noMargin
             />
-            <hr className='h-[83px] w-px bg-neutral-300' />
+            <hr className='h-20.75 w-px bg-neutral-300' />
             <HighlightedValue
               label='Total Equity funding'
               value={cumulativeEquity}
@@ -133,7 +133,7 @@ const CommercialInvestmentsChart = ({
               }
               noMargin
             />
-            <hr className='h-[83px] w-px bg-neutral-300' />
+            <hr className='h-20.75 w-px bg-neutral-300' />
             <HighlightedValue
               label='Total Debt funding'
               value={cumulativeDebt}

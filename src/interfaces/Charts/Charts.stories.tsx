@@ -32,7 +32,6 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs'],
 } satisfies Meta<typeof ChartsComposition>
 
 export default meta
