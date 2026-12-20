@@ -37,9 +37,11 @@ type GuidedTourSpotlightProps = {
 /**
  * Full-viewport SVG dimming the interface with a rounded cutout around the
  * anchor. A single path with `fill-rule: evenodd` paints the overlay minus
- * the cutout, so pointer events land on the dimmed area but pass through the
- * cutout to the highlighted element underneath. Dismissal is handled by the
- * tour's own outside-press interaction.
+ * the cutout. An SVG root is hit-tested across its whole box, so pointer
+ * events are disabled on the svg and re-enabled on the path: only the painted
+ * dim area captures presses and the cutout is click-through to the
+ * highlighted element underneath. Dismissal is handled by the tour's own
+ * outside-press interaction.
  */
 const GuidedTourSpotlight = ({
   anchorElement,
@@ -87,10 +89,20 @@ const GuidedTourSpotlight = ({
     <svg
       width='100%'
       height='100%'
-      style={{ position: 'fixed', inset: 0, zIndex: 999 }}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 999,
+        pointerEvents: 'none',
+      }}
       aria-hidden='true'
     >
-      <path d={path} fill={GUIDED_TOUR_BACKDROP_COLOR} fillRule='evenodd' />
+      <path
+        d={path}
+        fill={GUIDED_TOUR_BACKDROP_COLOR}
+        fillRule='evenodd'
+        style={{ pointerEvents: 'auto' }}
+      />
     </svg>
   )
 }

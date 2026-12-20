@@ -29,7 +29,11 @@ beforeEach(() => {
   jest.mocked(useFloating).mockImplementation(actual.useFloating)
 })
 
-const FlowHarness = () => {
+const FlowHarness = ({
+  onTargetActivate,
+}: {
+  onTargetActivate?: () => void
+}) => {
   const [open, setOpen] = useState(false)
   const [stepIndex, setStepIndex] = useState(0)
   const firstRef = useRef<HTMLButtonElement>(null)
@@ -66,7 +70,7 @@ const FlowHarness = () => {
 
   return (
     <div>
-      <button ref={firstRef} type='button'>
+      <button ref={firstRef} type='button' onClick={onTargetActivate}>
         Datasets
       </button>
       <button ref={secondRef} type='button'>
@@ -113,6 +117,59 @@ describe('GuidedTour flow (real autoUpdate)', () => {
       expect(screen.queryByText('Step Three')).not.toBeInTheDocument()
     })
   }, 10_000)
+})
+
+it('retains dialog focus between anchors and returns it to the opener on close', async () => {
+  render(<FlowHarness />)
+  const opener = screen.getByRole('button', { name: 'Take the tour' })
+  opener.focus()
+  fireEvent.click(opener)
+  const dialog = await screen.findByRole('dialog')
+  await waitFor(() => expect(dialog).toHaveFocus())
+
+  fireEvent.click(screen.getByRole('button', { name: 'Start tour' }))
+  await waitFor(() => expect(screen.getByText('Step One')).toBeInTheDocument())
+  // Let FloatingFocusManager's cleanup/restore microtasks run before asserting.
+  await Promise.resolve()
+  expect(dialog).toContainElement(document.activeElement as HTMLElement)
+
+  const next = screen.getByRole('button', { name: 'Next' })
+  next.focus()
+  fireEvent.click(next)
+  await waitFor(() => expect(screen.getByText('Step Two')).toBeInTheDocument())
+  await Promise.resolve()
+  expect(dialog).toContainElement(document.activeElement as HTMLElement)
+
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+  await waitFor(() => expect(screen.getByText('Step One')).toBeInTheDocument())
+  await Promise.resolve()
+  expect(dialog).toContainElement(document.activeElement as HTMLElement)
+
+  fireEvent.keyDown(dialog, { key: 'Escape' })
+  await waitFor(() =>
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+  )
+  await waitFor(() => expect(opener).toHaveFocus())
+})
+
+it('allows anchor activation while keeping keyboard focus in the dialog', async () => {
+  const onTargetActivate = jest.fn()
+  render(<FlowHarness onTargetActivate={onTargetActivate} />)
+  const opener = screen.getByRole('button', { name: 'Take the tour' })
+  opener.focus()
+  fireEvent.click(opener)
+  fireEvent.click(screen.getByRole('button', { name: 'Start tour' }))
+  const dialog = screen.getByRole('dialog')
+  await waitFor(() =>
+    expect(dialog).toContainElement(document.activeElement as HTMLElement),
+  )
+
+  const anchor = screen.getByText('Datasets', { selector: 'button' })
+  anchor.focus()
+  fireEvent.click(anchor)
+  expect(onTargetActivate).toHaveBeenCalledTimes(1)
+  expect(dialog).toBeInTheDocument()
+  expect(dialog).toContainElement(document.activeElement as HTMLElement)
 })
 
 it('keeps the floating element subscribed across parent updates', async () => {

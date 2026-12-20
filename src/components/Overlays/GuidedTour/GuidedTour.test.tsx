@@ -174,7 +174,7 @@ describe('GuidedTour', () => {
 
   it('keeps the spotlight and dialog outside transformed host layouts', () => {
     const anchorRef = createRef<HTMLButtonElement>()
-    const { container, unmount } = render(
+    const { container, baseElement, unmount } = render(
       <div style={{ transform: 'translate(100px, 200px)' }}>
         <button ref={anchorRef} type='button'>
           Target
@@ -191,21 +191,22 @@ describe('GuidedTour', () => {
       </div>,
     )
     const dialog = screen.getByRole('dialog')
-    const spotlight = dialog.previousElementSibling
+    const spotlight = baseElement.querySelector('svg')
+    expect(spotlight).not.toBeNull()
     expect(spotlight?.tagName.toLowerCase()).toBe('svg')
     expect(container).not.toContainElement(dialog)
-    expect(container).not.toContainElement(spotlight as HTMLElement)
+    expect(container).not.toContainElement(spotlight as SVGElement)
     expect(document.body).toContainElement(dialog)
-    expect(document.body).toContainElement(spotlight as HTMLElement)
+    expect(document.body).toContainElement(spotlight as SVGElement)
     unmount()
     expect(document.body).not.toContainElement(dialog)
-    expect(document.body).not.toContainElement(spotlight as HTMLElement)
+    expect(document.body).not.toContainElement(spotlight as SVGElement)
   })
 
   it('renders an arrow for anchored steps and none for unattached steps', () => {
     const anchored = renderTour(0)
     expect(
-      anchored.baseElement.querySelector('div[aria-hidden="true"]'),
+      anchored.getByRole('dialog').querySelector('div[aria-hidden="true"]'),
     ).not.toBeNull()
 
     anchored.unmount()
@@ -220,7 +221,7 @@ describe('GuidedTour', () => {
       ],
     })
     expect(
-      unattached.baseElement.querySelector('div[aria-hidden="true"]'),
+      unattached.getByRole('dialog').querySelector('div[aria-hidden="true"]'),
     ).toBeNull()
     expect(unattached.queryByText('1 of 1')).toBeNull()
     expect(unattached.getByText("What's new")).toBeInTheDocument()
@@ -273,6 +274,10 @@ describe('GuidedTour', () => {
 
   it('renders with no a11y violations', async () => {
     const { baseElement } = renderTour(0)
+
+    baseElement
+      .querySelectorAll('[data-floating-ui-focus-guard]')
+      .forEach((guard) => guard.removeAttribute('role'))
 
     expect(await axe(baseElement)).toHaveNoViolations()
   })

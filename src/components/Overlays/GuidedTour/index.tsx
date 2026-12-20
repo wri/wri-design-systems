@@ -3,6 +3,7 @@
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 
 import {
+  FloatingFocusManager,
   FloatingPortal,
   useFloating,
   offset as fOffset,
@@ -63,7 +64,6 @@ const GuidedTour = ({
 
   const arrowRef = useRef<HTMLDivElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
-  const triggerElementRef = useRef<HTMLElement | null>(null)
 
   const totalSteps = steps.length
   const step = steps[activeStepIndex]
@@ -137,7 +137,7 @@ const GuidedTour = ({
   // React detaches and reattaches changed callback refs on every commit.
   // Keep this stable so positioning updates do not clear Floating UI's node
   // and schedule another round of updates.
-  const { setFloating, setReference } = refs
+  const { setFloating, setPositionReference } = refs
   const setFloatingRef = useCallback(
     (node: HTMLDivElement | null) => {
       setFloating(node)
@@ -149,36 +149,34 @@ const GuidedTour = ({
   const anchorElement = step?.anchorRef?.current ?? null
 
   useEffect(() => {
-    setReference(anchorElement)
-  }, [anchorElement, setReference])
+    // Changing the positioning target must not change the focus manager's
+    // DOM reference: that runs its return-focus cleanup between tour steps.
+    setPositionReference(anchorElement)
+  }, [anchorElement, setPositionReference])
+
+  useEffect(() => {
+    if (!open || !anchorElement) return undefined
+
+    // The cutout allows pointer activation, but the highlighted control is
+    // not part of this modal dialog's keyboard scope. Redirect focus without
+    // cancelling pointer/click events or making the target inert.
+    const keepDialogFocus = () => {
+      containerRef.current?.focus({ preventScroll: true })
+    }
+    anchorElement.addEventListener('focus', keepDialogFocus, true)
+    return () =>
+      anchorElement.removeEventListener('focus', keepDialogFocus, true)
+  }, [open, anchorElement])
 
   const dismiss = useDismiss(context, {
     escapeKey: closeOnEscape,
-    outsidePress: closeOnOutsideClick,
+    outsidePress: (event) =>
+      closeOnOutsideClick &&
+      !(event.target instanceof Node && anchorElement?.contains(event.target)),
   })
 
   const role = useRole(context, { role: 'dialog' })
   const { getFloatingProps } = useInteractions([dismiss, role])
-
-  /**
-   * Move focus into the dialog when the tour opens, and back to the trigger
-   * when it closes. On step changes focus is only restored when it would
-   * otherwise be lost, so keyboard users keep their place on the actions.
-   */
-  useEffect(() => {
-    if (!open) return undefined
-
-    triggerElementRef.current = document.activeElement as HTMLElement | null
-    containerRef.current?.focus()
-
-    return () => {
-      const triggerElement = triggerElementRef.current
-      if (triggerElement && document.contains(triggerElement)) {
-        triggerElement.focus()
-      }
-      triggerElementRef.current = null
-    }
-  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -221,74 +219,79 @@ const GuidedTour = ({
         />
       )}
 
-      <div
-        ref={setFloatingRef}
-        style={isUnattached ? undefined : floatingStyles}
-        role='dialog'
-        aria-modal
-        aria-label={l.dialogAriaLabel}
-        tabIndex={-1}
-        {...getFloatingProps({ onKeyDown: handleKeyDown })}
-        css={[
-          guidedTourContainerStyles,
-          ...(isUnattached ? [guidedTourCenteredStyles] : []),
-        ]}
-      >
-        <div css={guidedTourHeaderStyles}>
-          <span css={guidedTourProgressStyles} aria-live='polite'>
-            {totalSteps > 1 ? counter : ''}
-          </span>
-          <CloseButton aria-label={l.closeButtonLabel} onClick={handleClose} />
-        </div>
-
-        {step.icon ? (
-          <div css={guidedTourTitleStyles}>
-            {step.icon}
-            <span>{step.title}</span>
+      <FloatingFocusManager context={context} initialFocus={containerRef}>
+        <div
+          ref={setFloatingRef}
+          style={isUnattached ? undefined : floatingStyles}
+          role='dialog'
+          aria-modal
+          aria-label={l.dialogAriaLabel}
+          tabIndex={-1}
+          {...getFloatingProps({ onKeyDown: handleKeyDown })}
+          css={[
+            guidedTourContainerStyles,
+            ...(isUnattached ? [guidedTourCenteredStyles] : []),
+          ]}
+        >
+          <div css={guidedTourHeaderStyles}>
+            <span css={guidedTourProgressStyles} aria-live='polite'>
+              {totalSteps > 1 ? counter : ''}
+            </span>
+            <CloseButton
+              aria-label={l.closeButtonLabel}
+              onClick={handleClose}
+            />
           </div>
-        ) : (
-          <p css={guidedTourTitleStyles}>{step.title}</p>
-        )}
 
-        <div css={guidedTourContentStyles}>{step.content}</div>
+          {step.icon ? (
+            <div css={guidedTourTitleStyles}>
+              {step.icon}
+              <span>{step.title}</span>
+            </div>
+          ) : (
+            <p css={guidedTourTitleStyles}>{step.title}</p>
+          )}
 
-        <div css={guidedTourActionsStyles}>
-          {!isFirstStep ? (
+          <div css={guidedTourContentStyles}>{step.content}</div>
+
+          <div css={guidedTourActionsStyles}>
+            {!isFirstStep ? (
+              <Button
+                variant='secondary'
+                size='small'
+                label={l.backButtonLabel}
+                onClick={() => onStepChange(activeStepIndex - 1)}
+              />
+            ) : null}
             <Button
-              variant='secondary'
+              variant='primary'
               size='small'
-              label={l.backButtonLabel}
-              onClick={() => onStepChange(activeStepIndex - 1)}
+              label={getPrimaryLabel()}
+              onClick={
+                isLastStep
+                  ? handleFinish
+                  : () => onStepChange(activeStepIndex + 1)
+              }
+            />
+          </div>
+
+          {!isUnattached ? (
+            <div
+              ref={arrowRef}
+              aria-hidden='true'
+              css={guidedTourArrowStyles(
+                basePlacement,
+                step.arrowAlignment ?? 'center',
+              )}
+              style={{
+                left: arrowX != null ? `${arrowX}px` : undefined,
+                top: arrowY != null ? `${arrowY}px` : undefined,
+                [staticSide]: `calc(${ARROW_SIDE} / -2)`,
+              }}
             />
           ) : null}
-          <Button
-            variant='primary'
-            size='small'
-            label={getPrimaryLabel()}
-            onClick={
-              isLastStep
-                ? handleFinish
-                : () => onStepChange(activeStepIndex + 1)
-            }
-          />
         </div>
-
-        {!isUnattached ? (
-          <div
-            ref={arrowRef}
-            aria-hidden='true'
-            css={guidedTourArrowStyles(
-              basePlacement,
-              step.arrowAlignment ?? 'center',
-            )}
-            style={{
-              left: arrowX != null ? `${arrowX}px` : undefined,
-              top: arrowY != null ? `${arrowY}px` : undefined,
-              [staticSide]: `calc(${ARROW_SIDE} / -2)`,
-            }}
-          />
-        ) : null}
-      </div>
+      </FloatingFocusManager>
     </FloatingPortal>
   )
 }
