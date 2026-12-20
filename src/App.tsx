@@ -10,7 +10,7 @@ import ModalDemo from './components/Overlays/Modal/ModalDemo'
 import DialogDemo from './components/Overlays/Dialog/DialogDemo'
 import PopoverDemo from './components/Overlays/Popover/PopoverDemo'
 import MapPopUpDemo from './components/Overlays/MapPopUp/MapPopUpDemo'
-import GuidedTourDemo from './components/Overlays/MapPopUp/presets/GuidedTour/GuidedTourDemo'
+import GuidedTourDemo from './components/Overlays/GuidedTour/GuidedTourDemo'
 
 import CheckboxDemo from './components/Forms/Controls/Checkbox/CheckboxDemo'
 import CheckboxOptionCardDemo from './components/Forms/Controls/CheckboxOptionCard/CheckboxOptionCardDemo'

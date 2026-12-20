@@ -170,11 +170,11 @@ export { default as Tooltip } from './Overlays/Tooltip'
 export type { TooltipProps } from './Overlays/Tooltip/types'
 export { default as MapPopUp } from './Overlays/MapPopUp'
 export type { MapPopUpProps } from './Overlays/MapPopUp/types'
-export { default as GuidedTour } from './Overlays/MapPopUp/presets/GuidedTour'
+export { default as GuidedTour } from './Overlays/GuidedTour'
 export type {
   GuidedTourProps,
   GuidedTourStep,
-} from './Overlays/MapPopUp/presets/GuidedTour/types'
+} from './Overlays/GuidedTour/types'
 export { default as Popover } from './Overlays/Popover'
 export type { PopoverProps } from './Overlays/Popover/types'
 

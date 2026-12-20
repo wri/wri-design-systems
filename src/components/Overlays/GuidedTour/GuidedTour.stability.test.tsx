@@ -10,7 +10,7 @@ jest.mock('@floating-ui/react', () => ({
 }))
 
 jest.mock('@chakra-ui/react', () =>
-  jest.requireActual('../../../../testUtils').createChakraMock(),
+  jest.requireActual('../../testUtils').createChakraMock(),
 )
 
 /**
@@ -48,7 +48,8 @@ describe('GuidedTour — story stability', () => {
 
     render(<Harness />)
 
-    // One mount render, plus at most one extra from the anchor sync effect.
+    // One mount render, plus at most one extra from the anchor sync effect
+    // (the spotlight tracks its own state in a child component).
     expect(renders).toBeLessThanOrEqual(3)
   })
 
@@ -79,7 +80,41 @@ describe('GuidedTour — story stability', () => {
     expect(screen.getByText('Two')).toBeInTheDocument()
     expect(screen.getByText('2 of 3')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByLabelText('Next step'))
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(onStepChange).toHaveBeenCalledWith(2)
+  })
+
+  it('renders an unattached intro step without looping', () => {
+    const onStepChange = jest.fn()
+    const steps: GuidedTourStep[] = [
+      { id: 'intro', title: 'Intro', content: <div>Welcome</div> },
+      {
+        id: 'a',
+        anchorRef: createRef<HTMLButtonElement>(),
+        title: 'One',
+        content: <div>Body</div>,
+      },
+    ]
+
+    render(
+      <div>
+        <button type='button'>Anchor</button>
+        <GuidedTour
+          open
+          onOpenChange={() => {}}
+          steps={steps}
+          activeStepIndex={0}
+          onStepChange={onStepChange}
+        />
+      </div>,
+    )
+
+    expect(screen.getByText('Intro')).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Start tour' }),
+    ).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Start tour' }))
+    expect(onStepChange).toHaveBeenCalledWith(1)
   })
 })
