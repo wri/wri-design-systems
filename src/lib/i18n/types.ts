@@ -183,18 +183,20 @@ export type MapPopUpLabels = {
 
 /** Labels for GuidedTour internal UI strings. */
 export type GuidedTourLabels = {
-  /** Builds the step counter shown in the footer. Default: (current, total) => `${current} of ${total}` */
+  /** Builds the step counter shown at the top of the container. Default: (current, total) => `${current} of ${total}` */
   stepCounterLabel: (current: number, total: number) => string
-  /** aria-label on the previous step button. Default: "Previous step" */
-  previousStepLabel: string
-  /** aria-label on the next step button. Default: "Next step" */
-  nextStepLabel: string
-  /** Label on the last step button. Default: "Finish" */
-  finishLabel: string
-  /** Label on the skip button. Default: "Skip all" */
-  skipAllLabel: string
+  /** Label on the Back button, hidden on the first step. Default: "Back" */
+  backButtonLabel: string
+  /** Label on the Next button shown on middle steps. Default: "Next" */
+  nextButtonLabel: string
+  /** Label on the primary button shown on the introductory step. Default: "Start tour" */
+  startLabel: string
   /** Label on the primary button shown on the last step. Default: "Start exploring" */
-  startExploringLabel: string
+  endLabel: string
+  /** aria-label on the close button. Default: "Close tour" */
+  closeButtonLabel: string
+  /** aria-label on the tour dialog container. Default: "Guided tour dialog" */
+  dialogAriaLabel: string
 }
 
 /** Labels for MapMarker internal UI strings. */

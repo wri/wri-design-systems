@@ -170,11 +170,12 @@ export const defaultLabels: DefaultLabels = {
   },
   GuidedTour: {
     stepCounterLabel: (current, total) => `${current} of ${total}`,
-    previousStepLabel: 'Previous step',
-    nextStepLabel: 'Next step',
-    finishLabel: 'Finish',
-    skipAllLabel: 'Skip all',
-    startExploringLabel: 'Start exploring',
+    backButtonLabel: 'Back',
+    nextButtonLabel: 'Next',
+    startLabel: 'Start tour',
+    endLabel: 'Start exploring',
+    closeButtonLabel: 'Close tour',
+    dialogAriaLabel: 'Guided tour dialog',
   },
   MapMarker: {
     clusterAriaLabel: (count) => `Cluster of ${count} locations`,
