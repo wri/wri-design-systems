@@ -43,6 +43,13 @@ export type SliderProps = Omit<
   onValueChangeEnd?: (details: ValueChangeDetails) => void
   /** Renders a centred origin: the filled range grows from the middle and a middle marker is drawn between min and max */
   isCentred?: boolean
-  /** Colors used to render a gradient track, e.g. for data-driven scales (low → high) */
+  /**
+   * Colors used to render a gradient track, e.g. for data-driven scales (low → high).
+   *
+   * @deprecated Use the standalone `GradientSlider` component for data-visualisation
+   * gradient tracks instead. `Slider.colors` renders a plain gradient fill without the
+   * discrete-band scale, filtered-out styling, value labels or ticks that
+   * `GradientSlider` provides (DS-430).
+   */
   colors?: string[]
 }

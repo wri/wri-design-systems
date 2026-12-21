@@ -20,7 +20,7 @@ import { Slider } from '@worldresources/wri-design-systems'
 
 | Prop               | Type                                                         | Default | Description                                                                                                       |
 | ------------------ | ------------------------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------- |
-| `colors`           | `string[]`                                                   | —       | Colors used to render a gradient track, e.g. for data-driven scales (low → high)                                  |
+| `colors`           | `string[]`                                                   | —       | **Deprecated.** Use `GradientSlider` for gradient tracks                                                          |
 | `disabled`         | `boolean`                                                    | —       | Disables the slider and applies disabled styles                                                                   |
 | `isCentred`        | `boolean`                                                    | —       | Renders a centred origin: the filled range grows from the middle and a middle marker is drawn between min and max |
 | `marks`            | `Array<number \| { value: number; label: React.ReactNode }>` | —       | Tick marks on the track. Numbers render markers only; objects can also render a label below the track             |

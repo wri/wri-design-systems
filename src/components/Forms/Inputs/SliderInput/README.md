@@ -40,7 +40,7 @@ import { SliderInput } from '@worldresources/wri-design-systems'
 
 ### Supporting types
 
-- `SliderProps` — configuration props from `Forms/Controls/Slider`: `min`, `max`, `value`, `step`, `marks`, `isCentred`, `disabled`, `colors`, plus slider change callbacks
+- `SliderProps` — configuration props from `Forms/Controls/Slider`: `min`, `max`, `value`, `step`, `marks`, `isCentred`, `disabled`, plus slider change callbacks
 
 ## Continuous
 
