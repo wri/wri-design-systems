@@ -17,6 +17,7 @@ import CheckboxOptionCardDemo from './components/Forms/Controls/CheckboxOptionCa
 import OptionCardDemo from './components/Forms/Controls/OptionCard/OptionCardDemo'
 import RadioDemo from './components/Forms/Controls/Radio/RadioDemo'
 import SliderDemo from './components/Forms/Controls/Slider/SliderDemo'
+import GradientSliderDemo from './components/Forms/Controls/GradientSlider/GradientSliderDemo'
 import SwitchDemo from './components/Forms/Controls/Switch/SwitchDemo'
 
 import CheckboxListDemo from './components/Forms/Inputs/CheckboxList/CheckboxListDemo'
@@ -115,6 +116,7 @@ const App = () => (
           <OptionCardDemo />
           <RadioDemo />
           <SliderDemo />
+          <GradientSliderDemo />
           <SwitchDemo />
 
           <CheckboxListDemo />

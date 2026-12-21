@@ -21,7 +21,8 @@ const meta = {
     marks: { description: '`marks` content', control: false },
     isCentred: { description: '`isCentred` flag', control: 'boolean' },
     colors: {
-      description: '`colors` used to render a gradient track',
+      description:
+        'Deprecated. Use the `GradientSlider` component for gradient tracks',
       control: false,
     },
   },

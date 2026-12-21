@@ -68,6 +68,7 @@ const components = [
   'Option Card',
   'Radio',
   'Slider',
+  'Gradient Slider',
   'Switch',
   'Checkbox List',
   'Input With Units',

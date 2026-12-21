@@ -117,6 +117,15 @@ export type {
   SliderMarksProps,
   SliderProps,
 } from './Forms/Controls/Slider/types'
+export { default as GradientSlider } from './Forms/Controls/GradientSlider'
+export type {
+  GradientSliderBand,
+  GradientSliderEndpointDescriptions,
+  GradientSliderFilterMode,
+  GradientSliderProps,
+  GradientSliderValueMark,
+  GradientSliderVariant,
+} from './Forms/Controls/GradientSlider/types'
 export { default as Switch } from './Forms/Controls/Switch'
 export type { SwitchProps } from './Forms/Controls/Switch/types'
 
@@ -150,7 +159,7 @@ export type { TextareaProps } from './Forms/Inputs/Textarea/types'
 export { default as TextInput } from './Forms/Inputs/TextInput'
 export type { TextInputProps } from './Forms/Inputs/TextInput/types'
 export { default as Combobox } from './Forms/Inputs/Combobox'
-export type { ComboboxProps } from './Forms/Inputs/Combobox/types'
+export type { ComboboxItem, ComboboxProps } from './Forms/Inputs/Combobox/types'
 
 // Tags
 export { default as Tag } from './Forms/Tag'
@@ -176,7 +185,11 @@ export type {
   GuidedTourStep,
 } from './Overlays/GuidedTour/types'
 export { default as Popover } from './Overlays/Popover'
-export type { PopoverProps } from './Overlays/Popover/types'
+export type {
+  PopoverArrowAlignment,
+  PopoverPlacement,
+  PopoverProps,
+} from './Overlays/Popover/types'
 
 // -- Overlays -- //
 
@@ -225,7 +238,11 @@ export type {
   ListProps,
 } from './DataDisplay/List/types'
 export { default as Table, TableRow, TableCell } from './DataDisplay/Table'
-export type { TableProps } from './DataDisplay/Table/types'
+export type {
+  TableColumn,
+  TableProps,
+  TableRenderRowContext,
+} from './DataDisplay/Table/types'
 export { default as ExtendableCard } from './DataDisplay/ExtendableCard'
 export type { ExtendableCardProps } from './DataDisplay/ExtendableCard/types'
 export { default as AnalysisWidget } from './DataDisplay/AnalysisWidget'
@@ -290,7 +307,10 @@ export type { AvatarProps } from './Status/Avatar/types'
 export { default as Badge } from './Status/Badge'
 export type { BadgeProps, BadgeSize } from './Status/Badge/types'
 export { default as InlineMessage } from './Status/InlineMessage'
-export type { InlineMessageProps } from './Status/InlineMessage/types'
+export type {
+  InlineMessageProps,
+  InlineMessageSize,
+} from './Status/InlineMessage/types'
 export { default as AlertBanner } from './Status/AlertBanner'
 export type { AlertProps } from './Status/AlertBanner/types'
 export { default as ProgressBar } from './Status/ProgressBar'

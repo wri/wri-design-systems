@@ -491,6 +491,7 @@ line-height: ${getThemedLineHeight(600)};
 - [Option Card](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Controls/OptionCard)
 - [Radio Button](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Controls/Radio)
 - [Slider](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Controls/Slider)
+- [Gradient Slider](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Controls/GradientSlider)
 - [Switch](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Controls/Switch)
 
 #### Inputs
