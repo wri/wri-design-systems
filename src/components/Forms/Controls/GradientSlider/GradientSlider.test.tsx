@@ -551,6 +551,41 @@ describe('GradientSlider', () => {
     expect(midpointLabel.style.visibility).toBe('visible')
   })
 
+  it('checks the midpoint against a single endpoint label when only one exists', () => {
+    observedWidth = 400
+
+    mockLabelRects((element) => {
+      const value = element.getAttribute?.('data-mark-value')
+      const position = element.getAttribute?.('data-mark-position')
+
+      // Only a start label exists; the midpoint overlaps it.
+      if (value === '25') return rect(20, 60)
+      if (position === 'start') return rect(0, 40)
+
+      return null
+    })
+
+    const { container } = render(
+      <GradientSlider
+        aria-label={['Lower threshold'] as string[]}
+        min={0}
+        max={50}
+        value={[20]}
+        valueMarks={[
+          { value: 0, label: 'zero' },
+          { value: 25, label: 'mid' },
+        ]}
+      />,
+    )
+
+    const midpointLabel = container.querySelector(
+      '[data-mark-value="25"]',
+    ) as HTMLElement
+
+    expect(midpointLabel).toBeInTheDocument()
+    expect(midpointLabel.style.visibility).toBe('hidden')
+  })
+
   it('keeps the scale, labels, ticks and filtered range rendered when disabled', () => {
     const { container } = render(
       <GradientSlider
@@ -582,9 +617,9 @@ describe('GradientSlider', () => {
     expect(screen.getByText('Low')).toBeInTheDocument()
   })
 
-  it('reports changes through onValueChange', () => {
+  it('does not report changes through the mocked hidden input', () => {
     const onValueChange = jest.fn()
-    const { container } = render(
+    render(
       <GradientSlider
         aria-label={['Opacity'] as string[]}
         min={0}
@@ -595,15 +630,15 @@ describe('GradientSlider', () => {
     )
 
     const root = screen.getByRole('group')
-    const input = root.querySelector('input[type="range"]') as HTMLInputElement
+    const input = root.querySelector(
+      'input[type="range"]',
+    ) as HTMLInputElement
 
     // The mock's hidden input is not wired to the Root's onValueChange, so
-    // typing into it must stay silent (interaction is covered at ark-ui level).
+    // typing into it must stay silent (interaction is covered at [ADDRESS] level).
     act(() => {
       input.dispatchEvent(new Event('change', { bubbles: true }))
     })
     expect(onValueChange).not.toHaveBeenCalled()
-
-    expect(container).toBeInTheDocument()
   })
 })

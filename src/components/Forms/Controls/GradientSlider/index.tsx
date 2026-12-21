@@ -214,7 +214,11 @@ const GradientSlider = React.forwardRef<HTMLDivElement, GradientSliderProps>(
     )
 
     const handleValueChange = (details: { value: number[] }) => {
-      setInternalValue(details.value)
+      // In controlled mode the parent owns the value; updating internal state
+      // here would let the thumb drift from the controlled prop.
+      if (valueProp === undefined) {
+        setInternalValue(details.value)
+      }
       onValueChange?.(details)
     }
 

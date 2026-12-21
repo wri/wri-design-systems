@@ -49,6 +49,7 @@ export type GradientSliderProps = Omit<
   | 'defaultChecked'
   | 'origin'
   | 'defaultValue'
+  | 'orientation'
 > & {
   /** `continuous` renders a smooth gradient; `discrete` renders colour bands. Defaults to `continuous` */
   variant?: GradientSliderVariant

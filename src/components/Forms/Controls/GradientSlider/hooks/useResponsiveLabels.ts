@@ -33,6 +33,7 @@ export const useResponsiveLabels = ({
   measureKey = '',
 }: UseResponsiveLabelsArgs): UseResponsiveLabelsResult => {
   const [isNarrow, setIsNarrow] = React.useState(false)
+  const [containerWidth, setContainerWidth] = React.useState(0)
   const [hiddenKey, setHiddenKey] = React.useState('')
 
   const collisionKey = collisionMarkValues.join(',')
@@ -43,6 +44,7 @@ export const useResponsiveLabels = ({
 
     const observer = new ResizeObserver((entries) => {
       const width = entries[0]?.contentRect?.width ?? 0
+      setContainerWidth(width)
       setIsNarrow(width > 0 && width < narrowWidth - EPSILON)
     })
 
@@ -57,15 +59,12 @@ export const useResponsiveLabels = ({
       return
     }
 
+    // Endpoints are checked independently: a valueMarks list may provide only
+    // one endpoint label (e.g. a label at min but none at max).
     const startElement = element.querySelector('[data-mark-position="start"]')
     const endElement = element.querySelector('[data-mark-position="end"]')
-    if (!startElement || !endElement) {
-      setHiddenKey((previous) => (previous === '' ? previous : ''))
-      return
-    }
-
-    const startRect = startElement.getBoundingClientRect()
-    const endRect = endElement.getBoundingClientRect()
+    const startRect = startElement?.getBoundingClientRect()
+    const endRect = endElement?.getBoundingClientRect()
 
     const hidden = collisionMarkValues
       .filter((value) => {
@@ -74,12 +73,15 @@ export const useResponsiveLabels = ({
         )
         if (!markElement) return false
         const rect = markElement.getBoundingClientRect()
-        return rect.left < startRect.right - 1 || rect.right > endRect.left + 1
+        return (
+          (startRect ? rect.left < startRect.right - 1 : false) ||
+          (endRect ? rect.right > endRect.left + 1 : false)
+        )
       })
       .join(',')
 
     setHiddenKey((previous) => (previous === hidden ? previous : hidden))
-  }, [rootRef, collisionKey, isNarrow, measureKey])
+  }, [rootRef, collisionKey, containerWidth, isNarrow, measureKey])
 
   return {
     isNarrow,
