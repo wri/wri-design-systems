@@ -10,10 +10,6 @@ legend for the dataset: a smooth gradient (`continuous`) or distinct colour
 bands (`discrete`), with optional value labels, ticks and endpoint
 descriptions beneath the scale.
 
-## Deprecation notice
-
-`Slider.colors` is deprecated in favour of this component.
-
 ## Import
 
 ```tsx
