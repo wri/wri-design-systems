@@ -106,36 +106,45 @@ export const Link = (
     const chain = restoreSelection()
     const selection = selectionRef.current
     const docSize = editor.state.doc.content.size
-    // Character right after the link position, used to avoid double spaces.
-    const nextChar = (pos: number) =>
+    // Character right after the link position ('' when nothing follows).
+    const charAfter = (pos: number) =>
       pos < docSize
         ? editor.state.doc.textBetween(pos, Math.min(pos + 1, docSize), ' ')
         : ''
+    // A separator space is needed before a following word character or at
+    // the end of the content, where typing right after would otherwise
+    // continue inside the link.
+    const needsTrailingSpace = (pos: number) => {
+      const char = charAfter(pos)
+      return char === '' || /[\p{L}\p{N}]/u.test(char)
+    }
     const insertAt = (selection?.empty ? selection?.from : selection?.to) ?? 0
     const trailingSpace = { type: 'text', text: ' ' }
+    const linkNode = (text: string) => ({
+      type: 'text',
+      text,
+      marks: [{ type: 'link', attrs: { href } }],
+    })
 
     if (selection?.empty) {
-      const text = labelValue || href
       chain
         .insertContent([
-          { type: 'text', text, marks: [{ type: 'link', attrs: { href } }] },
-          ...(nextChar(insertAt) === ' ' ? [] : [trailingSpace]),
+          linkNode(labelValue || href),
+          ...(needsTrailingSpace(insertAt) ? [trailingSpace] : []),
         ])
         .run()
     } else if (labelValue && labelValue !== selection?.selectedText) {
       chain
         .insertContent([
-          {
-            type: 'text',
-            text: labelValue,
-            marks: [{ type: 'link', attrs: { href } }],
-          },
-          ...(nextChar(insertAt) === ' ' ? [] : [trailingSpace]),
+          linkNode(labelValue),
+          ...(needsTrailingSpace(insertAt) ? [trailingSpace] : []),
         ])
         .run()
     } else {
+      // This branch only marks existing text, so the space is only needed
+      // when nothing follows the link.
       chain.extendMarkRange('link').setLink({ href })
-      if (nextChar(insertAt) !== ' ') {
+      if (charAfter(insertAt) === '') {
         chain.insertContentAt(insertAt, trailingSpace)
       }
       chain.run()

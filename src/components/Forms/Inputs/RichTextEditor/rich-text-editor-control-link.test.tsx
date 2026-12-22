@@ -58,8 +58,11 @@ const createFakeEditor = ({
         content: {
           size: selectedText.length + (trailingChar ? 1 : 0),
         },
-        textBetween: (from: number, to: number) =>
-          to - from <= 1 && trailingChar ? trailingChar : selectedText,
+        textBetween: (from: number, to: number) => {
+          if (from >= selectedText.length) return trailingChar ?? ''
+          if (to - from <= 1) return selectedText.slice(from, from + 1)
+          return selectedText
+        },
       },
     },
     chain: () => {
@@ -253,11 +256,11 @@ describe('Link — applying', () => {
     expect(chainCalls.some(([name]) => name === 'unsetLink')).toBe(true)
     expect(lastRootCall().open).toBe(false)
   })
-  it('does not add a second space when one already follows the link', () => {
+  it('does not add a space when punctuation follows the link', () => {
     const { chainCalls } = renderLinkControl({
       emptySelection: false,
-      selectedText: 'Example',
-      trailingChar: ' ',
+      selectedText: 'React hooks',
+      trailingChar: '.',
     })
 
     openPopover()
@@ -269,6 +272,74 @@ describe('Link — applying', () => {
 
     expect(chainCalls.some(([name]) => name === 'setLink')).toBe(true)
     expect(chainCalls.some(([name]) => name === 'insertContentAt')).toBe(false)
+    expect(lastRootCall().open).toBe(false)
+  })
+
+  it('appends a space to the link when nothing follows it', () => {
+    const { chainCalls } = renderLinkControl({
+      emptySelection: false,
+      selectedText: 'React hooks',
+    })
+
+    openPopover()
+    const inputs = document.querySelectorAll('input')
+    fireEvent.change(inputs[1], {
+      target: { value: 'https://www.wri.org/' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(chainCalls.some(([name]) => name === 'setLink')).toBe(true)
+    const insertAtCall = chainCalls.find(([name]) => name === 'insertContentAt')
+    expect(insertAtCall?.[1]).toEqual([11, { type: 'text', text: ' ' }])
+    expect(lastRootCall().open).toBe(false)
+  })
+
+  it('does not add a space when a word character follows the link', () => {
+    const { chainCalls } = renderLinkControl({
+      emptySelection: false,
+      selectedText: 'React hooks',
+      trailingChar: 'a',
+    })
+
+    openPopover()
+    const inputs = document.querySelectorAll('input')
+    fireEvent.change(inputs[1], {
+      target: { value: 'https://www.wri.org/' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(chainCalls.some(([name]) => name === 'setLink')).toBe(true)
+    expect(chainCalls.some(([name]) => name === 'insertContentAt')).toBe(false)
+    expect(lastRootCall().open).toBe(false)
+  })
+
+  it('inserts the relabelled link without a space before punctuation', () => {
+    const { chainCalls } = renderLinkControl({
+      emptySelection: false,
+      selectedText: 'React hooks',
+      trailingChar: '.',
+    })
+
+    openPopover()
+    const inputs = document.querySelectorAll('input')
+    fireEvent.change(inputs[0], {
+      target: { value: 'React Hooks' },
+    })
+    fireEvent.change(inputs[1], {
+      target: { value: 'https://www.wri.org/' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+    const insertContentCall = chainCalls.find(
+      ([name]) => name === 'insertContent',
+    )
+    expect(insertContentCall?.[1][0]).toEqual([
+      {
+        type: 'text',
+        text: 'React Hooks',
+        marks: [{ type: 'link', attrs: { href: 'https://www.wri.org/' } }],
+      },
+    ])
     expect(lastRootCall().open).toBe(false)
   })
 })
