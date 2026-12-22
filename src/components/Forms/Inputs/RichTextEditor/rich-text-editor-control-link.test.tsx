@@ -34,6 +34,7 @@ type FakeEditorOptions = {
   href?: string
   selectedText?: string
   emptySelection?: boolean
+  trailingChar?: string
 }
 
 const createFakeEditor = ({
@@ -41,6 +42,7 @@ const createFakeEditor = ({
   href,
   selectedText = '',
   emptySelection = true,
+  trailingChar = undefined,
 }: FakeEditorOptions = {}) => {
   const chainCalls: Array<[string, unknown[]]> = []
   const editor = {
@@ -52,7 +54,16 @@ const createFakeEditor = ({
         to: emptySelection ? 0 : selectedText.length,
         empty: emptySelection,
       },
-      doc: { textBetween: () => selectedText },
+      doc: {
+        content: {
+          size: selectedText.length + (trailingChar ? 1 : 0),
+        },
+        textBetween: (from: number, to: number) => {
+          if (from >= selectedText.length) return trailingChar ?? ''
+          if (to - from <= 1) return selectedText.slice(from, from + 1)
+          return selectedText
+        },
+      },
     },
     chain: () => {
       const build = (): any =>
@@ -202,11 +213,14 @@ describe('Link — applying', () => {
     const insertContentCall = chainCalls.find(
       ([name]) => name === 'insertContent',
     )
-    expect(insertContentCall?.[1][0]).toMatchObject({
-      type: 'text',
-      text: 'https://www.wri.org/',
-      marks: [{ type: 'link', attrs: { href: 'https://www.wri.org/' } }],
-    })
+    expect(insertContentCall?.[1][0]).toEqual([
+      {
+        type: 'text',
+        text: 'https://www.wri.org/',
+        marks: [{ type: 'link', attrs: { href: 'https://www.wri.org/' } }],
+      },
+      { type: 'text', text: ' ' },
+    ])
     expect(lastRootCall().open).toBe(false)
   })
 
@@ -225,6 +239,8 @@ describe('Link — applying', () => {
 
     const setLinkCall = chainCalls.find(([name]) => name === 'setLink')
     expect(setLinkCall?.[1][0]).toEqual({ href: 'https://www.wri.org/' })
+    const insertAtCall = chainCalls.find(([name]) => name === 'insertContentAt')
+    expect(insertAtCall?.[1]).toEqual([7, { type: 'text', text: ' ' }])
     expect(lastRootCall().open).toBe(false)
   })
 
@@ -239,5 +255,157 @@ describe('Link — applying', () => {
 
     expect(chainCalls.some(([name]) => name === 'unsetLink')).toBe(true)
     expect(lastRootCall().open).toBe(false)
+  })
+  it('does not add a space when punctuation follows the link', () => {
+    const { chainCalls } = renderLinkControl({
+      emptySelection: false,
+      selectedText: 'React hooks',
+      trailingChar: '.',
+    })
+
+    openPopover()
+    const inputs = document.querySelectorAll('input')
+    fireEvent.change(inputs[1], {
+      target: { value: 'https://www.wri.org/' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(chainCalls.some(([name]) => name === 'setLink')).toBe(true)
+    expect(chainCalls.some(([name]) => name === 'insertContentAt')).toBe(false)
+    expect(lastRootCall().open).toBe(false)
+  })
+
+  it('appends a space to the link when nothing follows it', () => {
+    const { chainCalls } = renderLinkControl({
+      emptySelection: false,
+      selectedText: 'React hooks',
+    })
+
+    openPopover()
+    const inputs = document.querySelectorAll('input')
+    fireEvent.change(inputs[1], {
+      target: { value: 'https://www.wri.org/' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(chainCalls.some(([name]) => name === 'setLink')).toBe(true)
+    const insertAtCall = chainCalls.find(([name]) => name === 'insertContentAt')
+    expect(insertAtCall?.[1]).toEqual([11, { type: 'text', text: ' ' }])
+    expect(lastRootCall().open).toBe(false)
+  })
+
+  it('does not add a space when a word character follows the link', () => {
+    const { chainCalls } = renderLinkControl({
+      emptySelection: false,
+      selectedText: 'React hooks',
+      trailingChar: 'a',
+    })
+
+    openPopover()
+    const inputs = document.querySelectorAll('input')
+    fireEvent.change(inputs[1], {
+      target: { value: 'https://www.wri.org/' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(chainCalls.some(([name]) => name === 'setLink')).toBe(true)
+    expect(chainCalls.some(([name]) => name === 'insertContentAt')).toBe(false)
+    expect(lastRootCall().open).toBe(false)
+  })
+
+  it('inserts the relabelled link without a space before punctuation', () => {
+    const { chainCalls } = renderLinkControl({
+      emptySelection: false,
+      selectedText: 'React hooks',
+      trailingChar: '.',
+    })
+
+    openPopover()
+    const inputs = document.querySelectorAll('input')
+    fireEvent.change(inputs[0], {
+      target: { value: 'React Hooks' },
+    })
+    fireEvent.change(inputs[1], {
+      target: { value: 'https://www.wri.org/' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+    const insertContentCall = chainCalls.find(
+      ([name]) => name === 'insertContent',
+    )
+    expect(insertContentCall?.[1][0]).toEqual([
+      {
+        type: 'text',
+        text: 'React Hooks',
+        marks: [{ type: 'link', attrs: { href: 'https://www.wri.org/' } }],
+      },
+    ])
+    expect(lastRootCall().open).toBe(false)
+  })
+})
+
+describe('Link — keyboard', () => {
+  it('applies the link with Enter from the URL field', () => {
+    const { chainCalls } = renderLinkControl()
+
+    openPopover()
+    const inputs = document.querySelectorAll('input')
+    fireEvent.change(inputs[1], {
+      target: { value: 'https://www.wri.org/' },
+    })
+    fireEvent.keyDown(inputs[1], { key: 'Enter' })
+
+    const insertContentCall = chainCalls.find(
+      ([name]) => name === 'insertContent',
+    )
+    expect(insertContentCall?.[1][0]).toEqual([
+      {
+        type: 'text',
+        text: 'https://www.wri.org/',
+        marks: [{ type: 'link', attrs: { href: 'https://www.wri.org/' } }],
+      },
+      { type: 'text', text: ' ' },
+    ])
+    expect(lastRootCall().open).toBe(false)
+  })
+
+  it('applies the link with Enter from the Text field', () => {
+    const { chainCalls } = renderLinkControl({
+      emptySelection: false,
+      selectedText: 'Example',
+    })
+
+    openPopover()
+    const inputs = document.querySelectorAll('input')
+    fireEvent.change(inputs[1], {
+      target: { value: 'https://www.wri.org/' },
+    })
+    fireEvent.keyDown(inputs[0], { key: 'Enter' })
+
+    const setLinkCall = chainCalls.find(([name]) => name === 'setLink')
+    expect(setLinkCall?.[1][0]).toEqual({ href: 'https://www.wri.org/' })
+    expect(lastRootCall().open).toBe(false)
+  })
+
+  it('keeps the popover open when the URL is invalid and Enter is pressed', () => {
+    renderLinkControl()
+
+    openPopover()
+    const inputs = document.querySelectorAll('input')
+    fireEvent.keyDown(inputs[1], { key: 'Enter' })
+
+    expect(screen.getByText('Please enter a valid URL')).toBeInTheDocument()
+    expect(lastRootCall().open).toBe(true)
+  })
+
+  it('does not apply the link when Enter is pressed on an action button', () => {
+    const { chainCalls } = renderLinkControl()
+
+    openPopover()
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Cancel' }), {
+      key: 'Enter',
+    })
+
+    expect(chainCalls).toHaveLength(0)
   })
 })

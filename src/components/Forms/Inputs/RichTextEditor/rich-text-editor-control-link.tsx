@@ -105,26 +105,49 @@ export const Link = (
 
     const chain = restoreSelection()
     const selection = selectionRef.current
+    const docSize = editor.state.doc.content.size
+    // Character right after the link position ('' when nothing follows).
+    const charAfter = (pos: number) =>
+      pos < docSize
+        ? editor.state.doc.textBetween(pos, Math.min(pos + 1, docSize), ' ')
+        : ''
+    // A separator space is needed before a following word character or at
+    // the end of the content, where typing right after would otherwise
+    // continue inside the link.
+    const needsTrailingSpace = (pos: number) => {
+      const char = charAfter(pos)
+      return char === '' || /[\p{L}\p{N}]/u.test(char)
+    }
+    const insertAt = (selection?.empty ? selection?.from : selection?.to) ?? 0
+    const trailingSpace = { type: 'text', text: ' ' }
+    const linkNode = (text: string) => ({
+      type: 'text',
+      text,
+      marks: [{ type: 'link', attrs: { href } }],
+    })
 
     if (selection?.empty) {
-      const text = labelValue || href
       chain
-        .insertContent({
-          type: 'text',
-          text,
-          marks: [{ type: 'link', attrs: { href } }],
-        })
+        .insertContent([
+          linkNode(labelValue || href),
+          ...(needsTrailingSpace(insertAt) ? [trailingSpace] : []),
+        ])
         .run()
     } else if (labelValue && labelValue !== selection?.selectedText) {
       chain
-        .insertContent({
-          type: 'text',
-          text: labelValue,
-          marks: [{ type: 'link', attrs: { href } }],
-        })
+        .insertContent([
+          linkNode(labelValue),
+          ...(needsTrailingSpace(insertAt) ? [trailingSpace] : []),
+        ])
         .run()
     } else {
-      chain.extendMarkRange('link').setLink({ href }).run()
+      // This branch only marks existing text, so the space is only needed
+      // when nothing follows the link.
+      chain.extendMarkRange('link').setLink({ href })
+      if (charAfter(insertAt) === '') {
+        chain.insertContentAt(insertAt, trailingSpace)
+      }
+      chain.run()
     }
 
     setOpen(false)
@@ -133,6 +156,16 @@ export const Link = (
   const removeLink = () => {
     restoreSelection().unsetLink().run()
     setOpen(false)
+  }
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+
+    // Only apply from the text inputs; the action buttons handle Enter natively.
+    if ((event.target as HTMLElement).tagName !== 'INPUT') return
+
+    event.preventDefault()
+    applyLink()
   }
 
   return (
@@ -145,6 +178,7 @@ export const Link = (
       width={pxToRem(412)}
       content={
         <Box
+          onKeyDown={handleKeyDown}
           css={{
             display: 'flex',
             flexDirection: 'column',
@@ -198,7 +232,7 @@ export const Link = (
           >
             {active ? (
               <Button
-                variant='borderless'
+                variant='secondary'
                 label={removeLabel}
                 disabled={disabled}
                 onMouseDown={(event) => event.preventDefault()}
@@ -226,11 +260,7 @@ export const Link = (
       <Box>
         <Tooltip content={label} preserveFocusOnChild>
           <IconButton
-            icon={
-              <span data-rte-icon='true'>
-                <RteLinkIcon />
-              </span>
-            }
+            icon={<RteLinkIcon />}
             aria-label={label}
             aria-pressed={active || open}
             disabled={disabled}
