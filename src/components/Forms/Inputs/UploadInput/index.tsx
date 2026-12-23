@@ -52,9 +52,9 @@ const UploadInput = ({
   const [innerFiles, setInnerFiles] = React.useState<File[]>(defaultValue)
   const isControlled = controlledFiles !== undefined
   const value = isControlled ? controlledFiles : innerFiles
-  const [rejectionMessage, setRejectionMessage] = React.useState<
-    string | null
-  >(null)
+  const [rejectionMessage, setRejectionMessage] = React.useState<string | null>(
+    null,
+  )
   const displayedError = errorMessage || rejectionMessage || undefined
 
   const commit = (next: File[], action: UploadInputChangeAction) => {
@@ -74,7 +74,7 @@ const UploadInput = ({
 
   const handleFilesAccepted = (details: FileUploadFileAcceptDetails) => {
     setRejectionMessage(null)
-    // Chakra appends newly accepted files to the current list in multiple mode.
+    // Chakra reports the full accepted list, with new files appended in multiple mode.
     const next = details.files ?? []
     const files = multiple ? next.slice(value.length) : next.slice(0, 1)
     if (files.length === 0) return
@@ -178,7 +178,15 @@ const UploadInput = ({
                 <p css={uploadFilesHeadingStyles}>{l.uploadedFilesLabel}</p>
                 <ul css={uploadFileListStyles}>
                   {value.map((file) => (
-                    <li key={file.name} css={uploadFileItemStyles}>
+                    <li
+                      key={JSON.stringify([
+                        file.name,
+                        file.size,
+                        file.type,
+                        file.lastModified,
+                      ])}
+                      css={uploadFileItemStyles}
+                    >
                       <span css={uploadFileNameStyles}>{file.name}</span>
                       {renderRemoveButton(file)}
                     </li>

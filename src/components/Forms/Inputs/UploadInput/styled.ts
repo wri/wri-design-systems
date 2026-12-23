@@ -47,10 +47,8 @@ export const uploadDropzoneStyles = (disabled?: boolean) => css`
 
   &:focus-visible {
     background-color: ${getThemedColor('primary', 100)};
-    outline: ${getThemedBorderWidth(200)} solid ${getThemedColor(
-      'primary',
-      700,
-    )};
+    outline: ${getThemedBorderWidth(200)} solid
+      ${getThemedColor('primary', 700)};
     outline-offset: ${getThemedSpacing(50)};
   }
 

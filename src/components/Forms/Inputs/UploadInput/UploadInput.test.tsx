@@ -70,11 +70,7 @@ describe('UploadInput — rendering', () => {
 
   it('renders the error message and keeps the dropzone interactive', () => {
     const { getByText, getByRole } = render(
-      <UploadInput
-        label='Label'
-        errorMessage='Error Message'
-        value={[]}
-      />,
+      <UploadInput label='Label' errorMessage='Error Message' value={[]} />,
     )
 
     expect(getByText('Error Message')).toBeTruthy()
@@ -249,6 +245,26 @@ describe('UploadInput — multiple files list', () => {
     expect(action.file).toBe(one)
     expect(next).toEqual([two])
   })
+
+  it('keeps the remaining row when same-name files have different types', () => {
+    const first = new File(['content'], 'report', {
+      type: 'text/plain',
+      lastModified: 1,
+    })
+    const second = new File(['content'], 'report', {
+      type: 'text/csv',
+      lastModified: 1,
+    })
+    const { getAllByRole, getByRole } = render(
+      <UploadInput multiple defaultValue={[first, second]} />,
+    )
+    const [, secondRow] = getAllByRole('listitem')
+    const [firstRemove] = getAllByRole('button', { name: 'Remove file' })
+
+    fireEvent.click(firstRemove)
+
+    expect(getByRole('listitem')).toBe(secondRow)
+  })
 })
 
 describe('UploadInput — uncontrolled usage', () => {
@@ -305,9 +321,7 @@ describe('UploadInput — uncontrolled usage', () => {
 
   it('still reports actions to onChange while updating internal state', () => {
     const onChange = jest.fn()
-    const { container, getByText } = render(
-      <UploadInput onChange={onChange} />,
-    )
+    const { container, getByText } = render(<UploadInput onChange={onChange} />)
 
     const input = container.querySelector('input[type="file"]') as Element
     fireEvent.change(input, { target: { files: [makeFile('a.txt')] } })

@@ -296,50 +296,60 @@ export const createChakraMock = () => {
             props.onChange?.(event)
             const files = Array.from(event.target.files ?? [])
             if (context && files.length) {
-              const next = context.maxFiles > 1
-                ? [...context.acceptedFiles, ...files].slice(0, context.maxFiles)
-                : files.slice(0, 1)
+              const next =
+                context.maxFiles > 1
+                  ? [...context.acceptedFiles, ...files].slice(
+                      0,
+                      context.maxFiles,
+                    )
+                  : files.slice(0, 1)
               context.onFileAccept?.({ files: next })
             }
           },
         })
       }),
-      Dropzone: React.forwardRef(({ children, onClick, ...rest }: any, ref: any) => {
-        const context = React.useContext(FileUploadContext)
-        return React.createElement(
-          'div',
-          {
-            ref,
-            ...cleanProps(rest),
-            onClick: (event: React.MouseEvent<HTMLDivElement>) => {
-              onClick?.(event)
-              context?.inputRef.current?.click()
+      Dropzone: React.forwardRef(
+        ({ children, onClick, ...rest }: any, ref: any) => {
+          const context = React.useContext(FileUploadContext)
+          return React.createElement(
+            'div',
+            {
+              ref,
+              ...cleanProps(rest),
+              onClick: (event: React.MouseEvent<HTMLDivElement>) => {
+                onClick?.(event)
+                context?.inputRef.current?.click()
+              },
             },
-          },
-          children,
-        )
-      }),
+            children,
+          )
+        },
+      ),
       DropzoneContent: el('div'),
-      Trigger: React.forwardRef(({ children, asChild, ...rest }: any, ref: any) => {
-        const context = React.useContext(FileUploadContext)
-        const openPicker = () => context?.inputRef.current?.click()
-        if (asChild) {
-          const child = React.Children.only(children) as React.ReactElement<any>
-          return React.cloneElement(child, {
-            ref,
-            ...cleanProps(rest),
-            onClick: (...args: any[]) => {
-              child.props.onClick?.(...args)
-              openPicker()
-            },
-          } as any)
-        }
-        return React.createElement(
-          'button',
-          { ref, type: 'button', ...cleanProps(rest), onClick: openPicker },
-          children,
-        )
-      }),
+      Trigger: React.forwardRef(
+        ({ children, asChild, ...rest }: any, ref: any) => {
+          const context = React.useContext(FileUploadContext)
+          const openPicker = () => context?.inputRef.current?.click()
+          if (asChild) {
+            const child = React.Children.only(
+              children,
+            ) as React.ReactElement<any>
+            return React.cloneElement(child, {
+              ref,
+              ...cleanProps(rest),
+              onClick: (...args: any[]) => {
+                child.props.onClick?.(...args)
+                openPicker()
+              },
+            } as any)
+          }
+          return React.createElement(
+            'button',
+            { ref, type: 'button', ...cleanProps(rest), onClick: openPicker },
+            children,
+          )
+        },
+      ),
       ItemGroup: el('ul'),
       Item: el('li'),
       ItemName: el('span'),
