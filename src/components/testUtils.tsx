@@ -110,6 +110,21 @@ const PopoverRootContext = React.createContext<{
   setOpen: (open: boolean) => void
 } | null>(null)
 
+/**
+ * Bridges the mocked FileUpload.Root's `onFileAccept` / hidden input ref to
+ * the mock Dropzone and HiddenInput: the real Ark machine owns the hidden
+ * input, opens the native picker when the dropzone or trigger is clicked,
+ * and routes selected files through accept/reject callbacks. The mock wires
+ * the same triangle so tests can pick files and hit the component's
+ * `onFileAccept` handler.
+ */
+const FileUploadContext = React.createContext<{
+  onFileAccept?: (details: { files: File[] }) => void
+  acceptedFiles: File[]
+  maxFiles: number
+  inputRef: { current: HTMLInputElement | null }
+} | null>(null)
+
 export const createChakraMock = () => {
   const { Fragment } = React
 
@@ -248,6 +263,101 @@ export const createChakraMock = () => {
       MarkerGroup: el('div'),
       Marker: el('div'),
       MarkerIndicator: el('span', { 'aria-hidden': true }),
+    },
+    FileUpload: {
+      Root: ({
+        children,
+        onFileAccept,
+        acceptedFiles = [],
+        maxFiles = 1,
+        ...rest
+      }: any) => {
+        const inputRef = React.useRef<HTMLInputElement | null>(null)
+        return React.createElement(
+          FileUploadContext.Provider,
+          { value: { onFileAccept, acceptedFiles, maxFiles, inputRef } },
+          React.createElement('div', cleanProps(rest), children),
+        )
+      },
+      HiddenInput: React.forwardRef((props: any, forwardedRef: any) => {
+        const context = React.useContext(FileUploadContext)
+        const targetRef = forwardedRef
+        const setRef = (node: HTMLInputElement | null) => {
+          if (context) context.inputRef.current = node
+          if (typeof targetRef === 'function') targetRef(node)
+          else if (targetRef) targetRef.current = node
+        }
+        return React.createElement('input', {
+          ref: setRef,
+          type: 'file',
+          multiple: (context?.maxFiles ?? 1) > 1,
+          ...cleanProps(props),
+          onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+            props.onChange?.(event)
+            const files = Array.from(event.target.files ?? [])
+            if (context && files.length) {
+              const next =
+                context.maxFiles > 1
+                  ? [...context.acceptedFiles, ...files].slice(
+                      0,
+                      context.maxFiles,
+                    )
+                  : files.slice(0, 1)
+              context.onFileAccept?.({ files: next })
+            }
+          },
+        })
+      }),
+      Dropzone: React.forwardRef(
+        ({ children, onClick, ...rest }: any, ref: any) => {
+          const context = React.useContext(FileUploadContext)
+          return React.createElement(
+            'div',
+            {
+              ref,
+              ...cleanProps(rest),
+              onClick: (event: React.MouseEvent<HTMLDivElement>) => {
+                onClick?.(event)
+                context?.inputRef.current?.click()
+              },
+            },
+            children,
+          )
+        },
+      ),
+      DropzoneContent: el('div'),
+      Trigger: React.forwardRef(
+        ({ children, asChild, ...rest }: any, ref: any) => {
+          const context = React.useContext(FileUploadContext)
+          const openPicker = () => context?.inputRef.current?.click()
+          if (asChild) {
+            const child = React.Children.only(
+              children,
+            ) as React.ReactElement<any>
+            return React.cloneElement(child, {
+              ref,
+              ...cleanProps(rest),
+              onClick: (...args: any[]) => {
+                child.props.onClick?.(...args)
+                openPicker()
+              },
+            } as any)
+          }
+          return React.createElement(
+            'button',
+            { ref, type: 'button', ...cleanProps(rest), onClick: openPicker },
+            children,
+          )
+        },
+      ),
+      ItemGroup: el('ul'),
+      Item: el('li'),
+      ItemName: el('span'),
+      ItemSizeText: el('span'),
+      ItemPreview: el('span'),
+      ItemDeleteTrigger: el('button', { type: 'button' }),
+      ClearTrigger: el('button', { type: 'button' }),
+      Label: el('label'),
     },
     Switch: {
       Root: el('label'),

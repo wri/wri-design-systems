@@ -158,6 +158,11 @@ export { default as Textarea } from './Forms/Inputs/Textarea'
 export type { TextareaProps } from './Forms/Inputs/Textarea/types'
 export { default as TextInput } from './Forms/Inputs/TextInput'
 export type { TextInputProps } from './Forms/Inputs/TextInput/types'
+export { default as UploadInput } from './Forms/Inputs/UploadInput'
+export type {
+  UploadInputChangeAction,
+  UploadInputProps,
+} from './Forms/Inputs/UploadInput/types'
 export { default as Combobox } from './Forms/Inputs/Combobox'
 export type { ComboboxItem, ComboboxProps } from './Forms/Inputs/Combobox/types'
 

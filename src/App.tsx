@@ -28,6 +28,7 @@ import SelectDemo from './components/Forms/Inputs/Select/SelectDemo'
 import SliderInputDemo from './components/Forms/Inputs/SliderInput/SliderInputDemo'
 import TextareaDemo from './components/Forms/Inputs/Textarea/TextareaDemo'
 import TextInputDemo from './components/Forms/Inputs/TextInput/TextInputDemo'
+import UploadInputDemo from './components/Forms/Inputs/UploadInput/UploadInputDemo'
 import TagDemo from './components/Forms/Tag/TagDemo'
 import FormContainerDemo from './components/Forms/FormContainer/FormContainerDemo'
 import ComboboxDemo from './components/Forms/Inputs/Combobox/ComboboxDemo'
@@ -128,6 +129,7 @@ const App = () => (
           <SliderInputDemo />
           <TextareaDemo />
           <TextInputDemo />
+          <UploadInputDemo />
           <ComboboxDemo />
 
           <FormContainerDemo />

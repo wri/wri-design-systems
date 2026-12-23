@@ -688,6 +688,36 @@ export type RichTextEditorLabels = {
   linkUrlLabel: string
 }
 
+/** Labels for UploadInput internal UI strings. */
+export type UploadInputLabels = {
+  /** Accessible label for the required (*) symbol. Must be string (aria-label). Default: "required" */
+  requiredSymbolLabel: string
+  /** Suffix shown for non-required fields when showOptionalLabel is true. Rendered as JSX child — accepts ReactNode. Default: "(optional)" */
+  optionalSuffix: ReactNodeLabel
+  /** Helper text shown inside the dropzone. Rendered as JSX child — accepts ReactNode. Default: "Click to upload or drag files here" */
+  dropzoneHelperText: ReactNodeLabel
+  /** Label on the button that opens the native file picker. Rendered as JSX child — accepts ReactNode. Default: "Choose file" */
+  chooseFileLabel: ReactNodeLabel
+  /** Heading above the list of uploaded files. Rendered as JSX child — accepts ReactNode. Default: "Uploaded files" */
+  uploadedFilesLabel: ReactNodeLabel
+  /** Label on the button that removes a file row. Rendered as JSX child — accepts ReactNode. Default: "Remove file" */
+  removeFileLabel: ReactNodeLabel
+  /** Fallback field error for a rejected file. Default: "This file could not be added." */
+  fileRejectedLabel: string
+  /** Field error for files above maxFileSize. */
+  fileTooLargeLabel: string
+  /** Field error for files below minFileSize. */
+  fileTooSmallLabel: string
+  /** Field error for file types excluded by accept. */
+  fileInvalidTypeLabel: string
+  /** Field error for an already selected file. */
+  fileExistsLabel: string
+  /** Message shown when more files than allowed are selected. Must be string (rendered as field error). Default: "Only ${max} file(s) can be uploaded." */
+  tooManyFilesLabel: (max: number) => string
+  /** Accessible label for the hidden file input. Must be string (aria-label). Default: "File upload" */
+  fileInputAriaLabel: string
+}
+
 /**
  * Top-level labels map for the design system.
  * Consumers can provide partial overrides for any component via
@@ -744,4 +774,5 @@ export type DesignSystemLabels = {
   MapControlsToolbar?: Partial<MapControlsToolbarLabels>
   StepProgressIndicator?: Partial<StepProgressIndicatorLabels>
   RichTextEditor?: Partial<RichTextEditorLabels>
+  UploadInput?: Partial<UploadInputLabels>
 }
