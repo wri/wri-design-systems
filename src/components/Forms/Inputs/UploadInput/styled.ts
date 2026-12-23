@@ -52,10 +52,6 @@ export const uploadDropzoneStyles = (disabled?: boolean) => css`
     outline-offset: ${getThemedSpacing(50)};
   }
 
-  &[data-invalid] {
-    background-color: ${getThemedColor('primary', 100)};
-  }
-
   &[data-disabled] {
     background-color: ${getThemedColor('neutral', 200)};
     border: ${getThemedBorderWidth(100)} solid ${getThemedColor('neutral', 300)};
