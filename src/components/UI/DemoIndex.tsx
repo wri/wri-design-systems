@@ -78,6 +78,7 @@ const components = [
   'Slider Input',
   'Textarea',
   'Text Input',
+  'Upload Input',
   'Tag',
   'Form Container',
   'Base Map',

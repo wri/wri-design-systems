@@ -633,7 +633,8 @@ describe('GradientSlider', () => {
     const input = root.querySelector('input[type="range"]') as HTMLInputElement
 
     // The mock's hidden input is not wired to the Root's onValueChange, so
-    // typing into it must stay silent (interaction is covered at [ADDRESS] level).
+    // typing into it must stay silent (interaction is covered at the
+    // component level).
     act(() => {
       input.dispatchEvent(new Event('change', { bubbles: true }))
     })

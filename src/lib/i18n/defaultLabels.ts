@@ -43,6 +43,7 @@ import type {
   MapControlsToolbarLabels,
   StepProgressIndicatorLabels,
   RichTextEditorLabels,
+  UploadInputLabels,
 } from './types'
 
 type DefaultLabels = {
@@ -90,6 +91,7 @@ type DefaultLabels = {
   MapControlsToolbar: Required<MapControlsToolbarLabels>
   StepProgressIndicator: Required<StepProgressIndicatorLabels>
   RichTextEditor: Required<RichTextEditorLabels>
+  UploadInput: Required<UploadInputLabels>
 }
 
 /**
@@ -385,5 +387,23 @@ export const defaultLabels: DefaultLabels = {
     linkRemoveLabel: 'Remove',
     linkInvalidUrlMessage: 'Please enter a valid URL',
     linkUrlLabel: 'Link',
+  },
+  UploadInput: {
+    requiredSymbolLabel: 'required',
+    optionalSuffix: '(optional)',
+    dropzoneHelperText: 'Click to upload or drag files here',
+    chooseFileLabel: 'Choose file',
+    uploadedFilesLabel: 'Uploaded files',
+    removeFileLabel: 'Remove file',
+    fileRejectedLabel: 'This file could not be added.',
+    fileTooLargeLabel: 'This file exceeds the maximum allowed size.',
+    fileTooSmallLabel: 'This file is below the minimum allowed size.',
+    fileInvalidTypeLabel: 'This file type is not allowed.',
+    fileExistsLabel: 'This file has already been selected.',
+    tooManyFilesLabel: (max) =>
+      max === 1
+        ? 'Only 1 file can be uploaded.'
+        : `Only ${max} files can be uploaded.`,
+    fileInputAriaLabel: 'File upload',
   },
 }
