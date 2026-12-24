@@ -423,6 +423,55 @@ export const createChakraMock = () => {
       Item: el('div'),
       ItemIndicator: el('span', { 'aria-hidden': true }),
     },
+    DatePicker: {
+      Root: ({ children, ...rest }: any) =>
+        React.createElement('div', cleanProps(rest), children),
+      Control: el('div'),
+      Input: ({ index, asChild, children, ...rest }: any) => {
+        const props = { type: 'text', 'data-index': index, ...cleanProps(rest) }
+        return asChild
+          ? React.cloneElement(children, props)
+          : React.createElement('input', props)
+      },
+      Positioner: el('div'),
+      Content: el('div'),
+      View: ({ children, ...rest }: any) =>
+        React.createElement('div', cleanProps(rest), children),
+      ViewControl: el('div'),
+      PrevTrigger: ({ children }: any) => children,
+      NextTrigger: ({ children }: any) => children,
+      IndicatorGroup: el('div'),
+      Trigger: ({ children }: any) => children,
+      DayTable: el('table'),
+      // Render-prop context: hands a stub machine api to children so header
+      // dropdowns and the Today button render without the real Zag machine.
+      Context: ({ children }: any) =>
+        children({
+          value: [],
+          focusedValue: { calendar: { identifier: 'gregory' } },
+          isUnavailable: () => false,
+          visibleRange: { start: { month: 1, year: 2026 }, end: {} },
+          getMonths: () =>
+            [
+              'January',
+              'February',
+              'March',
+              'April',
+              'May',
+              'June',
+              'July',
+              'August',
+              'September',
+              'October',
+              'November',
+              'December',
+            ].map((label, i) => ({ label, value: i + 1 })),
+          getYears: () => [{ label: '2026', value: 2026 }],
+          focusMonth: () => {},
+          focusYear: () => {},
+          setFocusedValue: () => {},
+        }),
+    },
     Menu: {
       Root: ({ children }: any) =>
         React.createElement(React.Fragment, {}, children),

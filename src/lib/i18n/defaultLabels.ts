@@ -44,6 +44,7 @@ import type {
   StepProgressIndicatorLabels,
   RichTextEditorLabels,
   UploadInputLabels,
+  DatePickerLabels,
 } from './types'
 
 type DefaultLabels = {
@@ -92,6 +93,7 @@ type DefaultLabels = {
   StepProgressIndicator: Required<StepProgressIndicatorLabels>
   RichTextEditor: Required<RichTextEditorLabels>
   UploadInput: Required<UploadInputLabels>
+  DatePicker: Required<DatePickerLabels>
 }
 
 /**
@@ -405,5 +407,20 @@ export const defaultLabels: DefaultLabels = {
         ? 'Only 1 file can be uploaded.'
         : `Only ${max} files can be uploaded.`,
     fileInputAriaLabel: 'File upload',
+  },
+  DatePicker: {
+    requiredSymbolLabel: 'required',
+    optionalSuffix: '(optional)',
+    dateInputAriaLabel: 'Date',
+    startDate: 'Start date',
+    endDate: 'End date',
+    todayLabel: 'Today',
+    separatorLabel: '–',
+    prevMonthLabel: 'Previous month',
+    nextMonthLabel: 'Next month',
+    monthSelectLabel: 'Month',
+    yearSelectLabel: 'Year',
+    toggleCalendarLabel: 'Toggle calendar',
+    clearSelectionLabel: 'Clear selection',
   },
 }

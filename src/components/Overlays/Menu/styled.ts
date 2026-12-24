@@ -8,6 +8,10 @@ import {
   getThemedSpacing,
 } from '../../../lib/theme'
 
+export const menuNormalFontStyles = css`
+  font-weight: 400;
+`
+
 export const menuTriggerChevronStyles = css`
   & > :last-child {
     margin-left: 0.375rem !important;

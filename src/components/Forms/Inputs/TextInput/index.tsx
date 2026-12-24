@@ -1,14 +1,8 @@
-/** @jsxImportSource @emotion/react */
-/* eslint-disable react/no-unknown-property */
-
 import React, { useState } from 'react'
-
-import { Input } from '@chakra-ui/react'
-import { textInputStyles } from './styled'
 import { TextInputProps } from './types'
 import { useLabels } from '../../../../lib/i18n/useLabels'
 import FieldWrapper from '../FieldWrapper'
-import { useTabFocus } from '../FieldWrapper/useTabFocus'
+import TextInputControl from './TextInputControl'
 
 const TextInput = ({
   label,
@@ -45,9 +39,6 @@ const TextInput = ({
     }
   }
 
-  const isFilled = Boolean(currentValue)
-  const tabFocus = useTabFocus<HTMLInputElement>(onFocus, onBlur)
-
   return (
     <FieldWrapper
       className='ds-text-input-container'
@@ -65,20 +56,16 @@ const TextInput = ({
       }}
       semantics='field'
     >
-      <Input
+      <TextInputControl
+        size={size}
+        isFilled={Boolean(currentValue)}
         placeholder={placeholder}
         disabled={disabled}
-        focusVisibleRing='none'
-        css={textInputStyles(size, isFilled)}
         onChange={handleOnChange}
         value={currentValue}
-        _placeholder={{
-          color: 'var(--chakra-colors-neutral-700)',
-        }}
         {...rest}
-        data-focus-visible={tabFocus.isTabFocused || undefined}
-        onFocus={tabFocus.onFocus}
-        onBlur={tabFocus.onBlur}
+        onFocus={onFocus}
+        onBlur={onBlur}
       />
     </FieldWrapper>
   )

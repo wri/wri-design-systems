@@ -9,6 +9,7 @@ import { MenuProps } from './types'
 import {
   menuTriggerChevronStyles,
   menuNavbarItemStyles,
+  menuNormalFontStyles,
   menuContentStyles,
   menuItemGroupLabelStyles,
   menuSubmenuTriggerStyles,
@@ -20,6 +21,7 @@ import { useLabels } from '../../../lib/i18n/useLabels'
 const Menu = ({
   triggerVariant = 'secondary',
   size = 'default',
+  isNormalFont = false,
   triggerLeftIcon,
   triggerAriaLabel,
   active = false,
@@ -33,6 +35,7 @@ const Menu = ({
   selectionMode,
   defaultSelectedValues = [],
   menuWidth = '14rem',
+  portalled = true,
   labels,
 }: MenuProps) => {
   const l = useLabels('Menu', labels)
@@ -88,6 +91,7 @@ const Menu = ({
               css={[
                 menuNavbarItemStyles(size, theme, active),
                 menuTriggerChevronStyles,
+                isNormalFont && menuNormalFontStyles,
               ]}
               aria-label={triggerAriaLabel}
               aria-current={active ? 'true' : undefined}
@@ -116,12 +120,15 @@ const Menu = ({
                   width='0.875rem'
                 />
               }
-              css={menuTriggerChevronStyles}
+              css={[
+                menuTriggerChevronStyles,
+                isNormalFont && menuNormalFontStyles,
+              ]}
               disabled={disabled}
             />
           ))}
       </ChakraMenu.Trigger>
-      <Portal>
+      <Portal disabled={!portalled}>
         <ChakraMenu.Positioner>
           <ChakraMenu.Content
             css={menuContentStyles(menuWidth)}
@@ -151,7 +158,7 @@ const Menu = ({
                         color='var(--chakra-colors-neutral-700)'
                       />
                     </ChakraMenu.TriggerItem>
-                    <Portal>
+                    <Portal disabled={!portalled}>
                       <ChakraMenu.Positioner>
                         <ChakraMenu.Content
                           css={menuContentStyles(item.menuWidth)}

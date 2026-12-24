@@ -78,6 +78,7 @@ import DemoWrapper from './components/UI/DemoWrapper'
 import RichTextEditorDemo from './components/Forms/Inputs/RichTextEditor/RichTextEditorDemo'
 import MobileSearchDemo from './components/Navigation/MobileSearch/MobileSearchDemo'
 import BlockquoteDemo from './components/DataDisplay/Blockquote/BlockquoteDemo'
+import DatePickerDemo from './components/Forms/Inputs/DatePicker/DatePickerDemo'
 
 const App = () => (
   <div className='App'>
@@ -131,6 +132,7 @@ const App = () => (
           <TextInputDemo />
           <UploadInputDemo />
           <ComboboxDemo />
+          <DatePickerDemo />
 
           <FormContainerDemo />
           <TagDemo />

@@ -39,6 +39,8 @@ export type MenuProps = {
   triggerVariant?: 'primary' | 'secondary' | 'borderless' | 'navbarItem'
   /** Size of the default trigger button; also controls its font size. Defaults to `'default'` */
   size?: 'default' | 'small'
+  /** Uses regular font weight (400) for the built-in trigger. Defaults to `false` */
+  isNormalFont?: boolean
   /** Icon rendered before the default trigger label; the right chevron is fixed */
   triggerLeftIcon?: React.ReactNode
   /** Accessible name of the default trigger button; overrides the label text for screen readers */
@@ -83,6 +85,8 @@ export type MenuProps = {
   defaultSelectedValues?: string[]
   /** Width of the menu content. Defaults to `'14rem'` */
   menuWidth?: string | 'content'
+  /** Renders the menu in a portal. Set to false inside another floating panel. Defaults to `true` */
+  portalled?: boolean
   /** Override internal UI labels for internationalization support */
   labels?: Partial<MenuLabels>
 }

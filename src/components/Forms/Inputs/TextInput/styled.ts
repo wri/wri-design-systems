@@ -12,6 +12,7 @@ import { TextInputProps } from './types'
 export const textInputStyles = (
   size: TextInputProps['size'],
   isFilled?: boolean,
+  hasEndAdornment?: boolean,
 ) => css`
   height: ${size === 'small' ? getThemedSpacing(800) : getThemedSpacing(1000)};
   min-height: ${size === 'small'
@@ -22,6 +23,7 @@ export const textInputStyles = (
   padding: ${size === 'small'
     ? `${getThemedSpacing(100)} ${getThemedSpacing(200)}`
     : getThemedSpacing(300)};
+  ${hasEndAdornment && `padding-inline-end: ${getThemedSpacing(900)};`}
   background-color: ${getThemedColor('neutral', 100)};
   color: ${getThemedColor('neutral', 800)};
   border: ${getThemedBorderWidth(100)} solid ${getThemedColor('neutral', 400)};

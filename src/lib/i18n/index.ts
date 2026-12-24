@@ -46,5 +46,7 @@ export type {
   MapControlsToolbarLabels,
   StepProgressIndicatorLabels,
   RichTextEditorLabels,
+  UploadInputLabels,
+  DatePickerLabels,
 } from './types'
 export { defaultLabels } from './defaultLabels'

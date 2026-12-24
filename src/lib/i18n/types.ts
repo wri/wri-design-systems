@@ -718,6 +718,36 @@ export type UploadInputLabels = {
   fileInputAriaLabel: string
 }
 
+/** Labels for DatePicker internal UI strings. */
+export type DatePickerLabels = {
+  /** Accessible label for the required (*) indicator. Must be string (aria-label). Default: "required" */
+  requiredSymbolLabel: string
+  /** Suffix appended after the field label when optional. Rendered as JSX child. Default: "(optional)" */
+  optionalSuffix: ReactNodeLabel
+  /** Accessible label for the single-date input. Must be string (aria-label). Default: "Date" */
+  dateInputAriaLabel: string
+  /** Accessible label for the range start input. Must be string (aria-label). Default: "Start date" */
+  startDate: string
+  /** Accessible label for the range end input. Must be string (aria-label). Default: "End date" */
+  endDate: string
+  /** Visible text of the footer button that jumps to the current month. Rendered as JSX child. Default: "Today" */
+  todayLabel: ReactNodeLabel
+  /** Separator rendered between the two inline inputs in range mode. Rendered as JSX child. Default: "–" */
+  separatorLabel: ReactNodeLabel
+  /** Accessible label for the previous-month arrow. Must be string (aria-label). Default: "Previous month" */
+  prevMonthLabel: string
+  /** Accessible label for the next-month arrow. Must be string (aria-label). Default: "Next month" */
+  nextMonthLabel: string
+  /** Accessible label for the month dropdown in the popup header. Must be string (aria-label). Default: "Month" */
+  monthSelectLabel: string
+  /** Accessible label for the year dropdown in the popup header. Must be string (aria-label). Default: "Year" */
+  yearSelectLabel: string
+  /** Accessible label for the calendar icon trigger on the input. Must be string (aria-label). Default: "Toggle calendar" */
+  toggleCalendarLabel: string
+  /** Accessible label for the button that clears the selected date or range. Default: "Clear selection" */
+  clearSelectionLabel: string
+}
+
 /**
  * Top-level labels map for the design system.
  * Consumers can provide partial overrides for any component via
@@ -775,4 +805,5 @@ export type DesignSystemLabels = {
   StepProgressIndicator?: Partial<StepProgressIndicatorLabels>
   RichTextEditor?: Partial<RichTextEditorLabels>
   UploadInput?: Partial<UploadInputLabels>
+  DatePicker?: Partial<DatePickerLabels>
 }

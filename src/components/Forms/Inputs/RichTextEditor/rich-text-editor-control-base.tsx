@@ -125,6 +125,7 @@ export function createOptionControl(config: OptionControlConfig) {
           }
         }}
         triggerVariant='borderless'
+        isNormalFont
       />
     )
   }

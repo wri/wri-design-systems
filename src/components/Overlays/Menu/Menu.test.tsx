@@ -200,6 +200,15 @@ describe('Menu — trigger variants', () => {
 })
 
 describe('Menu — DS-406 trigger style contract', () => {
+  it('uses regular weight for the trigger only when requested', () => {
+    const { rerender } = render(<Menu label='Export options' items={items} />)
+    const trigger = screen.getByRole('button', { name: 'Export options' })
+    expect(trigger).toHaveStyle({ fontWeight: '700' })
+
+    rerender(<Menu label='Export options' items={items} isNormalFont />)
+    expect(trigger).toHaveStyle({ fontWeight: '400' })
+  })
+
   it('tightens the label-to-chevron gap to 0.375rem on the built-in trigger', () => {
     expect(menuTriggerChevronStyles.styles).toMatch(
       /margin-left:\s*0\.375rem\s*!important/,
