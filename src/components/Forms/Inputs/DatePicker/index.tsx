@@ -171,7 +171,6 @@ const DatePicker = ({
   onChange,
   locale = 'en-US',
   timeZone = 'UTC',
-  openOnClick = true,
   labels,
   ...rest
 }: DatePickerProps) => {
@@ -207,7 +206,6 @@ const DatePicker = ({
         disabled={disabled}
         required={required}
         invalid={hasError}
-        openOnClick={openOnClick}
         closeOnSelect={!isRange}
         fixedWeeks
         positioning={{ placement: 'bottom-start', gutter: 16 }}
@@ -216,6 +214,7 @@ const DatePicker = ({
         defaultValue={defaultValue}
         css={datePickerRootStyles}
         outsideDaySelectable
+        openOnClick
         {...rest}
       >
         <ChakraDatePicker.Control css={datePickerControlStyles}>

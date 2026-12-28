@@ -78,7 +78,11 @@ const openByClick = async () => {
 const clickDay = async (day: number) => {
   const dayButton = screen
     .getAllByRole('button')
-    .find((button) => button.textContent === String(day))
+    .find(
+      (button) =>
+        button.textContent === String(day) &&
+        !button.hasAttribute('data-outside-range'),
+    )
 
   expect(dayButton).toBeTruthy()
   await interact(() => fireEvent.click(dayButton as HTMLElement))
@@ -191,14 +195,8 @@ it('respects the controlled value and reports changes via onChange', async () =>
   await waitFor(() => expect(input.value).toContain('01/15/2026'))
 })
 
-it('does not open from the input when openOnClick is false and opens from the calendar trigger', async () => {
-  renderDatePicker({ openOnClick: false, placeholder: 'Select a date' })
-  const input = screen.getByLabelText('Date')
-
-  await interact(() => fireEvent.click(input))
-  expect(
-    screen.queryByRole('button', { name: 'Previous month' }),
-  ).not.toBeInTheDocument()
+it('opens the popup from the calendar trigger when the input is empty', async () => {
+  renderDatePicker({ placeholder: 'Select a date' })
 
   await interact(() =>
     fireEvent.click(screen.getByRole('button', { name: 'Toggle calendar' })),
@@ -221,6 +219,23 @@ it('disables the input and keeps the popup closed when disabled', async () => {
     screen.queryByRole('button', { name: 'Previous month' }),
   ).not.toBeInTheDocument()
   expect(onChange).not.toHaveBeenCalled()
+})
+
+it('selects a day from the previous month shown in the grid', async () => {
+  const onChange = jest.fn()
+  renderDatePicker({
+    defaultValue: [parseDate('2026-01-15')],
+    onChange,
+  })
+  await openByClick()
+
+  const previousMonthDay = screen.getByRole('button', {
+    name: /December 31, 2025/,
+  })
+  expect(previousMonthDay).toHaveAttribute('data-outside-range')
+  await interact(() => fireEvent.click(previousMonthDay))
+
+  expect(onChange.mock.lastCall[0].value[0].toString()).toBe('2025-12-31')
 })
 
 it('disables days outside min and max', async () => {
@@ -269,35 +284,57 @@ const GERMAN_MONTHS = [
   'Dezember',
 ]
 
-it('renders localized month names and navigates with the arrows', async () => {
-  renderDatePicker({ locale: 'de-DE', placeholder: 'Datum wählen' })
+it('navigates to the next month with the arrow', async () => {
+  renderDatePicker({ defaultValue: [parseDate('2026-12-15')] })
   await openByClick()
 
   const monthTrigger = screen.getByRole('button', { name: 'Month' })
-  const indexBefore = GERMAN_MONTHS.indexOf(monthTrigger.textContent ?? '')
-  expect(indexBefore).toBeGreaterThanOrEqual(0)
-
+  expect(monthTrigger).toHaveTextContent('December')
   await interact(() =>
     fireEvent.click(screen.getByRole('button', { name: 'Next month' })),
   )
-  expect(monthTrigger).toHaveTextContent(GERMAN_MONTHS[(indexBefore + 1) % 12])
+  expect(monthTrigger).toHaveTextContent('January')
+})
+
+it('shows localized month options and changes the visible month', async () => {
+  renderDatePicker({
+    locale: 'de-DE',
+    defaultValue: [parseDate('2026-01-15')],
+  })
+  await openByClick()
+
+  const monthTrigger = screen.getByRole('button', { name: 'Month' })
+  expect(monthTrigger).toHaveTextContent('Januar')
 
   await interact(() => fireEvent.click(monthTrigger))
   const options = screen.getAllByRole('menuitem')
   expect(options.map((option) => option.textContent)).toEqual(GERMAN_MONTHS)
-  await interact(() => fireEvent.click(options[3]))
+  await interact(() =>
+    fireEvent.click(screen.getByRole('menuitem', { name: 'April' })),
+  )
   expect(monthTrigger).toHaveTextContent('April')
   expect(monthTrigger).toHaveAttribute('aria-expanded', 'false')
+})
+
+it('opens the year menu with the keyboard and changes the visible year', async () => {
+  renderDatePicker({
+    defaultValue: [parseDate('2026-04-15')],
+    min: parseDate('2025-01-01'),
+    max: parseDate('2027-12-31'),
+  })
+  await openByClick()
 
   const yearTrigger = screen.getByRole('button', { name: 'Year' })
+  expect(yearTrigger).toHaveTextContent('2026')
   await interact(() => yearTrigger.focus())
   await interact(() => fireEvent.keyDown(yearTrigger, { key: 'ArrowDown' }))
-  const nextYear = String(Number(yearTrigger.textContent) + 1)
   await interact(() =>
-    fireEvent.click(screen.getByRole('menuitem', { name: nextYear })),
+    fireEvent.click(screen.getByRole('menuitem', { name: '2027' })),
   )
-  expect(yearTrigger).toHaveTextContent(nextYear)
-  expect(monthTrigger).toHaveTextContent('April')
+  expect(yearTrigger).toHaveTextContent('2027')
+  expect(screen.getByRole('button', { name: 'Month' })).toHaveTextContent(
+    'April',
+  )
 })
 
 it('selects today and updates the input when Today is clicked', async () => {
@@ -406,6 +443,9 @@ it.each(['single', 'range'] as const)(
       inputs.forEach((input) => expect(input).toHaveValue('')),
     )
     expect(inputs[0]).toHaveFocus()
+    expect(
+      screen.queryByRole('button', { name: 'Clear selection' }),
+    ).not.toBeInTheDocument()
     expect(
       screen.getByRole('button', { name: 'Toggle calendar' }),
     ).toBeInTheDocument()

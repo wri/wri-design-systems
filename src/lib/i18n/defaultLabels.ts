@@ -415,7 +415,6 @@ export const defaultLabels: DefaultLabels = {
     startDate: 'Start date',
     endDate: 'End date',
     todayLabel: 'Today',
-    separatorLabel: '–',
     prevMonthLabel: 'Previous month',
     nextMonthLabel: 'Next month',
     monthSelectLabel: 'Month',

@@ -21,6 +21,7 @@ export type DatePickerProps = Omit<
   | 'placeholder'
   | 'onChange'
   | 'onValueChange'
+  | 'openOnClick'
 > & {
   /** Selects one date (`'single'`, default) or a start/end range (`'range'`) Defaults to `'single'` */
   variant?: DatePickerVariant
@@ -53,8 +54,6 @@ export type DatePickerProps = Omit<
   locale?: string
   /** IANA time zone identifier used by the calendar Defaults to `'UTC'` */
   timeZone?: string
-  /** Opens the calendar popup when an inline input is clicked. Set to `false` to open it only via the calendar icon button Defaults to `true` */
-  openOnClick?: boolean
   /** Override internal UI labels for internationalization support */
   labels?: Partial<DatePickerLabels>
 }

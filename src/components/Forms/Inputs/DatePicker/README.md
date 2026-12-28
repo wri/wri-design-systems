@@ -40,7 +40,6 @@ current month and preserves the range. The current date is underlined.
 | `locale`            | `string`                                          | `'en-US'`   | BCP 47 locale used for the calendar month/weekday names, the input format hint and parsing typed dates                                                                                                  |
 | `min` / `max`       | `DateValue`                                       | —           | Bounds for selectable dates (also constrains the year dropdown)                                                                                                                                         |
 | `onChange`          | `(details: DatePickerValueChangeDetails) => void` | —           | Called whenever the selection changes. `details.value` holds the `DateValue[]` selection and `details.valueAsString` the formatted strings                                                              |
-| `openOnClick`       | `boolean`                                         | `true`      | Opens the calendar popup when an inline input is clicked. Set to `false` to open it only via the calendar icon button                                                                                   |
 | `placeholder`       | `string \| { start: string; end: string }`        | —           | Placeholder for the inline input(s). A string applies to every input; an object sets distinct placeholders for the range start/end inputs. Falls back to a locale-aware format hint (e.g. "mm/dd/yyyy") |
 | `required`          | `boolean`                                         | —           | Marks the field as required and shows the required indicator                                                                                                                                            |
 | `showOptionalLabel` | `boolean`                                         | `false`     | Shows the "(optional)" suffix for non-required fields                                                                                                                                                   |
@@ -70,7 +69,6 @@ type DatePickerLabels = {
   startDate: string // Default: "Start date"
   endDate: string // Default: "End date"
   todayLabel: ReactNodeLabel // Default: "Today"
-  separatorLabel: ReactNodeLabel // Default: "–"
   prevMonthLabel: string // Default: "Previous month"
   nextMonthLabel: string // Default: "Next month"
   monthSelectLabel: string // Default: "Month"
@@ -161,7 +159,7 @@ const [value, setValue] = useState<DateValue[]>([parseDate('2026-01-15')])
 
 Two layers:
 
-1. **UI labels** (buttons, input labels, separator) — override via `labels` or
+1. **UI labels** (buttons, input labels) — override via `labels` or
    app-wide with `DesignSystemLocaleProvider`.
 2. **Calendar content** (month and weekday names, input format hints, typed
    date parsing) — follows the `locale` prop (BCP 47).
@@ -174,7 +172,6 @@ Two layers:
     startDate: 'Desde',
     endDate: 'Hasta',
     todayLabel: 'Hoy',
-    separatorLabel: 'al',
     prevMonthLabel: 'Mes anterior',
     nextMonthLabel: 'Mes siguiente',
   }}

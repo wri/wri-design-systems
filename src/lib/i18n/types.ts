@@ -732,8 +732,6 @@ export type DatePickerLabels = {
   endDate: string
   /** Visible text of the footer button that jumps to the current month. Rendered as JSX child. Default: "Today" */
   todayLabel: ReactNodeLabel
-  /** Separator rendered between the two inline inputs in range mode. Rendered as JSX child. Default: "–" */
-  separatorLabel: ReactNodeLabel
   /** Accessible label for the previous-month arrow. Must be string (aria-label). Default: "Previous month" */
   prevMonthLabel: string
   /** Accessible label for the next-month arrow. Must be string (aria-label). Default: "Next month" */

@@ -86,11 +86,6 @@ const meta = {
       description: 'Maximum selectable date (DateValue)',
       control: false,
     },
-    openOnClick: {
-      description:
-        'Opens the calendar popup when an inline input is clicked. Set to `false` to open it only via the calendar icon button — Default: true',
-      control: 'boolean',
-    },
   },
 } satisfies Meta<typeof DatePicker>
 
