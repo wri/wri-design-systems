@@ -131,6 +131,7 @@
   "author": "WRI",
   "license": "MIT",
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@tiptap/core": "^3.23.6",
     "@tiptap/extension-image": "^3.23.6",
     "@tiptap/extension-link": "^3.23.6",

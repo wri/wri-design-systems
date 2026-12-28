@@ -35,7 +35,7 @@ describe('Toast', () => {
   it('renders the toaster UI only once when multiple instances are mounted', () => {
     // Storybook Docs renders the primary story twice; each mounted <Toast />
     // must not duplicate the toaster portals or a single showToast() would
-    // render multiple toasts (DS-340).
+    // render multiple toasts.
     const first = render(<Toast />)
     const second = render(<Toast />)
 

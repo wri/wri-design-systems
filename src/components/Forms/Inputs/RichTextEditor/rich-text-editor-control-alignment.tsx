@@ -92,6 +92,7 @@ export const Alignment = (
         }
       }}
       triggerVariant='borderless'
+      isNormalFont
     />
   )
 }

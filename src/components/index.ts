@@ -58,6 +58,7 @@ export type {
   MapControlsToolbarLabels,
   StepProgressIndicatorLabels,
   RichTextEditorLabels,
+  DatePickerLabels,
 } from '../lib/i18n'
 
 // -- i18n -- //
@@ -165,6 +166,13 @@ export type {
 } from './Forms/Inputs/UploadInput/types'
 export { default as Combobox } from './Forms/Inputs/Combobox'
 export type { ComboboxItem, ComboboxProps } from './Forms/Inputs/Combobox/types'
+export { default as DatePicker } from './Forms/Inputs/DatePicker'
+export type {
+  DatePickerProps,
+  DatePickerValue,
+  DatePickerValueChangeDetails,
+  DatePickerVariant,
+} from './Forms/Inputs/DatePicker/types'
 
 // Tags
 export { default as Tag } from './Forms/Tag'

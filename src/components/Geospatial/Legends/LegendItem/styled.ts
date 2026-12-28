@@ -37,7 +37,7 @@ export const legendItemHeaderContainerStyles = css`
 `
 
 /* Vertical rhythm between the LegendItem children (ScaleBar, attributes,
-   InlineMessage, LayerParameters) — spacing/400 per DS-363. Child margins
+   InlineMessage, LayerParameters) — spacing/400. Child margins
    are reset so the gap owns the spacing without changing the standalone
    components. */
 export const legendItemContentStyles = css`

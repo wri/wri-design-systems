@@ -4,7 +4,7 @@
 
 [GuidedTourDemo](https://github.com/wri/wri-design-systems/blob/main/src/components/Overlays/GuidedTour/GuidedTourDemo.tsx)
 
-Standalone step-by-step product tour ([DS-429](https://gfw.atlassian.net/browse/DS-429)), no longer built on
+Standalone step-by-step product tour, no longer built on
 [MapPopUp](../MapPopUp). Each step renders a light container over a dimmed
 interface:
 

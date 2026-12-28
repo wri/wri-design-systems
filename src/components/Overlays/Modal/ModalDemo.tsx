@@ -15,7 +15,7 @@ type DialogConfig = Pick<
   'lazyMount' | 'unmountOnExit' | 'restoreFocus' | 'modal' | 'trapFocus'
 >
 
-// Recommended configuration from DS-323 to avoid the focus-trap error
+// Recommended configuration to avoid the focus-trap error
 // ("Your focus-trap needs to have at least one focusable element") that
 // happens when multiple modals trigger one another.
 const DEFAULT_DIALOG_CONFIG: DialogConfig = {
@@ -75,7 +75,7 @@ const ModalDemo = () => {
 
   // Swap scenario: the first modal closes while the second one opens, so the
   // new modal renders before the previous one has fully unmounted. This is
-  // the flow reported in DS-323.
+  // the flow reported in QA.
   const [swapFirstOpen, setSwapFirstOpen] = useState(false)
   const [swapSecondOpen, setSwapSecondOpen] = useState(false)
 

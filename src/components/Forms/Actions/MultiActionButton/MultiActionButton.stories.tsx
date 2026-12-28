@@ -357,7 +357,7 @@ export const WithRightIcon: Story = {
 }
 
 /**
- * State reference for design QA (DS-328 / MultiActionButton spec):
+ * State reference for design QA (MultiActionButton spec):
  *
  * - Default — variant background, variant border.
  * - Hover — variant background + emphasized border (primary-800 for the

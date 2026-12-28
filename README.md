@@ -498,6 +498,7 @@ line-height: ${getThemedLineHeight(600)};
 
 - [Checkbox List](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Inputs/CheckboxList)
 - [Combobox](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Inputs/Combobox)
+- [Date Picker](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Inputs/DatePicker)
 - [Input With Units](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Inputs/InputWithUnits)
 - [Password](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Inputs/Password)
 - [Radio List](https://github.com/wri/wri-design-systems/tree/main/src/components/Forms/Inputs/RadioList)

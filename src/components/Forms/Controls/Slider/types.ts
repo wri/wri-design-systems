@@ -49,7 +49,7 @@ export type SliderProps = Omit<
    * @deprecated Use the standalone `GradientSlider` component for data-visualisation
    * gradient tracks instead. `Slider.colors` renders a plain gradient fill without the
    * discrete-band scale, filtered-out styling, value labels or ticks that
-   * `GradientSlider` provides (DS-430).
+   * `GradientSlider` provides.
    */
   colors?: string[]
 }

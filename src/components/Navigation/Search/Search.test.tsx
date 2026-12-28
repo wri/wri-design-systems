@@ -23,7 +23,7 @@ describe('Search — accessibility', () => {
   })
 })
 
-describe('Search — ReactNode labels with searchLabel (DS-332)', () => {
+describe('Search — ReactNode labels with searchLabel', () => {
   const options = [
     {
       id: '1',

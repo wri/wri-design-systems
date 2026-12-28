@@ -21,7 +21,7 @@ describe('OpacityControl — accessibility', () => {
   })
 })
 
-describe('OpacityControl — DS-363 style contract', () => {
+describe('OpacityControl — style contract', () => {
   it('sizes the opacity field to the Figma spec (28px, 4px/8px padding, 8px gap)', () => {
     expect(opacityControlTextInputContainerStyles.styles).toMatch(
       /\.chakra-input\s*\{[\s\S]*?height:\s*1\.75rem/, // spacing/700 = 28px
@@ -58,7 +58,7 @@ describe('OpacityControl — DS-363 style contract', () => {
     )
   })
 
-  it('renders the trigger with the DS-363 class hook', () => {
+  it('renders the trigger with the class hook', () => {
     const { container } = render(
       <OpacityControl defaultValue={50} onOpacityChanged={() => {}} />,
     )

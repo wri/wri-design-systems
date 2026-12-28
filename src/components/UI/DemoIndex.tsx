@@ -119,6 +119,7 @@ const components = [
   'Search',
   'Mobile Search',
   'Combobox',
+  'Date Picker',
   'Rich Text Editor',
   'Guided Tour',
 ]

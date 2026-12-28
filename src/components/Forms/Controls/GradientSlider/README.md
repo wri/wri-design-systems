@@ -4,11 +4,10 @@
 
 [GradientSliderDemo](https://github.com/wri/wri-design-systems/blob/main/src/components/Forms/Controls/GradientSlider/GradientSliderDemo.tsx)
 
-Data visualisation slider for filtering data against a colour scale
-([DS-430](https://gfw.atlassian.net/browse/DS-430)). The track doubles as a
-legend for the dataset: a smooth gradient (`continuous`) or distinct colour
-bands (`discrete`), with optional value labels, ticks and endpoint
-descriptions beneath the scale.
+Data visualisation slider for filtering data against a colour scale. The
+track doubles as a legend for the dataset: a smooth gradient (`continuous`)
+or distinct colour bands (`discrete`), with optional value labels, ticks and
+endpoint descriptions beneath the scale.
 
 ## Import
 
