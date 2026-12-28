@@ -2,9 +2,9 @@
 import React, { useState } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react'
-import { parseDate } from '@internationalized/date'
+import { parseDate, toCalendarDate } from '@internationalized/date'
+import { format, isValid, parse, parseISO } from 'date-fns'
 import DatePicker from '.'
-import { DesignSystemLocaleProvider } from '../../..'
 import { DatePickerValue, DatePickerValueChangeDetails } from './types'
 
 const meta = {
@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Calendar input for selecting a single date or a start/end range. Clicking the inline input(s) opens the calendar popup. Use for picking dates from a visual calendar instead of typing them.',
+          'Calendar input for selecting a single date or a start/end range. Clicking the inline input(s) opens the calendar popup. Dates can also be entered using the locale format or a supplied formatter and parser.',
       },
     },
   },
@@ -55,6 +55,9 @@ const meta = {
         'Placeholder for the inline input(s) — string applies to every input; { start, end } sets distinct range placeholders. Defaults to a locale-aware format hint (e.g. "mm/dd/yyyy")',
       control: 'text',
     },
+    rangeLabels: { control: 'object' },
+    format: { control: false },
+    parse: { control: false },
     locale: {
       description:
         "BCP 47 locale for calendar content, formatting and parsing — Default: 'en-US'",
@@ -101,8 +104,9 @@ export const Default: Story = {
 
 export const Range: Story = {
   args: {
-    label: 'Label',
+    label: 'Select date range',
     variant: 'range',
+    rangeLabels: { start: 'Start', end: 'End' },
     placeholder: { start: 'Start date', end: 'End date' },
   },
 }
@@ -199,5 +203,93 @@ export const OptionalLabel: Story = {
     label: 'Start date',
     placeholder: 'Select a date',
     showOptionalLabel: true,
+  },
+}
+
+const formatStorySource = (pattern: string, props: string) => ({
+  type: 'code' as const,
+  code: `import { DatePicker } from '@worldresources/wri-design-systems'
+import { parseDate, toCalendarDate } from '@internationalized/date'
+import { format, isValid, parse, parseISO } from 'date-fns'
+
+const pattern = '${pattern}'
+
+export default function Example() {
+  return (
+    <DatePicker
+${props}
+      format={(date) =>
+        format(parseISO(toCalendarDate(date).toString()), pattern)
+      }
+      parse={(text) => {
+        const date = parse(text, pattern, new Date(2026, 0, 1))
+        if (!isValid(date) || format(date, pattern) !== text) return undefined
+        return parseDate(format(date, 'yyyy-MM-dd'))
+      }}
+    />
+  )
+}`,
+})
+
+const dayMonthYear = 'dd/MM/yy'
+const yearMonthDay = 'yyyy/MM/dd'
+
+export const DayMonthYearFormat: Story = {
+  args: {
+    label: 'Appointment date',
+    locale: 'en-GB',
+    placeholder: 'DD/MM/YY',
+    defaultValue: [parseDate('2026-04-03')],
+    format: (date) =>
+      format(parseISO(toCalendarDate(date).toString()), dayMonthYear),
+    parse: (text) => {
+      const date = parse(text, dayMonthYear, new Date(2026, 0, 1))
+      if (!isValid(date) || format(date, dayMonthYear) !== text)
+        return undefined
+      return parseDate(format(date, 'yyyy-MM-dd'))
+    },
+  },
+  parameters: {
+    docs: {
+      source: formatStorySource(
+        dayMonthYear,
+        `      label='Appointment date'
+      locale='en-GB'
+      placeholder='DD/MM/YY'
+      defaultValue={[parseDate('2026-04-03')]}`,
+      ),
+    },
+  },
+}
+
+export const YearMonthDayRangeFormat: Story = {
+  args: {
+    label: 'Travel dates',
+    variant: 'range',
+    rangeLabels: { start: 'Depart', end: 'Return' },
+    placeholder: { start: 'Departure date', end: 'Return date' },
+    caption: 'Enter dates as YYYY/MM/DD',
+    defaultValue: [parseDate('2026-04-03'), parseDate('2026-04-10')],
+    format: (date) =>
+      format(parseISO(toCalendarDate(date).toString()), yearMonthDay),
+    parse: (text) => {
+      const date = parse(text, yearMonthDay, new Date(2026, 0, 1))
+      if (!isValid(date) || format(date, yearMonthDay) !== text)
+        return undefined
+      return parseDate(format(date, 'yyyy-MM-dd'))
+    },
+  },
+  parameters: {
+    docs: {
+      source: formatStorySource(
+        yearMonthDay,
+        `      label='Travel dates'
+      variant='range'
+      rangeLabels={{ start: 'Depart', end: 'Return' }}
+      placeholder={{ start: 'Departure date', end: 'Return date' }}
+      caption='Enter dates as YYYY/MM/DD'
+      defaultValue={[parseDate('2026-04-03'), parseDate('2026-04-10')]}`,
+      ),
+    },
   },
 }

@@ -428,7 +428,12 @@ export const createChakraMock = () => {
         React.createElement('div', cleanProps(rest), children),
       Control: el('div'),
       Input: ({ index, asChild, children, ...rest }: any) => {
-        const props = { type: 'text', 'data-index': index, ...cleanProps(rest) }
+        const props = {
+          id: `date-picker-input-${index}`,
+          type: 'text',
+          'data-index': index,
+          ...cleanProps(rest),
+        }
         return asChild
           ? React.cloneElement(children, props)
           : React.createElement('input', props)
@@ -448,6 +453,9 @@ export const createChakraMock = () => {
       Context: ({ children }: any) =>
         children({
           value: [],
+          getInputProps: ({ index }: any) => ({
+            id: `date-picker-input-${index}`,
+          }),
           focusedValue: { calendar: { identifier: 'gregory' } },
           isUnavailable: () => false,
           visibleRange: { start: { month: 1, year: 2026 }, end: {} },

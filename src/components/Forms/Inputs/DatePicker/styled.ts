@@ -23,6 +23,7 @@ export const datePickerRootStyles = css`
 `
 
 export const datePickerControlStyles = css`
+  align-items: flex-end;
   gap: ${getThemedSpacing(200)};
 `
 
@@ -163,4 +164,16 @@ export const datePickerTableStyles = css`
 
 export const datePickerFooterStyles = css`
   width: 100%;
+`
+
+export const datePickerInputGroupStyles = css`
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: ${getThemedSpacing(100)};
+  min-width: 0;
+`
+
+export const datePickerInputRowStyles = css`
+  position: relative;
 `

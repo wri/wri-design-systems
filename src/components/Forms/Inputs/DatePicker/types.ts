@@ -22,11 +22,15 @@ export type DatePickerProps = Omit<
   | 'onChange'
   | 'onValueChange'
   | 'openOnClick'
+  | 'format'
+  | 'parse'
 > & {
   /** Selects one date (`'single'`, default) or a start/end range (`'range'`) Defaults to `'single'` */
   variant?: DatePickerVariant
   /** Field label rendered above the input(s) */
   label?: string
+  /** Visible labels for the range inputs. Omitted labels use the localized Start and End defaults. */
+  rangeLabels?: { start?: string; end?: string }
   /** Helper text rendered below the label */
   caption?: string
   /** Error message rendered below the input(s) */
@@ -50,6 +54,10 @@ export type DatePickerProps = Omit<
   defaultValue?: DatePickerValue
   /** Called whenever the selection changes */
   onChange?: (details: DatePickerValueChangeDetails) => void
+  /** Formats selected dates for display and valueAsString. Pair with parse to support editing a custom format. */
+  format?: ChakraDatePicker.RootProps['format']
+  /** Parses typed or pasted date text. Return undefined when the text cannot be parsed. */
+  parse?: ChakraDatePicker.RootProps['parse']
   /** BCP 47 locale used for calendar content, formatting and parsing Defaults to `'en-US'` */
   locale?: string
   /** IANA time zone identifier used by the calendar Defaults to `'UTC'` */

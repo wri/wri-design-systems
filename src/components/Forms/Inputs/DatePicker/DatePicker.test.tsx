@@ -74,15 +74,15 @@ describe('DatePicker — structure', () => {
     render(<DatePicker label='Field' />)
 
     expect(screen.getByLabelText('Date')).toBeInTheDocument()
-    expect(screen.queryByLabelText('Start date')).not.toBeInTheDocument()
-    expect(screen.queryByLabelText('End date')).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Start')).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('End')).not.toBeInTheDocument()
   })
 
   it('renders both inputs in range variant', () => {
     render(<DatePicker label='Date range' variant='range' />)
 
-    expect(screen.getByLabelText('Start date')).toBeInTheDocument()
-    expect(screen.getByLabelText('End date')).toBeInTheDocument()
+    expect(screen.getByLabelText('Start')).toBeInTheDocument()
+    expect(screen.getByLabelText('End')).toBeInTheDocument()
   })
 
   it('applies string placeholder to every input', () => {
@@ -90,11 +90,11 @@ describe('DatePicker — structure', () => {
       <DatePicker label='Date range' variant='range' placeholder='mm/yyyy' />,
     )
 
-    expect(screen.getByLabelText('Start date')).toHaveAttribute(
+    expect(screen.getByLabelText('Start')).toHaveAttribute(
       'placeholder',
       'mm/yyyy',
     )
-    expect(screen.getByLabelText('End date')).toHaveAttribute(
+    expect(screen.getByLabelText('End')).toHaveAttribute(
       'placeholder',
       'mm/yyyy',
     )
@@ -109,14 +109,11 @@ describe('DatePicker — structure', () => {
       />,
     )
 
-    expect(screen.getByLabelText('Start date')).toHaveAttribute(
+    expect(screen.getByLabelText('Start')).toHaveAttribute(
       'placeholder',
       'From',
     )
-    expect(screen.getByLabelText('End date')).toHaveAttribute(
-      'placeholder',
-      'To',
-    )
+    expect(screen.getByLabelText('End')).toHaveAttribute('placeholder', 'To')
   })
 })
 

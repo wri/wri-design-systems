@@ -1,6 +1,7 @@
 /** @jsxImportSource @emotion/react */
 /* eslint-disable react/no-unknown-property */
 
+import { useId } from 'react'
 import type { ReactNode } from 'react'
 
 import { DatePicker as ChakraDatePicker, Portal } from '@chakra-ui/react'
@@ -13,7 +14,7 @@ import {
 } from '../../../icons'
 import { useLabels } from '../../../../lib/i18n/useLabels'
 import { DatePickerProps, DatePickerSize } from './types'
-import FieldWrapper from '../FieldWrapper'
+import FieldWrapper, { fieldWrapperLabelStyles } from '../FieldWrapper'
 import Button from '../../Actions/Button'
 import IconButton from '../../Actions/IconButton'
 import Menu from '../../../Overlays/Menu'
@@ -22,6 +23,8 @@ import {
   datePickerControlStyles,
   datePickerFooterStyles,
   datePickerHeaderStyles,
+  datePickerInputGroupStyles,
+  datePickerInputRowStyles,
   datePickerRootStyles,
   datePickerTableStyles,
   datePickerViewStyles,
@@ -30,34 +33,61 @@ import TextInputControl from '../TextInput/TextInputControl'
 
 const PickerInput = ({
   index,
+  label,
   ariaLabel,
   placeholder,
   size,
-  hasEndAdornment,
+  disabled,
+  children,
 }: {
   index: number
+  label?: string
   ariaLabel: string
   placeholder?: string
   size: DatePickerSize
-  hasEndAdornment: boolean
-}) => (
-  <ChakraDatePicker.Context>
-    {(datePicker) => (
-      <ChakraDatePicker.Input
-        index={index}
-        placeholder={placeholder}
-        aria-label={ariaLabel}
-        asChild
-      >
-        <TextInputControl
-          size={size}
-          isFilled={Boolean(datePicker.value[index])}
-          hasEndAdornment={hasEndAdornment}
-        />
-      </ChakraDatePicker.Input>
-    )}
-  </ChakraDatePicker.Context>
-)
+  disabled?: boolean
+  children?: ReactNode
+}) => {
+  const labelId = useId()
+
+  return (
+    <div css={datePickerInputGroupStyles}>
+      {label ? (
+        <ChakraDatePicker.Context>
+          {(datePicker) => (
+            <label
+              id={labelId}
+              htmlFor={datePicker.getInputProps({ index }).id}
+              css={fieldWrapperLabelStyles(size, disabled)}
+            >
+              {label}
+            </label>
+          )}
+        </ChakraDatePicker.Context>
+      ) : null}
+      <div css={datePickerInputRowStyles}>
+        <ChakraDatePicker.Context>
+          {(datePicker) => (
+            <ChakraDatePicker.Input
+              index={index}
+              placeholder={placeholder}
+              aria-label={label ? undefined : ariaLabel}
+              aria-labelledby={label ? labelId : undefined}
+              asChild
+            >
+              <TextInputControl
+                size={size}
+                isFilled={Boolean(datePicker.value[index])}
+                hasEndAdornment={Boolean(children)}
+              />
+            </ChakraDatePicker.Input>
+          )}
+        </ChakraDatePicker.Context>
+        {children}
+      </div>
+    </div>
+  )
+}
 
 const CalendarHeader = ({
   monthLabel,
@@ -166,6 +196,7 @@ const DatePicker = ({
   size = 'default',
   showOptionalLabel = false,
   placeholder,
+  rangeLabels,
   defaultValue = [],
   value: controlledValue,
   onChange,
@@ -218,55 +249,58 @@ const DatePicker = ({
         {...rest}
       >
         <ChakraDatePicker.Control css={datePickerControlStyles}>
-          <PickerInput
-            index={0}
-            ariaLabel={isRange ? l.startDate : l.dateInputAriaLabel}
-            placeholder={startPlaceholder}
-            size={size}
-            hasEndAdornment={!isRange}
-          />
           {isRange ? (
             <PickerInput
-              index={1}
-              ariaLabel={l.endDate}
-              placeholder={endPlaceholder}
+              index={0}
+              label={rangeLabels?.start ?? l.startDate}
+              ariaLabel={l.startDate}
+              placeholder={startPlaceholder}
               size={size}
-              hasEndAdornment
+              disabled={disabled}
             />
           ) : null}
-          <ChakraDatePicker.Context>
-            {(datePicker) => {
-              const canClear =
-                datePicker.value.length > 0 &&
-                !datePicker.disabled &&
-                !datePicker.readOnly
-              const showCalendar = !canClear
+          <PickerInput
+            index={isRange ? 1 : 0}
+            label={isRange ? (rangeLabels?.end ?? l.endDate) : undefined}
+            ariaLabel={isRange ? l.endDate : l.dateInputAriaLabel}
+            placeholder={isRange ? endPlaceholder : startPlaceholder}
+            size={size}
+            disabled={disabled}
+          >
+            <ChakraDatePicker.Context>
+              {(datePicker) => {
+                const canClear =
+                  datePicker.value.length > 0 &&
+                  !datePicker.disabled &&
+                  !datePicker.readOnly
+                const showCalendar = !canClear
 
-              return (
-                <ChakraDatePicker.IndicatorGroup
-                  position={canClear && showCalendar ? 'static' : undefined}
-                  transform={canClear && showCalendar ? 'none' : undefined}
-                >
-                  {canClear ? (
-                    <ChakraDatePicker.ClearTrigger asChild>
-                      <IconButton
-                        aria-label={l.clearSelectionLabel}
-                        icon={<CloseIcon />}
-                      />
-                    </ChakraDatePicker.ClearTrigger>
-                  ) : null}
-                  {showCalendar ? (
-                    <ChakraDatePicker.Trigger asChild>
-                      <IconButton
-                        aria-label={l.toggleCalendarLabel}
-                        icon={<CalendarIcon />}
-                      />
-                    </ChakraDatePicker.Trigger>
-                  ) : null}
-                </ChakraDatePicker.IndicatorGroup>
-              )
-            }}
-          </ChakraDatePicker.Context>
+                return (
+                  <ChakraDatePicker.IndicatorGroup
+                    position={canClear && showCalendar ? 'static' : undefined}
+                    transform={canClear && showCalendar ? 'none' : undefined}
+                  >
+                    {canClear ? (
+                      <ChakraDatePicker.ClearTrigger asChild>
+                        <IconButton
+                          aria-label={l.clearSelectionLabel}
+                          icon={<CloseIcon />}
+                        />
+                      </ChakraDatePicker.ClearTrigger>
+                    ) : null}
+                    {showCalendar ? (
+                      <ChakraDatePicker.Trigger asChild>
+                        <IconButton
+                          aria-label={l.toggleCalendarLabel}
+                          icon={<CalendarIcon />}
+                        />
+                      </ChakraDatePicker.Trigger>
+                    ) : null}
+                  </ChakraDatePicker.IndicatorGroup>
+                )
+              }}
+            </ChakraDatePicker.Context>
+          </PickerInput>
         </ChakraDatePicker.Control>
 
         <Portal>
