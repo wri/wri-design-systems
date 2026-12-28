@@ -3,6 +3,10 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { ChakraProvider, defaultSystem } from '@chakra-ui/react'
 import { parseDate, today } from '@internationalized/date'
 import DatePicker from '.'
+import {
+  DayMonthYearFormat,
+  YearMonthDayRangeFormat,
+} from './DatePicker.stories'
 import { DatePickerProps } from './types'
 
 const view = (props: Partial<DatePickerProps>) => (
@@ -135,7 +139,7 @@ it('populates both inputs when a range is selected and restarts on reselect', as
     </ChakraProvider>,
   )
 
-  const startInput = screen.getByLabelText('Start date') as HTMLInputElement
+  const startInput = screen.getByLabelText('Start') as HTMLInputElement
   await interact(() => fireEvent.click(startInput))
   await waitFor(() =>
     expect(
@@ -152,7 +156,7 @@ it('populates both inputs when a range is selected and restarts on reselect', as
     expect(lastCall.valueAsString).toHaveLength(2)
   })
 
-  const endInput = screen.getByLabelText('End date') as HTMLInputElement
+  const endInput = screen.getByLabelText('End') as HTMLInputElement
   await waitFor(() => expect(startInput.value).not.toBe(''))
   await waitFor(() => expect(endInput.value).not.toBe(''))
 
@@ -381,7 +385,7 @@ it('returns to the current month without replacing a range', async () => {
   })
 
   await interact(() =>
-    fireEvent.click(screen.getByLabelText('Start date', { selector: 'input' })),
+    fireEvent.click(screen.getByLabelText('Start', { selector: 'input' })),
   )
   await interact(() =>
     fireEvent.click(screen.getByRole('button', { name: 'Today' })),
@@ -451,3 +455,86 @@ it.each(['single', 'range'] as const)(
     ).toBeInTheDocument()
   },
 )
+
+it('uses visible range labels independently of custom placeholders', () => {
+  renderDatePicker({
+    variant: 'range',
+    label: 'Travel dates',
+    rangeLabels: { start: 'Depart', end: 'Return' },
+    placeholder: { start: 'Add departure date', end: 'Add return date' },
+  })
+  expect(screen.getByRole('textbox', { name: 'Depart' })).toHaveAttribute(
+    'placeholder',
+    'Add departure date',
+  )
+  expect(screen.getByRole('textbox', { name: 'Return' })).toHaveAttribute(
+    'placeholder',
+    'Add return date',
+  )
+})
+
+it('displays and parses the DD/MM/YY story format on Enter', async () => {
+  const onChange = jest.fn()
+  renderDatePicker({ ...DayMonthYearFormat.args, onChange })
+
+  const input = screen.getByRole('textbox')
+  expect(input).toHaveAttribute('placeholder', 'DD/MM/YY')
+  expect(input).toHaveValue('03/04/26')
+
+  await interact(() => fireEvent.focus(input))
+  await interact(() =>
+    fireEvent.input(input, { target: { value: '04/05/26' } }),
+  )
+  expect(input).toHaveValue('04/05/26')
+  await interact(() => fireEvent.keyDown(input, { key: 'Enter' }))
+
+  expect(onChange).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      value: [parseDate('2026-05-04')],
+      valueAsString: ['04/05/26'],
+    }),
+  )
+})
+
+it('formats a date selected from the calendar using the DD/MM/YY story', async () => {
+  const onChange = jest.fn()
+  renderDatePicker({ ...DayMonthYearFormat.args, onChange })
+
+  await openByClick()
+  await clickDay(15)
+
+  expect(onChange).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      value: [parseDate('2026-04-15')],
+      valueAsString: ['15/04/26'],
+    }),
+  )
+  expect(screen.getByRole('textbox')).toHaveValue('15/04/26')
+})
+
+it('parses an edited YYYY/MM/DD return date on blur and preserves the departure', async () => {
+  const onChange = jest.fn()
+  renderDatePicker({ ...YearMonthDayRangeFormat.args, onChange })
+
+  const depart = screen.getByRole('textbox', { name: 'Depart' })
+  const returnDate = screen.getByRole('textbox', { name: 'Return' })
+  expect(depart).toHaveAttribute('placeholder', 'Departure date')
+  expect(returnDate).toHaveAttribute('placeholder', 'Return date')
+  expect(depart).toHaveValue('2026/04/03')
+  expect(returnDate).toHaveValue('2026/04/10')
+
+  await interact(() => fireEvent.focus(returnDate))
+  await interact(() =>
+    fireEvent.input(returnDate, { target: { value: '2026/04/12' } }),
+  )
+  await interact(() => fireEvent.blur(returnDate))
+
+  expect(onChange).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      value: [parseDate('2026-04-03'), parseDate('2026-04-12')],
+      valueAsString: ['2026/04/03', '2026/04/12'],
+    }),
+  )
+  expect(depart).toHaveValue('2026/04/03')
+  expect(returnDate).toHaveValue('2026/04/12')
+})
