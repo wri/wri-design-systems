@@ -53,7 +53,7 @@ describe('LayerGroup — accessibility', () => {
   })
 })
 
-describe('LayerGroup — radio selection (DS-363)', () => {
+describe('LayerGroup — radio selection', () => {
   it('passes the default-selected radio item as the controlled group value', () => {
     render(
       <LayerGroup

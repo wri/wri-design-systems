@@ -199,7 +199,7 @@ describe('Menu — trigger variants', () => {
   })
 })
 
-describe('Menu — DS-406 trigger style contract', () => {
+describe('Menu — trigger style contract', () => {
   it('uses regular weight for the trigger only when requested', () => {
     const { rerender } = render(<Menu label='Export options' items={items} />)
     const trigger = screen.getByRole('button', { name: 'Export options' })

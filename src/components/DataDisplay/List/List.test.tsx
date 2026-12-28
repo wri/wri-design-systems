@@ -35,7 +35,7 @@ describe('List — accessibility', () => {
   })
 })
 
-describe('List — ReactNode labels (DS-332)', () => {
+describe('List — ReactNode labels', () => {
   it('renders a ReactNode label', () => {
     render(
       <List
@@ -177,7 +177,7 @@ describe('List — ReactNode labels (DS-332)', () => {
   })
 })
 
-describe('List — highlighting (DS-332)', () => {
+describe('List — highlighting', () => {
   const items = [
     { id: 'one', label: 'One' },
     { id: 'two', label: 'Two' },

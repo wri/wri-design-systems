@@ -64,4 +64,4 @@ type RichTextEditorControlKey =
 
 - `onChange` returns HTML markup; use this to render or persist rich text content.
 - The editable area includes default styles for headings, blockquotes, lists, links, and dividers so formatting changes are visible while typing. Blockquotes match the `Blockquote` component in its simplest form (left rule, no icon or citation).
-- Dropdown controls (text type, font size, alignment) render as borderless menu buttons per the DS-406 menu button spec.
+- Dropdown controls (text type, font size, alignment) render as borderless menu buttons per the Menu trigger spec.

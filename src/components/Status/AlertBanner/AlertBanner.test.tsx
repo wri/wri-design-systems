@@ -69,7 +69,7 @@ describe('AlertBanner', () => {
     })
   })
 
-  it('renders a full border on the inline variant (DS-329 QA)', () => {
+  it('renders a full border on the inline variant', () => {
     const { container } = render(
       <AlertBanner variant='information' width='inline'>
         Inline alert
@@ -89,7 +89,7 @@ describe('AlertBanner', () => {
     })
   })
 
-  it('uses information palette colors for the information variant (DS-329)', () => {
+  it('uses information palette colors for the information variant', () => {
     const { container } = render(
       <AlertBanner variant='information'>Info alert</AlertBanner>,
     )

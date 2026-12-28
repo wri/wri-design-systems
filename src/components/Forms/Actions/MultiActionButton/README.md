@@ -226,9 +226,8 @@ same principle with their own tokens — see the `States` story):
 | Open     | unchanged                                                  | `primary-500` bg (default), `primary-800` border, chevron rotated 180° |
 | Disabled | `neutral-300` bg, `neutral-400` border, `neutral-500` text | Same                                                                   |
 
-> Note: the `primary` variant states are specified in
-> [DS-362](https://gfw.atlassian.net/browse/DS-362) and the `borderless`
-> variant states in its own spec matrix (see `Borderless` above, shared with
-> the standalone `Button` borderless rework in [DS-404]). Other variants
-> apply the same principle (default background + one-step darker border on
-> hover/open) with the closest available tokens.
+> Note: the `primary` variant states are specified in the MultiActionButton
+> spec and the `borderless` variant states in its own spec matrix (see
+> `Borderless` above, shared with the standalone `Button` borderless rework).
+> Other variants apply the same principle (default background + one-step
+> darker border on hover/open) with the closest available tokens.

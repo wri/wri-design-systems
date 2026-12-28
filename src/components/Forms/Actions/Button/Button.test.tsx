@@ -132,7 +132,7 @@ describe('Button — disabled interaction styles', () => {
   )
 })
 
-describe('Button — DS-404 style contract', () => {
+describe('Button — style contract', () => {
   const shadows200 = '0 0.125rem 0.25rem -0.125rem #0000001a'
   const shadows300 = '0 0.25rem 0.375rem -0.0625rem #0000001a'
 

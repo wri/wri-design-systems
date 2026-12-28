@@ -21,7 +21,7 @@ type UseResponsiveLabelsResult = {
 }
 
 /**
- * Implements the DS-430 responsive rules:
+ * Implements the responsive rules:
  * - below `narrowWidth`, intermediate value labels/ticks and minor ticks hide
  * - a midpoint label hides when it cannot fit without overlapping the endpoint labels
  * - labels hidden explicitly by the consumer are never shown by this hook

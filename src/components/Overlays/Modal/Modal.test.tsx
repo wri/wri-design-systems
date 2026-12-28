@@ -15,7 +15,7 @@ jest.mock('@chakra-ui/react', () =>
 )
 
 // The Chakra mock renders Dialog.Root as a plain <div> and strips unknown
-// props, so the DS-323 props (lazyMount, unmountOnExit, restoreFocus, modal,
+// props, so the forwarded props (lazyMount, unmountOnExit, restoreFocus, modal,
 // trapFocus) never reach the DOM. Wrap the mocked parts to capture what the
 // Modal forwards so we can assert the props reach Dialog.Root.
 const dialogRootCalls: Array<Record<string, unknown>> = []
@@ -75,8 +75,8 @@ describe('Modal — accessibility', () => {
   })
 })
 
-describe('Modal — DS-323 Dialog.Root prop forwarding', () => {
-  it('forwards the recommended DS-323 config to Dialog.Root', () => {
+describe('Modal — Dialog.Root prop forwarding', () => {
+  it('forwards the recommended config to Dialog.Root', () => {
     renderModal({
       lazyMount: true,
       unmountOnExit: true,
@@ -152,8 +152,8 @@ describe('Modal — blocking', () => {
   })
 })
 
-describe('Modal — multiple modals (DS-323 scenarios)', () => {
-  const ds323Config = {
+describe('Modal — multiple modals (swap scenarios)', () => {
+  const recommendedConfig = {
     lazyMount: true,
     unmountOnExit: true,
     restoreFocus: false,
@@ -168,14 +168,14 @@ describe('Modal — multiple modals (DS-323 scenarios)', () => {
           onClose={() => {}}
           header={<p>First</p>}
           content={<p>First content</p>}
-          {...ds323Config}
+          {...recommendedConfig}
         />
         <Modal
           open
           onClose={() => {}}
           header={<p>Second</p>}
           content={<p>Second content</p>}
-          {...ds323Config}
+          {...recommendedConfig}
         />
       </>,
     )
@@ -190,13 +190,13 @@ describe('Modal — multiple modals (DS-323 scenarios)', () => {
         onClose={() => {}}
         header={<p>Modal A</p>}
         content={<p>Modal A content</p>}
-        {...ds323Config}
+        {...recommendedConfig}
       />,
     )
 
     expect(getAllByRole('dialog')).toHaveLength(1)
 
-    // Modal A closes while Modal B opens — the DS-323 swap scenario.
+    // Modal A closes while Modal B opens — the swap scenario.
     rerender(
       <>
         <Modal
@@ -204,14 +204,14 @@ describe('Modal — multiple modals (DS-323 scenarios)', () => {
           onClose={() => {}}
           header={<p>Modal A</p>}
           content={<p>Modal A content</p>}
-          {...ds323Config}
+          {...recommendedConfig}
         />
         <Modal
           open
           onClose={() => {}}
           header={<p>Modal B</p>}
           content={<p>Modal B content</p>}
-          {...ds323Config}
+          {...recommendedConfig}
         />
       </>,
     )
