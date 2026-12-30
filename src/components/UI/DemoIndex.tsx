@@ -101,6 +101,7 @@ const components = [
   'List',
   'Extendable Card',
   'Analysis Widget',
+  'Data Visualization Card',
   'Panel',
   'Sheet',
   'Breadcrumb',

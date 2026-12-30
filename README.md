@@ -473,6 +473,7 @@ line-height: ${getThemedLineHeight(600)};
 - [Extendable Card](https://github.com/wri/wri-design-systems/tree/main/src/components/DataDisplay/ExtendableCard)
 - [Analysis Widget](https://github.com/wri/wri-design-systems/tree/main/src/components/DataDisplay/AnalysisWidget)
 - [Blockquote](https://github.com/wri/wri-design-systems/tree/main/src/components/DataDisplay/Blockquote)
+- [Data Visualization Card](https://github.com/wri/wri-design-systems/tree/main/src/components/DataDisplay/DataVisualizationCard)
 
 ### Forms
 
