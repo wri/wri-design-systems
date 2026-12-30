@@ -23,6 +23,7 @@ const allowedProps = new Set([
   'tabIndex',
   'className',
   'alt',
+  'src',
   'name',
   'value',
   'onChange',

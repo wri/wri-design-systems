@@ -1,20 +1,51 @@
 import { css } from '@emotion/react'
-import { resolveSizeValue } from '../../../lib/sizing'
+import { resolveSizeValue, pxToRem } from '../../../lib/sizing'
 import {
   getThemedBorderWidth,
   getThemedColor,
   getThemedFontSize,
   getThemedLineHeight,
+  getThemedRadius,
   getThemedSpacing,
 } from '../../../lib/theme'
 import { AvatarProps } from './types'
 
-export const AVATAR_SIZES = {
-  small: getThemedSpacing(400),
-  medium: getThemedSpacing(600),
-  large: getThemedSpacing(1000),
-  default: getThemedSpacing(400),
+type AvatarSize = NonNullable<AvatarProps['size']>
+
+export const AVATAR_SIZES: Record<
+  AvatarSize,
+  {
+    boxSize: string
+    borderWidth: string
+    fontSize: string
+    lineHeight: string
+    paddingInline: string
+  }
+> = {
+  small: {
+    boxSize: pxToRem(32),
+    borderWidth: getThemedBorderWidth(200),
+    fontSize: getThemedFontSize(300),
+    lineHeight: getThemedLineHeight(500),
+    paddingInline: getThemedSpacing(100),
+  },
+  default: {
+    boxSize: pxToRem(44),
+    borderWidth: getThemedBorderWidth(200),
+    fontSize: getThemedFontSize(400),
+    lineHeight: getThemedLineHeight(600),
+    paddingInline: getThemedSpacing(200),
+  },
 }
+
+function getSizeConfig(size: AvatarProps['size']) {
+  if (size && AVATAR_SIZES[size]) {
+    return AVATAR_SIZES[size]
+  }
+
+  return AVATAR_SIZES.default
+}
+
 function getContainerSize(
   size: AvatarProps['size'],
   customSize?: AvatarProps['customSize'],
@@ -23,75 +54,44 @@ function getContainerSize(
     return resolveSizeValue(customSize)
   }
 
-  if (size && AVATAR_SIZES[size]) {
-    return AVATAR_SIZES[size]
-  }
-
-  return AVATAR_SIZES.default
+  return getSizeConfig(size).boxSize
 }
 
 export function avatarContainerStyles(
   size: AvatarProps['size'],
   customSize: AvatarProps['customSize'],
-  disabled: boolean,
   customBackgroundColor: string,
+  hasImage: boolean,
 ) {
+  const sizeConfig = getSizeConfig(size)
   const containerSize = getContainerSize(size, customSize)
+  const { borderWidth, paddingInline } = sizeConfig
 
-  const defaultBackgroundColor = disabled
-    ? getThemedColor('neutral', 200)
-    : getThemedColor('primary', 300)
-
-  const backgroundColor = customBackgroundColor || defaultBackgroundColor
-  const opacity = customBackgroundColor && disabled ? 'opacity: 0.7;' : ''
-  const borderColor = disabled
-    ? getThemedColor('neutral', 400)
-    : getThemedColor('primary', 800)
-  const textColor = disabled
-    ? getThemedColor('neutral', 400)
-    : getThemedColor('primary', 800)
+  const backgroundColor =
+    customBackgroundColor ||
+    (hasImage ? 'transparent' : getThemedColor('primary', 300))
+  const borderColor = getThemedColor('neutral', 100)
+  const textColor = getThemedColor('primary', 800)
 
   return css`
     height: ${containerSize};
     width: ${containerSize};
-    border-radius: 50%;
-    ${opacity}
+    border-radius: ${getThemedRadius(900)};
     background-color: ${backgroundColor};
-    border: ${getThemedBorderWidth(100)} solid ${borderColor};
+    border: ${borderWidth} solid ${borderColor};
     color: ${textColor};
-
-    &[role='button'] {
-      cursor: pointer;
-
-      &:hover {
-        background-color: ${getThemedColor('primary', 500)};
-        box-shadow: 0rem 0.125rem 0.25rem -0.125rem #0000001a;
-        box-shadow: 0rem 0.25rem 0.375rem -0.0625rem #0000001a;
-        outline-offset: 0.1875rem;
-        outline: 0.125rem solid ${getThemedColor('primary', 700)};
-      }
-
-      &:active {
-        outline: none;
-        background-color: ${getThemedColor('primary', 600)} !important;
-        border: ${getThemedBorderWidth(100)} solid
-          ${getThemedColor('primary', 700)} !important;
-        box-shadow: 0rem 0.125rem 0.25rem -0.125rem #0000001a;
-        box-shadow: 0rem 0.25rem 0.375rem -0.0625rem #0000001a;
-      }
-
-      &:focus-visible {
-        outline-offset: 0.1875rem;
-        outline-color: ${getThemedColor('primary', 700)};
-        background-color: ${getThemedColor('primary', 500)};
-      }
-    }
+    padding-inline: ${hasImage ? '0' : paddingInline};
+    box-sizing: border-box;
   `
 }
 
-export const avatarFallbackStyles = css`
-  font-size: ${getThemedFontSize(200)};
-  line-height: ${getThemedLineHeight(400)};
-  font-weight: 700;
-  color: inherit;
-`
+export function avatarFallbackStyles(size: AvatarProps['size']) {
+  const { fontSize, lineHeight } = getSizeConfig(size)
+
+  return css`
+    font-size: ${fontSize};
+    line-height: ${lineHeight};
+    font-weight: 700;
+    color: inherit;
+  `
+}

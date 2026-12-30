@@ -1,8 +1,7 @@
-/* eslint-disable no-console */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React from 'react'
+
 import type { Meta, StoryObj } from '@storybook/react'
-import { fn } from '@storybook/test'
 import AvatarStory from '.'
 import Tooltip from '../../Overlays/Tooltip'
 
@@ -13,23 +12,34 @@ const meta = {
     layout: 'centered',
   },
   tags: ['autodocs'],
-  args: {
-    disabled: false,
-  },
   argTypes: {
+    ariaLabel: {
+      control: 'text',
+    },
+    customBackgroundColor: {
+      control: 'color',
+    },
+    labels: {
+      control: false,
+    },
+    name: {
+      control: 'text',
+    },
     size: {
       control: { type: 'select' },
-      options: ['small', 'medium', 'large'],
+      options: ['small', 'default'],
+    },
+    src: {
+      control: 'text',
     },
     badgeSize: {
-      control: { type: 'radio' },
-      options: ['small', 'large'],
+      table: { disable: true },
     },
-    disabled: {
-      control: 'boolean',
+    customSize: {
+      table: { disable: true },
     },
-    onClick: {
-      control: false,
+    notificationCount: {
+      table: { disable: true },
     },
   },
 } satisfies Meta<typeof AvatarStory>
@@ -39,52 +49,25 @@ type Story = StoryObj<typeof meta>
 
 export const Avatar: Story = {
   args: {
-    size: 'medium',
+    size: 'default',
     name: 'John Doe',
     src: 'https://bit.ly/sage-adebayo',
   },
 }
 
-export const WithClick: Story = {
-  args: {
-    name: 'Michael Scott',
-    src: 'https://i.pravatar.cc/150?u=michael-scott',
-    onClick: fn(),
-    disabled: false,
-  },
+export const Sizes: Story = {
+  args: { name: 'John Doe', src: 'https://bit.ly/sage-adebayo' },
+  render: (args) => (
+    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+      <AvatarStory {...args} size='small' />
+      <AvatarStory {...args} size='default' />
+    </div>
+  ),
 }
 
 export const NoImage: Story = {
   args: {
     name: 'Heather Perkins',
-  },
-}
-
-export const Disabled: Story = {
-  args: {
-    disabled: true,
-    size: 'large',
-    onClick: fn(),
-    name: 'Heather Perkins',
-  },
-}
-
-export const WithNotification: Story = {
-  args: {
-    name: 'Jane Doe',
-    src: 'https://i.pravatar.cc/150?u=jane-doe',
-    notificationCount: 3,
-    badgeSize: 'small',
-  },
-}
-
-export const WithNotificationSmallBadge: Story = {
-  args: {
-    name: 'Jane Doe',
-    src: 'https://i.pravatar.cc/150?u=jane-doe',
-    size: 'large',
-    notificationCount: 3,
-    badgeSize: 'large',
   },
 }
 
