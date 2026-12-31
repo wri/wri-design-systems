@@ -265,6 +265,8 @@ export type {
 } from './DataDisplay/AnalysisWidget/types'
 export { default as Blockquote } from './DataDisplay/Blockquote'
 export type { BlockquoteProps } from './DataDisplay/Blockquote/types'
+export { default as DataVisualizationCard } from './DataDisplay/DataVisualizationCard'
+export type { DataVisualizationCardProps } from './DataDisplay/DataVisualizationCard/types'
 
 // -- Information Display -- //
 

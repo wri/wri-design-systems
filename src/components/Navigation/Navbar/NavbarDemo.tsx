@@ -94,6 +94,7 @@ const NavbarDemo = () => {
           <Avatar
             name='John Doe'
             src='https://bit.ly/sage-adebayo'
+            size='small'
             notificationCount={3}
           />
           <p>My Account</p>

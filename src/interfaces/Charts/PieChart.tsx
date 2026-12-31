@@ -7,12 +7,14 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts'
-import { getThemedColor } from '../../components'
+import { getThemedColor } from '../../lib/theme'
 
 const PieChart = ({
   data,
+  title,
 }: {
   data: { name: string; value: number; color: string }[]
+  title?: string
 }) => {
   const chart = useChart({
     data,
@@ -27,7 +29,7 @@ const PieChart = ({
             animationDuration={100}
             content={<Chart.Tooltip hideLabel />}
           />
-          <Legend content={<Chart.Legend />} />
+          <Legend content={<Chart.Legend title={title} />} />
           <Pie
             isAnimationActive
             data={chart.data}

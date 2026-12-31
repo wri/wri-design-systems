@@ -79,6 +79,7 @@ import RichTextEditorDemo from './components/Forms/Inputs/RichTextEditor/RichTex
 import MobileSearchDemo from './components/Navigation/MobileSearch/MobileSearchDemo'
 import BlockquoteDemo from './components/DataDisplay/Blockquote/BlockquoteDemo'
 import DatePickerDemo from './components/Forms/Inputs/DatePicker/DatePickerDemo'
+import DataVisualizationCardDemo from './components/DataDisplay/DataVisualizationCard/DataVisualizationCardDemo'
 
 const App = () => (
   <div className='App'>
@@ -185,6 +186,7 @@ const App = () => (
           <ExtendableCardDemo />
           <AnalysisWidgetDemo />
           <BlockquoteDemo />
+          <DataVisualizationCardDemo />
 
           <PanelDemo />
           <SheetDemo />
