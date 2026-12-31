@@ -1,6 +1,6 @@
 # Data Visualization Card
 
-[Storybook Ref](https://wri.github.io/wri-design-systems/?path=/docs/data-display-cards-data-visualization-card--docs)
+[Storybook Ref](https://wri.github.io/wri-design-systems/?path=/docs/data-display-data-visualization-card--docs)
 
 [DataVisualizationCardDemo](https://github.com/wri/wri-design-systems/blob/main/src/components/DataDisplay/DataVisualizationCard/DataVisualizationCardDemo.tsx)
 
