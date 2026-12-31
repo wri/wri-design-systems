@@ -63,15 +63,15 @@ export const uploadDropzoneStyles = (disabled?: boolean) => css`
   }
 `
 
-export const uploadDropzoneIconStyles = css`
+export const uploadDropzoneIconStyles = (disabled?: boolean) => css`
   font-size: 1.5rem;
   height: 1.5rem;
   width: 1.5rem;
-  color: ${getThemedColor('neutral', 800)};
+  color: ${getThemedColor('neutral', disabled ? 600 : 800)};
 `
 
-export const uploadHelperTextStyles = css`
-  color: ${getThemedColor('neutral', 800)};
+export const uploadHelperTextStyles = (disabled?: boolean) => css`
+  color: ${getThemedColor('neutral', disabled ? 600 : 800)};
   font-size: ${getThemedFontSize(400)};
   font-weight: 700;
   line-height: ${getThemedLineHeight(600)};
@@ -79,7 +79,7 @@ export const uploadHelperTextStyles = css`
   margin: 0;
 `
 
-export const uploadSingleFileRowStyles = css`
+export const uploadSingleFileRowStyles = (disabled?: boolean) => css`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -87,8 +87,9 @@ export const uploadSingleFileRowStyles = css`
   width: 100%;
   min-height: ${getThemedSpacing(1000)};
   padding: ${getThemedSpacing(300)} ${getThemedSpacing(400)};
-  background-color: ${getThemedColor('neutral', 100)};
-  border: ${getThemedBorderWidth(100)} solid ${getThemedColor('neutral', 400)};
+  background-color: ${getThemedColor('neutral', disabled ? 200 : 100)};
+  border: ${getThemedBorderWidth(100)} solid
+    ${getThemedColor('neutral', disabled ? 300 : 400)};
   border-radius: ${getThemedRadius(300)};
   box-shadow: 0 0.0625rem 0.125rem 0 #0000000d;
 `
@@ -134,8 +135,8 @@ export const uploadFileItemStyles = css`
   }
 `
 
-export const uploadSingleFileNameStyles = css`
-  color: ${getThemedColor('neutral', 800)};
+export const uploadSingleFileNameStyles = (disabled?: boolean) => css`
+  color: ${getThemedColor('neutral', disabled ? 600 : 800)};
   font-size: ${getThemedFontSize(400)};
   font-weight: 400;
   line-height: ${getThemedLineHeight(600)};
@@ -144,8 +145,8 @@ export const uploadSingleFileNameStyles = css`
   white-space: nowrap;
 `
 
-export const uploadFileNameStyles = css`
-  color: ${getThemedColor('neutral', 800)};
+export const uploadFileNameStyles = (disabled?: boolean) => css`
+  color: ${getThemedColor('neutral', disabled ? 600 : 800)};
   font-size: ${getThemedFontSize(400)};
   font-weight: 400;
   line-height: ${getThemedLineHeight(600)};

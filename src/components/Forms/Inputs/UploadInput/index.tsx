@@ -156,15 +156,19 @@ const UploadInput = ({
           }
         />
         {showSingleFile ? (
-          <div css={uploadSingleFileRowStyles}>
-            <span css={uploadSingleFileNameStyles}>{value[0].name}</span>
+          <div css={uploadSingleFileRowStyles(disabled)}>
+            <span css={uploadSingleFileNameStyles(disabled)}>
+              {value[0].name}
+            </span>
             {renderRemoveButton(value[0])}
           </div>
         ) : (
           <>
             <FileUpload.Dropzone css={uploadDropzoneStyles(disabled)}>
-              <UploadIcon css={uploadDropzoneIconStyles} />
-              <p css={uploadHelperTextStyles}>{l.dropzoneHelperText}</p>
+              <UploadIcon css={uploadDropzoneIconStyles(disabled)} />
+              <p css={uploadHelperTextStyles(disabled)}>
+                {l.dropzoneHelperText}
+              </p>
               <FileUpload.Trigger asChild>
                 <Button
                   variant='secondary'
@@ -187,7 +191,9 @@ const UploadInput = ({
                       ])}
                       css={uploadFileItemStyles}
                     >
-                      <span css={uploadFileNameStyles}>{file.name}</span>
+                      <span css={uploadFileNameStyles(disabled)}>
+                        {file.name}
+                      </span>
                       {renderRemoveButton(file)}
                     </li>
                   ))}
